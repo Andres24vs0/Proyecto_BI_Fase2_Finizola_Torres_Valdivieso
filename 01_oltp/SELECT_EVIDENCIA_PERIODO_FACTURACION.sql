@@ -1,0 +1,7 @@
+SELECT
+    ESTADO_PAGO,
+    COUNT(*) AS cantidad,
+    MIN(F_EMISION) AS desde,
+    MAX(F_EMISION) AS hasta
+FROM oltp.FACTURA
+GROUP BY ESTADO_PAGO;
