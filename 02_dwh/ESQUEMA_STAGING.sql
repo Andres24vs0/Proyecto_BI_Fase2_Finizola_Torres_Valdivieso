@@ -81,6 +81,8 @@ CREATE TABLE stg_reporte_calidad (
     registros_cargados INTEGER NOT NULL DEFAULT 0,
     registros_rechazados INTEGER NOT NULL DEFAULT 0,
     registros_corregidos INTEGER NOT NULL DEFAULT 0,
+    registros_actualizados INTEGER NOT NULL DEFAULT 0,
+    registros_eliminados INTEGER NOT NULL DEFAULT 0,
     observaciones TEXT,
     CONSTRAINT stg_reporte_calidad_pk PRIMARY KEY (id_reporte)
 );
