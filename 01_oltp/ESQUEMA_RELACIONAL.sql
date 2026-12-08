@@ -1,3 +1,4 @@
+CREATE SCHEMA IF NOT EXISTS oltp;
 SET search_path TO oltp;
 -- ============================================================================
 -- HOSPITAL SANASALUD - MODELO RELACIONAL (OLTP) EXTENDIDO - FASE II
