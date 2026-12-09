@@ -1,0 +1,1202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>06_hechos</name>
+    <description/>
+    <extended_description/>
+    <trans_version/>
+    <trans_type>Normal</trans_type>
+    <directory>/</directory>
+    <parameters>
+    </parameters>
+    <log>
+      <trans-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <size_limit_lines/>
+        <interval/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>TRANSNAME</id>
+          <enabled>Y</enabled>
+          <name>TRANSNAME</name>
+        </field>
+        <field>
+          <id>STATUS</id>
+          <enabled>Y</enabled>
+          <name>STATUS</name>
+        </field>
+        <field>
+          <id>LINES_READ</id>
+          <enabled>Y</enabled>
+          <name>LINES_READ</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_WRITTEN</id>
+          <enabled>Y</enabled>
+          <name>LINES_WRITTEN</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_UPDATED</id>
+          <enabled>Y</enabled>
+          <name>LINES_UPDATED</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_INPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_INPUT</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_OUTPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_OUTPUT</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_REJECTED</id>
+          <enabled>Y</enabled>
+          <name>LINES_REJECTED</name>
+          <subject/>
+        </field>
+        <field>
+          <id>ERRORS</id>
+          <enabled>Y</enabled>
+          <name>ERRORS</name>
+        </field>
+        <field>
+          <id>STARTDATE</id>
+          <enabled>Y</enabled>
+          <name>STARTDATE</name>
+        </field>
+        <field>
+          <id>ENDDATE</id>
+          <enabled>Y</enabled>
+          <name>ENDDATE</name>
+        </field>
+        <field>
+          <id>LOGDATE</id>
+          <enabled>Y</enabled>
+          <name>LOGDATE</name>
+        </field>
+        <field>
+          <id>DEPDATE</id>
+          <enabled>Y</enabled>
+          <name>DEPDATE</name>
+        </field>
+        <field>
+          <id>REPLAYDATE</id>
+          <enabled>Y</enabled>
+          <name>REPLAYDATE</name>
+        </field>
+        <field>
+          <id>LOG_FIELD</id>
+          <enabled>Y</enabled>
+          <name>LOG_FIELD</name>
+        </field>
+        <field>
+          <id>EXECUTING_SERVER</id>
+          <enabled>N</enabled>
+          <name>EXECUTING_SERVER</name>
+        </field>
+        <field>
+          <id>EXECUTING_USER</id>
+          <enabled>N</enabled>
+          <name>EXECUTING_USER</name>
+        </field>
+        <field>
+          <id>CLIENT</id>
+          <enabled>N</enabled>
+          <name>CLIENT</name>
+        </field>
+      </trans-log-table>
+      <perf-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <interval/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>SEQ_NR</id>
+          <enabled>Y</enabled>
+          <name>SEQ_NR</name>
+        </field>
+        <field>
+          <id>LOGDATE</id>
+          <enabled>Y</enabled>
+          <name>LOGDATE</name>
+        </field>
+        <field>
+          <id>TRANSNAME</id>
+          <enabled>Y</enabled>
+          <name>TRANSNAME</name>
+        </field>
+        <field>
+          <id>STEPNAME</id>
+          <enabled>Y</enabled>
+          <name>STEPNAME</name>
+        </field>
+        <field>
+          <id>STEP_COPY</id>
+          <enabled>Y</enabled>
+          <name>STEP_COPY</name>
+        </field>
+        <field>
+          <id>LINES_READ</id>
+          <enabled>Y</enabled>
+          <name>LINES_READ</name>
+        </field>
+        <field>
+          <id>LINES_WRITTEN</id>
+          <enabled>Y</enabled>
+          <name>LINES_WRITTEN</name>
+        </field>
+        <field>
+          <id>LINES_UPDATED</id>
+          <enabled>Y</enabled>
+          <name>LINES_UPDATED</name>
+        </field>
+        <field>
+          <id>LINES_INPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_INPUT</name>
+        </field>
+        <field>
+          <id>LINES_OUTPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_OUTPUT</name>
+        </field>
+        <field>
+          <id>LINES_REJECTED</id>
+          <enabled>Y</enabled>
+          <name>LINES_REJECTED</name>
+        </field>
+        <field>
+          <id>ERRORS</id>
+          <enabled>Y</enabled>
+          <name>ERRORS</name>
+        </field>
+        <field>
+          <id>INPUT_BUFFER_ROWS</id>
+          <enabled>Y</enabled>
+          <name>INPUT_BUFFER_ROWS</name>
+        </field>
+        <field>
+          <id>OUTPUT_BUFFER_ROWS</id>
+          <enabled>Y</enabled>
+          <name>OUTPUT_BUFFER_ROWS</name>
+        </field>
+      </perf-log-table>
+      <channel-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>LOG_DATE</id>
+          <enabled>Y</enabled>
+          <name>LOG_DATE</name>
+        </field>
+        <field>
+          <id>LOGGING_OBJECT_TYPE</id>
+          <enabled>Y</enabled>
+          <name>LOGGING_OBJECT_TYPE</name>
+        </field>
+        <field>
+          <id>OBJECT_NAME</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_NAME</name>
+        </field>
+        <field>
+          <id>OBJECT_COPY</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_COPY</name>
+        </field>
+        <field>
+          <id>REPOSITORY_DIRECTORY</id>
+          <enabled>Y</enabled>
+          <name>REPOSITORY_DIRECTORY</name>
+        </field>
+        <field>
+          <id>FILENAME</id>
+          <enabled>Y</enabled>
+          <name>FILENAME</name>
+        </field>
+        <field>
+          <id>OBJECT_ID</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_ID</name>
+        </field>
+        <field>
+          <id>OBJECT_REVISION</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_REVISION</name>
+        </field>
+        <field>
+          <id>PARENT_CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>PARENT_CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>ROOT_CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>ROOT_CHANNEL_ID</name>
+        </field>
+      </channel-log-table>
+      <step-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>LOG_DATE</id>
+          <enabled>Y</enabled>
+          <name>LOG_DATE</name>
+        </field>
+        <field>
+          <id>TRANSNAME</id>
+          <enabled>Y</enabled>
+          <name>TRANSNAME</name>
+        </field>
+        <field>
+          <id>STEPNAME</id>
+          <enabled>Y</enabled>
+          <name>STEPNAME</name>
+        </field>
+        <field>
+          <id>STEP_COPY</id>
+          <enabled>Y</enabled>
+          <name>STEP_COPY</name>
+        </field>
+        <field>
+          <id>LINES_READ</id>
+          <enabled>Y</enabled>
+          <name>LINES_READ</name>
+        </field>
+        <field>
+          <id>LINES_WRITTEN</id>
+          <enabled>Y</enabled>
+          <name>LINES_WRITTEN</name>
+        </field>
+        <field>
+          <id>LINES_UPDATED</id>
+          <enabled>Y</enabled>
+          <name>LINES_UPDATED</name>
+        </field>
+        <field>
+          <id>LINES_INPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_INPUT</name>
+        </field>
+        <field>
+          <id>LINES_OUTPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_OUTPUT</name>
+        </field>
+        <field>
+          <id>LINES_REJECTED</id>
+          <enabled>Y</enabled>
+          <name>LINES_REJECTED</name>
+        </field>
+        <field>
+          <id>ERRORS</id>
+          <enabled>Y</enabled>
+          <name>ERRORS</name>
+        </field>
+        <field>
+          <id>LOG_FIELD</id>
+          <enabled>N</enabled>
+          <name>LOG_FIELD</name>
+        </field>
+      </step-log-table>
+      <metrics-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>LOG_DATE</id>
+          <enabled>Y</enabled>
+          <name>LOG_DATE</name>
+        </field>
+        <field>
+          <id>METRICS_DATE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_DATE</name>
+        </field>
+        <field>
+          <id>METRICS_CODE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_CODE</name>
+        </field>
+        <field>
+          <id>METRICS_DESCRIPTION</id>
+          <enabled>Y</enabled>
+          <name>METRICS_DESCRIPTION</name>
+        </field>
+        <field>
+          <id>METRICS_SUBJECT</id>
+          <enabled>Y</enabled>
+          <name>METRICS_SUBJECT</name>
+        </field>
+        <field>
+          <id>METRICS_TYPE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_TYPE</name>
+        </field>
+        <field>
+          <id>METRICS_VALUE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_VALUE</name>
+        </field>
+      </metrics-log-table>
+    </log>
+    <maxdate>
+      <connection/>
+      <table/>
+      <field/>
+      <offset>0.0</offset>
+      <maxdiff>0.0</maxdiff>
+    </maxdate>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <shared_objects_file/>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <dependencies>
+    </dependencies>
+    <partitionschemas>
+    </partitionschemas>
+    <slaveservers>
+    </slaveservers>
+    <clusterschemas>
+    </clusterschemas>
+    <created_user>-</created_user>
+    <created_date>2026/12/08 21:55:57.213</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/12/08 21:55:57.213</modified_date>
+    <key_for_session_key/>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads>
+  </notepads>
+  <connection>
+    <name>Proyecto_BI</name>
+    <server>localhost</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>SaludPublica</database>
+    <port>5433</port>
+    <username>postgres</username>
+    <password>Encrypted 2be98afc86aa7f2e4cb79fc248ec3ff8f</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_UPPERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>IS_CLUSTERED</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>PORT_NUMBER</code>
+        <attribute>5433</attribute>
+      </attribute>
+      <attribute>
+        <code>PRESERVE_RESERVED_WORD_CASE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>QUOTE_ALL_FIELDS</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_BOOLEAN_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_TIMESTAMP_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>USE_POOLING</code>
+        <attribute>N</attribute>
+      </attribute>
+    </attributes>
+  </connection>
+  <order>
+    <hop>
+      <from>Cargar hecho diagnostico</from>
+      <to>Cargar hecho tratamiento</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Cargar hecho tratamiento</from>
+      <to>Cargar hecho efecto secundario</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Cargar hecho efecto secundario</from>
+      <to>Cargar hecho intervencion</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Cargar hecho intervencion</from>
+      <to>Cargar hecho hospitalizacion</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Cargar hecho hospitalizacion</from>
+      <to>Cargar hecho facturacion</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Cargar hecho facturacion</from>
+      <to>Cargar hecho historia medica</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Cargar hecho historia medica</from>
+      <to>cargar hecho epidemiologia</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>Cargar hecho diagnostico</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Proyecto_BI</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>INSERT INTO dwh.hecho_diagnostico (
+    medico, paciente, diagnostico, enfermedad, fecha_elaboracion, numero_ingreso, costo
+)
+SELECT
+    dm.sk_medico,
+    dp.sk_paciente,
+    dd.sk_diagnostico,
+    de.sk_enfermedad,
+    dt.sk_tiempo,
+    r.id_ingreso,
+    dg.costo::numeric(12,2)
+FROM staging.stg_oltp_realiza r
+JOIN staging.stg_oltp_diagn dg ON dg.id_diagn = r.id_diagn
+JOIN dwh.dim_medico dm ON dm.ci_medico = r.ci_medico AND dm.indicador_actual = 1
+JOIN dwh.dim_paciente dp ON dp.ci_paciente = r.ci_pac AND dp.indicador_actual = 1
+JOIN dwh.dim_diagnostico dd ON dd.id_diagnostico = r.id_diagn
+JOIN dwh.dim_enfermedad de ON de.id_enfermedad = r.id_enfermedad
+JOIN dwh.dim_tiempo dt ON dt.fecha_completa = r.f_elaboracion
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dwh.hecho_diagnostico h
+    WHERE h.medico = dm.sk_medico
+      AND h.paciente = dp.sk_paciente
+      AND h.diagnostico = dd.sk_diagnostico
+      AND h.enfermedad = de.sk_enfermedad
+      AND h.fecha_elaboracion = dt.sk_tiempo
+      AND h.numero_ingreso = r.id_ingreso
+);</sql>
+    <set_params>N</set_params>
+    <insert_field/>
+    <update_field/>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>200</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Cargar hecho tratamiento</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Proyecto_BI</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>INSERT INTO dwh.hecho_tratamiento (
+    medico, paciente, tratamiento, medicina,
+    fecha_elaboracion, fecha_inicio, fecha_fin,
+    numero_ingreso, cantidad_dias_aplicacion, dosis_unitaria, dosis_diarias, costo_total
+)
+WITH lineas AS (
+    SELECT
+        p.id_prescribe,
+        p.ci_medico,
+        p.ci_pac,
+        p.id_tratamiento,
+        p.id_ingreso,
+        p.f_elaboracion,
+        p.dosis_unitaria,
+        p.frecuencia_diaria,
+        p.dias_aplicacion,
+        a.id_medicina,
+        a.cant_dias,
+        a.f_inicio,
+        a.f_fin,
+        t.costo,
+        COUNT(*) OVER (PARTITION BY p.id_prescribe) AS cant_medicinas
+    FROM staging.stg_oltp_prescribe p
+    JOIN staging.stg_oltp_aplica a ON a.id_tratamiento = p.id_tratamiento
+    JOIN staging.stg_oltp_tratamiento t ON t.id_tratamiento = p.id_tratamiento
+)
+SELECT
+    dm.sk_medico,
+    dp.sk_paciente,
+    dtr.sk_tratamiento,
+    dmed.sk_medicina,
+    dt_elab.sk_tiempo,
+    dt_ini.sk_tiempo,
+    dt_fin.sk_tiempo,
+    l.id_ingreso,
+    COALESCE(l.cant_dias, l.dias_aplicacion)::integer AS cantidad_dias_aplicacion,
+    l.dosis_unitaria::numeric(10,2),
+    (COALESCE(l.dosis_unitaria, 1) * COALESCE(l.frecuencia_diaria, 1))::numeric(10,2) AS dosis_diarias,
+    ROUND((l.costo / NULLIF(l.cant_medicinas, 0))::numeric, 2)::numeric(12,2) AS costo_total
+FROM lineas l
+JOIN dwh.dim_medico dm ON dm.ci_medico = l.ci_medico AND dm.indicador_actual = 1
+JOIN dwh.dim_paciente dp ON dp.ci_paciente = l.ci_pac AND dp.indicador_actual = 1
+JOIN dwh.dim_tratamiento dtr ON dtr.id_tratamiento = l.id_tratamiento
+JOIN dwh.dim_medicina dmed ON dmed.id_medicina = l.id_medicina AND dmed.indicador_actual = 1
+JOIN dwh.dim_tiempo dt_elab ON dt_elab.fecha_completa = l.f_elaboracion
+JOIN dwh.dim_tiempo dt_ini ON dt_ini.fecha_completa = l.f_inicio
+JOIN dwh.dim_tiempo dt_fin ON dt_fin.fecha_completa = l.f_fin
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dwh.hecho_tratamiento h
+    WHERE h.medico = dm.sk_medico
+      AND h.paciente = dp.sk_paciente
+      AND h.tratamiento = dtr.sk_tratamiento
+      AND h.medicina = dmed.sk_medicina
+      AND h.fecha_elaboracion = dt_elab.sk_tiempo
+      AND h.numero_ingreso = l.id_ingreso
+);</sql>
+    <set_params>N</set_params>
+    <insert_field/>
+    <update_field/>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>400</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Cargar hecho efecto secundario</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Proyecto_BI</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>INSERT INTO dwh.hecho_efecto_secundario_tratamiento (
+    medico, paciente, tratamiento, medicina, efecto_secundario, fecha_aparicion, numero_ingreso
+)
+SELECT
+    dm.sk_medico,
+    dp.sk_paciente,
+    dtr.sk_tratamiento,
+    dmed.sk_medicina,
+    def.sk_efecto_secundario,
+    dt.sk_tiempo,
+    p.id_ingreso
+FROM staging.stg_oltp_prescribe_efecto pe
+JOIN staging.stg_oltp_prescribe p ON p.id_prescribe = pe.id_prescribe
+JOIN staging.stg_oltp_aplica a ON a.id_tratamiento = p.id_tratamiento
+JOIN dwh.dim_medico dm ON dm.ci_medico = p.ci_medico AND dm.indicador_actual = 1
+JOIN dwh.dim_paciente dp ON dp.ci_paciente = p.ci_pac AND dp.indicador_actual = 1
+JOIN dwh.dim_tratamiento dtr ON dtr.id_tratamiento = p.id_tratamiento
+JOIN dwh.dim_medicina dmed ON dmed.id_medicina = a.id_medicina AND dmed.indicador_actual = 1
+JOIN dwh.dim_efecto_secundario def ON def.id_efecto_secundario = pe.id_efecto
+JOIN dwh.dim_tiempo dt ON dt.fecha_completa = pe.f_aparicion
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dwh.hecho_efecto_secundario_tratamiento h
+    WHERE h.medico = dm.sk_medico
+      AND h.paciente = dp.sk_paciente
+      AND h.tratamiento = dtr.sk_tratamiento
+      AND h.medicina = dmed.sk_medicina
+      AND h.efecto_secundario = def.sk_efecto_secundario
+      AND h.fecha_aparicion = dt.sk_tiempo
+      AND h.numero_ingreso = p.id_ingreso
+);</sql>
+    <set_params>N</set_params>
+    <insert_field/>
+    <update_field/>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>600</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Cargar hecho intervencion</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Proyecto_BI</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>INSERT INTO dwh.hecho_intervencion (
+    paciente, intervencion, equipo_medicos, equipo_personal, grupo_polizas,
+    fecha, numero_ingreso, duracion, gasto_equipos, honorario_equipo, costo
+)
+WITH eq_med_stg AS (
+    SELECT pm.id_practica, ARRAY_AGG(DISTINCT dm.sk_medico ORDER BY dm.sk_medico) AS miembros
+    FROM staging.stg_oltp_practica_medicos pm
+    JOIN dwh.dim_medico dm ON dm.ci_medico = pm.ci_medico AND dm.indicador_actual = 1
+    GROUP BY pm.id_practica
+),
+eq_med_dwh AS (
+    SELECT fk_equipo_medicos, ARRAY_AGG(fk_medico ORDER BY fk_medico) AS miembros
+    FROM dwh.puente_medicos GROUP BY fk_equipo_medicos
+),
+eq_pers_stg AS (
+    SELECT pp.id_practica, ARRAY_AGG(DISTINCT dp.sk_personal ORDER BY dp.sk_personal) AS miembros
+    FROM staging.stg_oltp_practica_personal pp
+    JOIN dwh.dim_personal_sanitario dp ON dp.ci_personal = pp.ci_personal AND dp.indicador_actual = 1
+    GROUP BY pp.id_practica
+),
+eq_pers_dwh AS (
+    SELECT fk_equipo_personal, ARRAY_AGG(fk_personal_sanitario ORDER BY fk_personal_sanitario) AS miembros
+    FROM dwh.puente_personal_sanitario GROUP BY fk_equipo_personal
+),
+pol_pac AS (
+    SELECT c.ci_pac, dpo.sk_poliza,
+           MAX(CASE WHEN UPPER(TRIM(c.tipo_poliza)) = 'PRINCIPAL' THEN 1 ELSE 0 END)::smallint AS ind_p
+    FROM staging.stg_polizas_consolidadas c
+    JOIN dwh.dim_poliza dpo ON dpo.numero_poliza = c.numero_poliza
+    GROUP BY c.ci_pac, dpo.sk_poliza
+),
+grp_pol_stg AS (
+    SELECT ci_pac, ARRAY_AGG(sk_poliza || ':' || ind_p ORDER BY sk_poliza) AS miembros
+    FROM pol_pac GROUP BY ci_pac
+),
+grp_pol_dwh AS (
+    SELECT fk_grupo_polizas, ARRAY_AGG(fk_poliza || ':' || indicador_principal ORDER BY fk_poliza) AS miembros
+    FROM dwh.puente_polizas GROUP BY fk_grupo_polizas
+)
+SELECT
+    dp.sk_paciente,
+    di.sk_intervencion,
+    COALESCE(emd.fk_equipo_medicos, (SELECT sk_equipo_medicos FROM dwh.dim_equipo_medicos WHERE cantidad = 0 LIMIT 1)),
+    COALESCE(epd.fk_equipo_personal, (SELECT sk_equipo_personal FROM dwh.dim_equipo_personal_sanitario WHERE cantidad = 0 LIMIT 1)),
+    COALESCE(gpd.fk_grupo_polizas, (SELECT sk_grupo_polizas FROM dwh.dim_grupo_polizas WHERE cantidad = 0 LIMIT 1)),
+    dt.sk_tiempo,
+    pr.id_ingreso,
+    pr.duracion::numeric(10,2),
+    pr.gasto_equipos::numeric(12,2),
+    pr.honorario_equipo::numeric(12,2),
+    pr.costo::numeric(12,2)
+FROM staging.stg_oltp_practica pr
+JOIN dwh.dim_paciente dp ON dp.ci_paciente = pr.ci_pac AND dp.indicador_actual = 1
+JOIN dwh.dim_intervencion di ON di.id_intervencion = pr.id_intervencion
+JOIN dwh.dim_tiempo dt ON dt.fecha_completa = pr.f
+LEFT JOIN eq_med_stg ems ON ems.id_practica = pr.id_practica
+LEFT JOIN eq_med_dwh emd ON emd.miembros = ems.miembros
+LEFT JOIN eq_pers_stg eps ON eps.id_practica = pr.id_practica
+LEFT JOIN eq_pers_dwh epd ON epd.miembros = eps.miembros
+LEFT JOIN grp_pol_stg gps ON gps.ci_pac = pr.ci_pac
+LEFT JOIN grp_pol_dwh gpd ON gpd.miembros = gps.miembros
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dwh.hecho_intervencion h
+    WHERE h.paciente = dp.sk_paciente
+      AND h.intervencion = di.sk_intervencion
+      AND h.fecha = dt.sk_tiempo
+      AND h.numero_ingreso = pr.id_ingreso
+);</sql>
+    <set_params>N</set_params>
+    <insert_field/>
+    <update_field/>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Cargar hecho hospitalizacion</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Proyecto_BI</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>-- 1. Actualizar hospitalizaciones existentes (ej. cuando reciben alta o cambia su fecha_fin)
+UPDATE dwh.hecho_hospitalizacion h
+SET
+    estado_hospitalizacion = deh.sk_estado_hospitalizacion,
+    fecha_fin = dt_fin.sk_tiempo,
+    dias_estadia = COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio))::integer,
+    dias_cubiertos_seguro = o.dias_cubiertos_seguro::integer,
+    costo_diario = o.costo_diario::numeric(12,2),
+    costo_total = (COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio), 0) * COALESCE(o.costo_diario, 0))::numeric(12,2)
+FROM staging.stg_oltp_ocupa o
+JOIN dwh.dim_paciente dp ON dp.ci_paciente = o.ci_pac AND dp.indicador_actual = 1
+JOIN dwh.dim_cama dc ON dc.id_cama = o.id_number_cama AND dc.indicador_actual = 1
+JOIN dwh.dim_estado_hospitalizacion deh ON UPPER(TRIM(deh.descripcion)) = UPPER(TRIM(o.status))
+JOIN dwh.dim_tiempo dt_ini ON dt_ini.fecha_completa = o.f_inicio
+LEFT JOIN dwh.dim_tiempo dt_fin ON dt_fin.fecha_completa = o.f_fin
+WHERE h.paciente = dp.sk_paciente
+  AND h.cama = dc.sk_cama
+  AND h.fecha_inicio = dt_ini.sk_tiempo
+  AND h.numero_ingreso = o.id_ingreso
+  AND (
+      h.estado_hospitalizacion IS DISTINCT FROM deh.sk_estado_hospitalizacion
+      OR h.fecha_fin IS DISTINCT FROM dt_fin.sk_tiempo
+      OR h.dias_estadia IS DISTINCT FROM COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio))::integer
+  );
+
+-- 2. Insertar nuevas hospitalizaciones
+INSERT INTO dwh.hecho_hospitalizacion (
+    paciente, cama, grupo_polizas, estado_hospitalizacion,
+    fecha_inicio, fecha_fin, numero_ingreso,
+    dias_estadia, dias_cubiertos_seguro, costo_diario, costo_total
+)
+WITH pol_pac AS (
+    SELECT c.ci_pac, dpo.sk_poliza,
+           MAX(CASE WHEN UPPER(TRIM(c.tipo_poliza)) = 'PRINCIPAL' THEN 1 ELSE 0 END)::smallint AS ind_p
+    FROM staging.stg_polizas_consolidadas c
+    JOIN dwh.dim_poliza dpo ON dpo.numero_poliza = c.numero_poliza
+    GROUP BY c.ci_pac, dpo.sk_poliza
+),
+grp_pol_stg AS (
+    SELECT ci_pac, ARRAY_AGG(sk_poliza || ':' || ind_p ORDER BY sk_poliza) AS miembros
+    FROM pol_pac GROUP BY ci_pac
+),
+grp_pol_dwh AS (
+    SELECT fk_grupo_polizas, ARRAY_AGG(fk_poliza || ':' || indicador_principal ORDER BY fk_poliza) AS miembros
+    FROM dwh.puente_polizas GROUP BY fk_grupo_polizas
+)
+SELECT
+    dp.sk_paciente,
+    dc.sk_cama,
+    COALESCE(gpd.fk_grupo_polizas, (SELECT sk_grupo_polizas FROM dwh.dim_grupo_polizas WHERE cantidad = 0 LIMIT 1)),
+    deh.sk_estado_hospitalizacion,
+    dt_ini.sk_tiempo,
+    dt_fin.sk_tiempo,
+    o.id_ingreso,
+    COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio))::integer,
+    o.dias_cubiertos_seguro::integer,
+    o.costo_diario::numeric(12,2),
+    (COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio), 0) * COALESCE(o.costo_diario, 0))::numeric(12,2)
+FROM staging.stg_oltp_ocupa o
+JOIN dwh.dim_paciente dp ON dp.ci_paciente = o.ci_pac AND dp.indicador_actual = 1
+JOIN dwh.dim_cama dc ON dc.id_cama = o.id_number_cama AND dc.indicador_actual = 1
+JOIN dwh.dim_estado_hospitalizacion deh ON UPPER(TRIM(deh.descripcion)) = UPPER(TRIM(o.status))
+JOIN dwh.dim_tiempo dt_ini ON dt_ini.fecha_completa = o.f_inicio
+LEFT JOIN dwh.dim_tiempo dt_fin ON dt_fin.fecha_completa = o.f_fin
+LEFT JOIN grp_pol_stg gps ON gps.ci_pac = o.ci_pac
+LEFT JOIN grp_pol_dwh gpd ON gpd.miembros = gps.miembros
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dwh.hecho_hospitalizacion h
+    WHERE h.paciente = dp.sk_paciente
+      AND h.cama = dc.sk_cama
+      AND h.fecha_inicio = dt_ini.sk_tiempo
+      AND h.numero_ingreso = o.id_ingreso
+);</sql>
+    <set_params>N</set_params>
+    <insert_field/>
+    <update_field/>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1000</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Cargar hecho facturacion</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Proyecto_BI</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>-- 1. Actualizar facturas ya cargadas cuando cambia su estado de pago o se registra fecha de cobro
+UPDATE dwh.hecho_facturacion h
+SET
+    fecha_cobro = dt_cob.sk_tiempo,
+    estado_factura = def.sk_estado_factura,
+    dias_demora_pago = CASE WHEN f.f_pago IS NOT NULL THEN (f.f_pago - f.f_emision)::integer ELSE NULL END
+FROM staging.stg_oltp_factura f
+JOIN dwh.dim_estado_factura def ON UPPER(TRIM(def.descripcion)) = UPPER(TRIM(f.estado_pago))
+LEFT JOIN dwh.dim_tiempo dt_cob ON dt_cob.fecha_completa = f.f_pago
+WHERE h.numero_factura = f.id_factura
+  AND h.numero_ingreso = f.id_ingreso
+  AND (
+      h.fecha_cobro IS DISTINCT FROM dt_cob.sk_tiempo
+      OR h.estado_factura IS DISTINCT FROM def.sk_estado_factura
+  );
+
+-- 2. Insertar nuevas facturas agrupadas por tipo de servicio
+INSERT INTO dwh.hecho_facturacion (
+    tipo_servicio, fecha_emision, fecha_cobro, paciente, aseguradora,
+    estado_factura, numero_factura, numero_ingreso, monto, dias_demora_pago
+)
+WITH det_agrupado AS (
+    SELECT
+        id_factura,
+        INITCAP(TRIM(tipo_servicio)) AS tipo_servicio,
+        SUM(monto)::numeric(12,2) AS monto_total
+    FROM staging.stg_oltp_detalle_factura
+    GROUP BY id_factura, INITCAP(TRIM(tipo_servicio))
+)
+SELECT
+    dts.sk_tipo_servicio,
+    dt_emi.sk_tiempo,
+    dt_cob.sk_tiempo,
+    dp.sk_paciente,
+    da.sk_aseguradora,
+    def.sk_estado_factura,
+    f.id_factura,
+    f.id_ingreso,
+    d.monto_total,
+    CASE WHEN f.f_pago IS NOT NULL THEN (f.f_pago - f.f_emision)::integer ELSE NULL END
+FROM staging.stg_oltp_factura f
+JOIN det_agrupado d ON d.id_factura = f.id_factura
+JOIN dwh.dim_tipo_servicio dts ON UPPER(TRIM(dts.descripcion)) = UPPER(TRIM(d.tipo_servicio))
+JOIN dwh.dim_tiempo dt_emi ON dt_emi.fecha_completa = f.f_emision
+LEFT JOIN dwh.dim_tiempo dt_cob ON dt_cob.fecha_completa = f.f_pago
+JOIN dwh.dim_paciente dp ON dp.ci_paciente = f.ci_pac AND dp.indicador_actual = 1
+JOIN dwh.dim_aseguradora da ON da.id_aseguradora = COALESCE(f.id_aseguradora, 0)
+JOIN dwh.dim_estado_factura def ON UPPER(TRIM(def.descripcion)) = UPPER(TRIM(f.estado_pago))
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dwh.hecho_facturacion h
+    WHERE h.numero_factura = f.id_factura
+      AND h.tipo_servicio = dts.sk_tipo_servicio
+);</sql>
+    <set_params>N</set_params>
+    <insert_field/>
+    <update_field/>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1200</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Cargar hecho historia medica</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Proyecto_BI</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>INSERT INTO dwh.hecho_historia_medica (
+    paciente, fecha_registro, numero_historia, edad,
+    peso_actual, peso_ideal, tension_sistolica, tension_diastolica
+)
+WITH hist_parseada AS (
+    SELECT
+        r.cedula::numeric AS ci_pac,
+        CASE
+            WHEN r.fecha ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' THEN r.fecha::date
+            WHEN r.fecha ~ '^[0-9]{2}/[0-9]{2}/[0-9]{4}$' THEN TO_DATE(r.fecha, 'DD/MM/YYYY')
+            ELSE NULL
+        END AS fecha_dt,
+        CASE WHEN r.edad ~ '^[0-9]+$' THEN r.edad::integer ELSE NULL END AS edad,
+        CASE WHEN r.peso_actual ~ '^[0-9]+(\.[0-9]+)?$' THEN r.peso_actual::numeric(6,2) ELSE NULL END AS peso_actual,
+        CASE WHEN r.peso_ideal ~ '^[0-9]+(\.[0-9]+)?$' THEN r.peso_ideal::numeric(6,2) ELSE NULL END AS peso_ideal,
+        CASE WHEN r.tension ~ '^[0-9]+/[0-9]+$' THEN split_part(r.tension, '/', 1)::integer ELSE NULL END AS sistolica,
+        CASE WHEN r.tension ~ '^[0-9]+/[0-9]+$' THEN split_part(r.tension, '/', 2)::integer ELSE NULL END AS diastolica
+    FROM staging.stg_raw_historias_medicas r
+    WHERE r.cedula ~ '^[0-9]+$'
+)
+SELECT
+    dp.sk_paciente,
+    dt.sk_tiempo,
+    COALESCE(hm.id_historia, hp.ci_pac),
+    hp.edad,
+    hp.peso_actual,
+    hp.peso_ideal,
+    hp.sistolica,
+    hp.diastolica
+FROM hist_parseada hp
+JOIN dwh.dim_paciente dp ON dp.ci_paciente = hp.ci_pac AND dp.indicador_actual = 1
+JOIN dwh.dim_tiempo dt ON dt.fecha_completa = hp.fecha_dt
+LEFT JOIN staging.stg_oltp_historia_medica hm ON hm.ci_pac = hp.ci_pac
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dwh.hecho_historia_medica h
+    WHERE h.paciente = dp.sk_paciente
+      AND h.fecha_registro = dt.sk_tiempo
+);</sql>
+    <set_params>N</set_params>
+    <insert_field/>
+    <update_field/>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1400</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>cargar hecho epidemiologia</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Proyecto_BI</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>INSERT INTO dwh.hecho_epidemiologia (
+    situacion_epidemiologica, enfermedad, fecha_registro, cantidad_casos, cantidad_habitantes
+)
+SELECT
+    dse.sk_situacion_epidemiologica,
+    de.sk_enfermedad,
+    dt.sk_tiempo,
+    r.cant_casos::integer,
+    r.cant_hab::integer
+FROM staging.stg_raw_epidemiologia r
+JOIN dwh.dim_situacion_epidemiologica dse
+  ON UPPER(TRIM(dse.nombre_estado)) = UPPER(TRIM(r.estado))
+ AND UPPER(TRIM(dse.descripcion)) = UPPER(TRIM(r.sit_actual))
+JOIN dwh.dim_enfermedad de ON UPPER(TRIM(de.nombre)) = UPPER(TRIM(r.enfermedad))
+JOIN dwh.dim_tiempo dt ON dt.fecha_completa = r.fecha_registro::date
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dwh.hecho_epidemiologia h
+    WHERE h.situacion_epidemiologica = dse.sk_situacion_epidemiologica
+      AND h.enfermedad = de.sk_enfermedad
+      AND h.fecha_registro = dt.sk_tiempo
+);</sql>
+    <set_params>N</set_params>
+    <insert_field/>
+    <update_field/>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1600</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step_error_handling>
+  </step_error_handling>
+  <slave-step-copy-partition-distribution>
+  </slave-step-copy-partition-distribution>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>
