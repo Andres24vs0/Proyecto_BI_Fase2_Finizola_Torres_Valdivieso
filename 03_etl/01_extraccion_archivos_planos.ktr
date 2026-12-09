@@ -798,7 +798,7 @@
     <length>Characters</length>
     <add_to_result_filenames>Y</add_to_result_filenames>
     <file>
-      <name>C:\Users\andre\OneDrive\Escritorio\UCAB\Semestre 9\BI\UCAB_Fuentes_Proyecto_BI_Oct2026\EPIDEMIOLOGIA.txt</name>
+      <name>${Internal.Entry.Current.Directory}/../01_oltp/EPIDEMIOLOGIA.txt</name>
       <filemask/>
       <exclude_filemask/>
       <file_required>N</file_required>
@@ -950,7 +950,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\andre\OneDrive\Escritorio\UCAB\Semestre 9\BI\UCAB_Fuentes_Proyecto_BI_Oct2026\HISTORIAS_MEDICAS.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../01_oltp/HISTORIAS_MEDICAS.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -1134,7 +1134,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\andre\OneDrive\Escritorio\UCAB\Semestre 9\BI\Proyecto_BI_Fase2_Finizola_Torres_Valdivieso\01_oltp\POLIZAS_DE_SEGUROS.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../01_oltp/POLIZAS_DE_SEGUROS.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
