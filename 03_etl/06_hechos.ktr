@@ -1105,8 +1105,8 @@ SELECT
     hp.diastolica
 FROM hist_parseada hp
 JOIN dwh.dim_paciente dp ON dp.ci_paciente = hp.ci_pac AND dp.indicador_actual = 1
-JOIN dwh.dim_tiempo dt ON dt.fecha_completa = hp.fecha_dt
 LEFT JOIN staging.stg_oltp_historia_medica hm ON hm.ci_pac = hp.ci_pac
+JOIN dwh.dim_tiempo dt ON dt.fecha_completa = COALESCE(hp.fecha_dt, hm.f_elaboracion)
 WHERE NOT EXISTS (
     SELECT 1
     FROM dwh.hecho_historia_medica h

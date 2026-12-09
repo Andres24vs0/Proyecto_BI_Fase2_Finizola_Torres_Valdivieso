@@ -1,0 +1,343 @@
+2026/12/08 22:42:28 - Spoon - Starting job...
+2026/12/08 22:42:28 - job_maestro - Start of job execution
+2026/12/08 22:42:28 - job_maestro - Starting entry [01_extraccion_archivos_planos]
+2026/12/08 22:42:28 - 01_extraccion_archivos_planos - Using run configuration [Pentaho local]
+2026/12/08 22:42:28 - 01_extraccion_archivos_planos - Dispatching started for transformation [01_extraccion_archivos_planos]
+2026/12/08 22:42:28 - Cargar epidemiología a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar historias médicas a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar pólizas a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Leer epidemiología.0 - Opening file: file:///C:/Users/andre/OneDrive/Escritorio/UCAB/Semestre%209/BI/Proyecto_BI_Fase2_Finizola_Torres_Valdivieso/01_oltp/EPIDEMIOLOGIA.txt
+2026/12/08 22:42:28 - Leer polizas.0 - Header row skipped in file 'file:///C:/Users/andre/OneDrive/Escritorio/UCAB/Semestre%209/BI/Proyecto_BI_Fase2_Finizola_Torres_Valdivieso/03_etl/../01_oltp/POLIZAS_DE_SEGUROS.csv'
+2026/12/08 22:42:28 - Leer historias médicas.0 - Header row skipped in file 'file:///C:/Users/andre/OneDrive/Escritorio/UCAB/Semestre%209/BI/Proyecto_BI_Fase2_Finizola_Torres_Valdivieso/03_etl/../01_oltp/HISTORIAS_MEDICAS.csv'
+2026/12/08 22:42:28 - Leer polizas.0 - Finished processing (I=31, O=0, R=0, W=30, U=0, E=0)
+2026/12/08 22:42:28 - Leer epidemiología.0 - Finished processing (I=8, O=0, R=0, W=7, U=1, E=0)
+2026/12/08 22:42:28 - Leer historias médicas.0 - Finished processing (I=27, O=0, R=0, W=26, U=0, E=0)
+2026/12/08 22:42:28 - Cargar epidemiología a staging.0 - Finished processing (I=0, O=7, R=7, W=7, U=0, E=0)
+2026/12/08 22:42:28 - Cargar historias médicas a staging.0 - Finished processing (I=0, O=26, R=26, W=26, U=0, E=0)
+2026/12/08 22:42:28 - Cargar pólizas a staging.0 - Finished processing (I=0, O=30, R=30, W=30, U=0, E=0)
+2026/12/08 22:42:28 - job_maestro - Starting entry [01_extraccion_dimensiones_oltp]
+2026/12/08 22:42:28 - 01_extraccion_dimensiones_oltp - Using run configuration [Pentaho local]
+2026/12/08 22:42:28 - 01_extraccion_dimensiones_oltp - Dispatching started for transformation [01_extraccion_dimensiones_oltp]
+2026/12/08 22:42:28 - Cargar estado a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar ciudad a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar tipo_provee a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar especialidad a staging .0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar medico a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar sx a staging .0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar estado_civil a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar area a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar tiene a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar provee a staging .0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar cama a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar medicina a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar personal_sanitario a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar trabaja a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar diagn a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar efecto_secundario a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar tratamiento a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar paciente_poliza a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar intervencion a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar enfermedad a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar aplica a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar historia_medica a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar pac a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar aseguradora a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Cargar poliza a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:28 - Leer estado.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer ciudad.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer estado.0 - Finished processing (I=24, O=0, R=0, W=24, U=0, E=0)
+2026/12/08 22:42:28 - Leer ciudad.0 - Finished processing (I=29, O=0, R=0, W=29, U=0, E=0)
+2026/12/08 22:42:28 - Leer sx.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer tipo_provee.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer trabaja.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer trabaja.0 - Finished processing (I=35, O=0, R=0, W=35, U=0, E=0)
+2026/12/08 22:42:28 - Leer tiene.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer area.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer estado_civil.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer sx.0 - Finished processing (I=2, O=0, R=0, W=2, U=0, E=0)
+2026/12/08 22:42:28 - Leer tipo_provee.0 - Finished processing (I=10, O=0, R=0, W=10, U=0, E=0)
+2026/12/08 22:42:28 - Leer tiene.0 - Finished processing (I=35, O=0, R=0, W=35, U=0, E=0)
+2026/12/08 22:42:28 - Leer area.0 - Finished processing (I=10, O=0, R=0, W=10, U=0, E=0)
+2026/12/08 22:42:28 - Leer estado_civil.0 - Finished processing (I=4, O=0, R=0, W=4, U=0, E=0)
+2026/12/08 22:42:28 - Leer personal_sanitario.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer diagn.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer medicina.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer paciente_poliza.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer intervencion.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer aseguradora.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer historia_medica.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer pac.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer especialidad.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer provee.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer aplica.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer diagn.0 - Finished processing (I=18, O=0, R=0, W=18, U=0, E=0)
+2026/12/08 22:42:28 - Leer medicina.0 - Finished processing (I=20, O=0, R=0, W=20, U=0, E=0)
+2026/12/08 22:42:28 - Leer personal_sanitario.0 - Finished processing (I=25, O=0, R=0, W=25, U=0, E=0)
+2026/12/08 22:42:28 - Leer tratamiento.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer efecto_secundario.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer cama.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer paciente_poliza.0 - Finished processing (I=36, O=0, R=0, W=36, U=0, E=0)
+2026/12/08 22:42:28 - Leer intervencion.0 - Finished processing (I=15, O=0, R=0, W=15, U=0, E=0)
+2026/12/08 22:42:28 - Leer historia_medica.0 - Finished processing (I=30, O=0, R=0, W=30, U=0, E=0)
+2026/12/08 22:42:28 - Leer pac.0 - Finished processing (I=30, O=0, R=0, W=30, U=0, E=0)
+2026/12/08 22:42:28 - Leer aseguradora.0 - Finished processing (I=7, O=0, R=0, W=7, U=0, E=0)
+2026/12/08 22:42:28 - Leer poliza.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer especialidad.0 - Finished processing (I=10, O=0, R=0, W=10, U=0, E=0)
+2026/12/08 22:42:28 - Leer provee.0 - Finished processing (I=12, O=0, R=0, W=12, U=0, E=0)
+2026/12/08 22:42:28 - Leer medico.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer aplica.0 - Finished processing (I=25, O=0, R=0, W=25, U=0, E=0)
+2026/12/08 22:42:28 - Leer efecto_secundario.0 - Finished processing (I=12, O=0, R=0, W=12, U=0, E=0)
+2026/12/08 22:42:28 - Leer tratamiento.0 - Finished processing (I=15, O=0, R=0, W=15, U=0, E=0)
+2026/12/08 22:42:28 - Leer cama.0 - Finished processing (I=40, O=0, R=0, W=40, U=0, E=0)
+2026/12/08 22:42:28 - Leer enfermedad.0 - Finished reading query, closing connection
+2026/12/08 22:42:28 - Leer poliza.0 - Finished processing (I=36, O=0, R=0, W=36, U=0, E=0)
+2026/12/08 22:42:28 - Leer medico.0 - Finished processing (I=25, O=0, R=0, W=25, U=0, E=0)
+2026/12/08 22:42:28 - Leer enfermedad.0 - Finished processing (I=12, O=0, R=0, W=12, U=0, E=0)
+2026/12/08 22:42:28 - Cargar estado a staging.0 - Finished processing (I=0, O=24, R=24, W=24, U=0, E=0)
+2026/12/08 22:42:28 - Cargar sx a staging .0 - Finished processing (I=0, O=2, R=2, W=2, U=0, E=0)
+2026/12/08 22:42:28 - Cargar tiene a staging.0 - Finished processing (I=0, O=35, R=35, W=35, U=0, E=0)
+2026/12/08 22:42:28 - Cargar ciudad a staging.0 - Finished processing (I=0, O=29, R=29, W=29, U=0, E=0)
+2026/12/08 22:42:28 - Cargar area a staging.0 - Finished processing (I=0, O=10, R=10, W=10, U=0, E=0)
+2026/12/08 22:42:28 - Cargar aplica a staging.0 - Finished processing (I=0, O=25, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:28 - Cargar estado_civil a staging.0 - Finished processing (I=0, O=4, R=4, W=4, U=0, E=0)
+2026/12/08 22:42:28 - Cargar trabaja a staging.0 - Finished processing (I=0, O=35, R=35, W=35, U=0, E=0)
+2026/12/08 22:42:28 - Cargar aseguradora a staging.0 - Finished processing (I=0, O=7, R=7, W=7, U=0, E=0)
+2026/12/08 22:42:28 - Cargar tratamiento a staging.0 - Finished processing (I=0, O=15, R=15, W=15, U=0, E=0)
+2026/12/08 22:42:28 - Cargar especialidad a staging .0 - Finished processing (I=0, O=10, R=10, W=10, U=0, E=0)
+2026/12/08 22:42:28 - Cargar provee a staging .0 - Finished processing (I=0, O=12, R=12, W=12, U=0, E=0)
+2026/12/08 22:42:28 - Cargar poliza a staging.0 - Finished processing (I=0, O=36, R=36, W=36, U=0, E=0)
+2026/12/08 22:42:28 - Cargar tipo_provee a staging.0 - Finished processing (I=0, O=10, R=10, W=10, U=0, E=0)
+2026/12/08 22:42:28 - Cargar intervencion a staging.0 - Finished processing (I=0, O=15, R=15, W=15, U=0, E=0)
+2026/12/08 22:42:28 - Cargar diagn a staging.0 - Finished processing (I=0, O=18, R=18, W=18, U=0, E=0)
+2026/12/08 22:42:28 - Cargar cama a staging.0 - Finished processing (I=0, O=40, R=40, W=40, U=0, E=0)
+2026/12/08 22:42:28 - Cargar historia_medica a staging.0 - Finished processing (I=0, O=30, R=30, W=30, U=0, E=0)
+2026/12/08 22:42:28 - Cargar paciente_poliza a staging.0 - Finished processing (I=0, O=36, R=36, W=36, U=0, E=0)
+2026/12/08 22:42:28 - Cargar medicina a staging.0 - Finished processing (I=0, O=20, R=20, W=20, U=0, E=0)
+2026/12/08 22:42:28 - Cargar enfermedad a staging.0 - Finished processing (I=0, O=12, R=12, W=12, U=0, E=0)
+2026/12/08 22:42:28 - Cargar efecto_secundario a staging.0 - Finished processing (I=0, O=12, R=12, W=12, U=0, E=0)
+2026/12/08 22:42:28 - Cargar pac a staging.0 - Finished processing (I=0, O=30, R=30, W=30, U=0, E=0)
+2026/12/08 22:42:28 - Cargar personal_sanitario a staging.0 - Finished processing (I=0, O=25, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:28 - Cargar medico a staging.0 - Finished processing (I=0, O=25, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:28 - job_maestro - Starting entry [01_extraccion_transacciones_oltp]
+2026/12/08 22:42:28 - 01_extraccion_transacciones_oltp - Using run configuration [Pentaho local]
+2026/12/08 22:42:28 - 01_extraccion_transacciones_oltp - Dispatching started for transformation [01_extraccion_transacciones_oltp]
+2026/12/08 22:42:29 - Cargar practica_medicos a staging .0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Cargar ingreso a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Cargar practica_personal a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Cargar factura a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Cargar realiza a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Cargar ocupa a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Cargar prescribe_efecto a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Cargar detalle_factura a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Cargar prescribe a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Cargar practica a staging.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Leer prescribe_efecto.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer practica_personal.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer ingreso.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer realiza.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer factura.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer practica_personal.0 - Finished processing (I=125, O=0, R=0, W=125, U=0, E=0)
+2026/12/08 22:42:29 - Leer practica_medicos.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer realiza.0 - Finished processing (I=100, O=0, R=0, W=100, U=0, E=0)
+2026/12/08 22:42:29 - Leer ingreso.0 - Finished processing (I=50, O=0, R=0, W=50, U=0, E=0)
+2026/12/08 22:42:29 - Leer detalle_factura.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer prescribe_efecto.0 - Finished processing (I=30, O=0, R=0, W=30, U=0, E=0)
+2026/12/08 22:42:29 - Leer practica.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer prescribe.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer factura.0 - Finished processing (I=200, O=0, R=0, W=200, U=0, E=0)
+2026/12/08 22:42:29 - Leer practica_medicos.0 - Finished processing (I=121, O=0, R=0, W=121, U=0, E=0)
+2026/12/08 22:42:29 - Leer detalle_factura.0 - Finished processing (I=200, O=0, R=0, W=200, U=0, E=0)
+2026/12/08 22:42:29 - Leer prescribe.0 - Finished processing (I=100, O=0, R=0, W=100, U=0, E=0)
+2026/12/08 22:42:29 - Leer ocupa.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer practica.0 - Finished processing (I=50, O=0, R=0, W=50, U=0, E=0)
+2026/12/08 22:42:29 - Leer ocupa.0 - Finished processing (I=45, O=0, R=0, W=45, U=0, E=0)
+2026/12/08 22:42:29 - Cargar prescribe_efecto a staging.0 - Finished processing (I=0, O=30, R=30, W=30, U=0, E=0)
+2026/12/08 22:42:29 - Cargar practica_medicos a staging .0 - Finished processing (I=0, O=121, R=121, W=121, U=0, E=0)
+2026/12/08 22:42:29 - Cargar factura a staging.0 - Finished processing (I=0, O=200, R=200, W=200, U=0, E=0)
+2026/12/08 22:42:29 - Cargar practica_personal a staging.0 - Finished processing (I=0, O=125, R=125, W=125, U=0, E=0)
+2026/12/08 22:42:29 - Cargar ocupa a staging.0 - Finished processing (I=0, O=45, R=45, W=45, U=0, E=0)
+2026/12/08 22:42:29 - Cargar practica a staging.0 - Finished processing (I=0, O=50, R=50, W=50, U=0, E=0)
+2026/12/08 22:42:29 - Cargar ingreso a staging.0 - Finished processing (I=0, O=50, R=50, W=50, U=0, E=0)
+2026/12/08 22:42:29 - Cargar realiza a staging.0 - Finished processing (I=0, O=100, R=100, W=100, U=0, E=0)
+2026/12/08 22:42:29 - Cargar prescribe a staging.0 - Finished processing (I=0, O=100, R=100, W=100, U=0, E=0)
+2026/12/08 22:42:29 - Cargar detalle_factura a staging.0 - Finished processing (I=0, O=200, R=200, W=200, U=0, E=0)
+2026/12/08 22:42:29 - job_maestro - Starting entry [02_limpieza_de_datos]
+2026/12/08 22:42:29 - 02_limpieza_de_datos - Using run configuration [Pentaho local]
+2026/12/08 22:42:29 - 02_limpieza_de_datos - Dispatching started for transformation [02_limpieza_de_datos]
+2026/12/08 22:42:29 - Limpiar historias médicas.0 - Finished reading query, closing connection.
+2026/12/08 22:42:29 - Limpiar y consolidar pólizas.0 - Finished reading query, closing connection.
+2026/12/08 22:42:29 - Limpiar historias médicas.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:29 - Limpiar y consolidar pólizas.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:29 - job_maestro - Starting entry [02_limpieza_fuzzy_epidemiologia]
+2026/12/08 22:42:29 - 02_limpieza_fuzzy_epidemiologia - Using run configuration [Pentaho local]
+2026/12/08 22:42:29 - 02_limpieza_fuzzy_epidemiologia - Dispatching started for transformation [02_limpieza_fuzzy_epidemiologia]
+2026/12/08 22:42:29 - Log rechazados.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Log corregidos.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:29 - Leer estados.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer enfermedades.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer enfermedades.0 - Finished processing (I=12, O=0, R=0, W=12, U=0, E=0)
+2026/12/08 22:42:29 - Leer estados.0 - Finished processing (I=24, O=0, R=0, W=24, U=0, E=0)
+2026/12/08 22:42:29 - Leer epidemiologia con datos sucios.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Leer epidemiologia con datos sucios.0 - Finished processing (I=7, O=0, R=0, W=7, U=0, E=0)
+2026/12/08 22:42:29 - Fuzzy estado.0 - Finished processing (I=0, O=0, R=31, W=7, U=0, E=0)
+2026/12/08 22:42:29 - Fuzzy enfermedad.0 - Finished processing (I=0, O=0, R=19, W=7, U=0, E=0)
+2026/12/08 22:42:29 - Validar match.0 - Finished processing (I=0, O=0, R=7, W=7, U=0, E=0)
+2026/12/08 22:42:29 - Dummy (do nothing).0 - Finished processing (I=0, O=0, R=7, W=14, U=0, E=0)
+2026/12/08 22:42:29 - Hubo correccion?.0 - Finished processing (I=0, O=0, R=7, W=7, U=0, E=0)
+2026/12/08 22:42:29 - Actualizar epidemiología en stage.0 - Finished processing (I=7, O=0, R=7, W=7, U=7, E=0)
+2026/12/08 22:42:29 - Esperar_Fin.0 - Finished processing (I=0, O=0, R=7, W=1, U=0, E=0)
+2026/12/08 22:42:29 - Constantes de correccion.0 - Finished processing (I=0, O=0, R=7, W=7, U=0, E=0)
+2026/12/08 22:42:29 - Guardar Reporte.0 - Finished reading query, closing connection.
+2026/12/08 22:42:29 - Guardar Reporte.0 - Finished processing (I=0, O=0, R=1, W=1, U=0, E=0)
+2026/12/08 22:42:29 - Log corregidos.0 - Finished processing (I=0, O=7, R=7, W=7, U=0, E=0)
+2026/12/08 22:42:29 - job_maestro - Starting entry [03_dimensiones_cambio1_independientes]
+2026/12/08 22:42:29 - 03_dimensiones_cambio1_independientes - Using run configuration [Pentaho local]
+2026/12/08 22:42:29 - 03_dimensiones_cambio1_independientes - Dispatching started for transformation [03_dimensiones_cambio1_independientes]
+2026/12/08 22:42:29 - Datos Staging aseguradora.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos Staging aseguradora.0 - Finished processing (I=8, O=0, R=0, W=8, U=0, E=0)
+2026/12/08 22:42:29 - Datos Staging enfermedad.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos DWH tratamiento.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos DWH diagnostico.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos DWH enfermedad.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos DWH efecto secundario.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos Staging diagnostico.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos Staging efecto secundario.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos DWH intervencion.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos Staging enfermedad.0 - Finished processing (I=12, O=0, R=0, W=12, U=0, E=0)
+2026/12/08 22:42:29 - Datos DWH aseguradora.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos Staging intervencion.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos Staging tratamiento.0 - Finished reading query, closing connection
+2026/12/08 22:42:29 - Datos Staging diagnostico.0 - Finished processing (I=18, O=0, R=0, W=18, U=0, E=0)
+2026/12/08 22:42:29 - Datos Staging efecto secundario.0 - Finished processing (I=12, O=0, R=0, W=12, U=0, E=0)
+2026/12/08 22:42:29 - Datos Staging intervencion.0 - Finished processing (I=15, O=0, R=0, W=15, U=0, E=0)
+2026/12/08 22:42:29 - Datos Staging tratamiento.0 - Finished processing (I=15, O=0, R=0, W=15, U=0, E=0)
+2026/12/08 22:42:30 - Unir con diff diagnostico.0 - Finished processing (I=0, O=0, R=18, W=18, U=0, E=0)
+2026/12/08 22:42:30 - Unir con diff enfermedad.0 - Finished processing (I=0, O=0, R=12, W=12, U=0, E=0)
+2026/12/08 22:42:30 - Cargar al DWH diagnostico.0 - Finished processing (I=0, O=18, R=18, W=18, U=0, E=0)
+2026/12/08 22:42:30 - Cargar al DWH enfermedad.0 - Finished processing (I=0, O=12, R=12, W=12, U=0, E=0)
+2026/12/08 22:42:30 - Unir con diff aseguradora.0 - Finished processing (I=0, O=0, R=8, W=8, U=0, E=0)
+2026/12/08 22:42:30 - Unir con diff efecto secundario.0 - Finished processing (I=0, O=0, R=12, W=12, U=0, E=0)
+2026/12/08 22:42:30 - Unir con diff tratamiento.0 - Finished processing (I=0, O=0, R=15, W=15, U=0, E=0)
+2026/12/08 22:42:30 - Cargar al DWH aseguradora.0 - Finished processing (I=0, O=8, R=8, W=8, U=0, E=0)
+2026/12/08 22:42:30 - Cargar al DWH tratmiento.0 - Finished processing (I=0, O=15, R=15, W=15, U=0, E=0)
+2026/12/08 22:42:30 - Unir con diff intervencion.0 - Finished processing (I=0, O=0, R=15, W=15, U=0, E=0)
+2026/12/08 22:42:30 - Cargar al DWH intervencion.0 - Finished processing (I=0, O=15, R=15, W=15, U=0, E=0)
+2026/12/08 22:42:30 - Cargar al DWH efecto secundario.0 - Finished processing (I=0, O=12, R=12, W=12, U=0, E=0)
+2026/12/08 22:42:30 - job_maestro - Starting entry [03_dimensiones_cambio1_dependientes]
+2026/12/08 22:42:30 - 03_dimensiones_cambio1_dependientes - Using run configuration [Pentaho local]
+2026/12/08 22:42:30 - 03_dimensiones_cambio1_dependientes - Dispatching started for transformation [03_dimensiones_cambio1_dependientes]
+2026/12/08 22:42:30 - Datos Staging estado factura.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos Staging tipo servicio.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos Staging tipo servicio.0 - Finished processing (I=4, O=0, R=0, W=4, U=0, E=0)
+2026/12/08 22:42:30 - Datos Staging estado factura.0 - Finished processing (I=3, O=0, R=0, W=3, U=0, E=0)
+2026/12/08 22:42:30 - Datos Staging estado hospitalizacion.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos Staging estado hospitalizacion.0 - Finished processing (I=1, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:30 - Datos DWH estado factura.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos DWH estado hospitalizacion.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos DWH tipo servicio.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos Staging situacion epidemiologica.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos DWH poliza.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos Staging situacion epidemiologica.0 - Finished processing (I=7, O=0, R=0, W=7, U=0, E=0)
+2026/12/08 22:42:30 - Datos DWH situacion epidemiologica.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos Staging poliza.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos Staging poliza.0 - Finished processing (I=36, O=0, R=0, W=36, U=0, E=0)
+2026/12/08 22:42:30 - Unir con diff situacion epidemiologica.0 - Finished processing (I=0, O=0, R=7, W=7, U=0, E=0)
+2026/12/08 22:42:30 - Unir con diff estado hospitalizacion.0 - Finished processing (I=0, O=0, R=1, W=1, U=0, E=0)
+2026/12/08 22:42:30 - Unir con diff estado factura.0 - Finished processing (I=0, O=0, R=3, W=3, U=0, E=0)
+2026/12/08 22:42:30 - Cargar al DWH situacion epidemiologica.0 - Finished processing (I=0, O=7, R=7, W=7, U=0, E=0)
+2026/12/08 22:42:30 - Cargar al DWH estado factura.0 - Finished processing (I=0, O=3, R=3, W=3, U=0, E=0)
+2026/12/08 22:42:30 - Unir con diff poliza.0 - Finished processing (I=0, O=0, R=36, W=36, U=0, E=0)
+2026/12/08 22:42:30 - Unir con diff tipo servicio.0 - Finished processing (I=0, O=0, R=4, W=4, U=0, E=0)
+2026/12/08 22:42:30 - Cargar al DWH poliza.0 - Finished processing (I=0, O=36, R=36, W=36, U=0, E=0)
+2026/12/08 22:42:30 - Cargar al DWH tipo servicio.0 - Finished processing (I=0, O=4, R=4, W=4, U=0, E=0)
+2026/12/08 22:42:30 - Cargar al DWH estado hospitalizacion.0 - Finished processing (I=0, O=1, R=1, W=1, U=0, E=0)
+2026/12/08 22:42:30 - job_maestro - Starting entry [04_dimensiones_cambio2]
+2026/12/08 22:42:30 - 04_dimensiones_cambio2 - Using run configuration [Pentaho local]
+2026/12/08 22:42:30 - 04_dimensiones_cambio2 - Dispatching started for transformation [04_dimensiones_cambio2]
+2026/12/08 22:42:30 - Insertar en cama.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:30 - Insertar en personal sanitario.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:30 - Insertar en medico.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:30 - Insertar en medicina.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:30 - Insertar en paciente.0 - Connected to database [Proyecto_BI] (commit=1000)
+2026/12/08 22:42:30 - Datos DWH personal sanitario.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos DWH cama.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos staging personal sanitario.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos staging personal sanitario.0 - Finished processing (I=25, O=0, R=0, W=25, U=0, E=0)
+2026/12/08 22:42:30 - Datos DWH medicina.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos DWH medico.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos staging cama.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos staging cama.0 - Finished processing (I=40, O=0, R=0, W=40, U=0, E=0)
+2026/12/08 22:42:30 - Datos DWH paciente.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos staging medicina.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos staging medicina.0 - Finished processing (I=20, O=0, R=0, W=20, U=0, E=0)
+2026/12/08 22:42:30 - Datos staging paciente.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos staging medico.0 - Finished reading query, closing connection
+2026/12/08 22:42:30 - Datos staging medico.0 - Finished processing (I=25, O=0, R=0, W=25, U=0, E=0)
+2026/12/08 22:42:30 - Datos staging paciente.0 - Finished processing (I=30, O=0, R=0, W=30, U=0, E=0)
+2026/12/08 22:42:31 - Union con diff personal sanitario.0 - Finished processing (I=0, O=0, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:31 - Union con diff paciente.0 - Finished processing (I=0, O=0, R=30, W=30, U=0, E=0)
+2026/12/08 22:42:31 - Union con diff medicina.0 - Finished processing (I=0, O=0, R=20, W=20, U=0, E=0)
+2026/12/08 22:42:31 - Union con diff cama.0 - Finished processing (I=0, O=0, R=40, W=40, U=0, E=0)
+2026/12/08 22:42:31 - Fecha de hoy 2 2 2.0 - Finished processing (I=0, O=0, R=30, W=30, U=0, E=0)
+2026/12/08 22:42:31 - Fecha de hoy 2.0 - Finished processing (I=0, O=0, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:31 - Union con diff medico.0 - Finished processing (I=0, O=0, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:31 - Flag tipo cambio 2 2 2 2.0 - Finished processing (I=0, O=0, R=30, W=30, U=0, E=0)
+2026/12/08 22:42:31 - Flag tipo cambio 2 2.0 - Finished processing (I=0, O=0, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:31 - Fecha de hoy.0 - Finished processing (I=0, O=0, R=40, W=40, U=0, E=0)
+2026/12/08 22:42:31 - Switch / case 2.0 - Finished processing (I=0, O=0, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:31 - Switch / case 2 2 2.0 - Finished processing (I=0, O=0, R=30, W=30, U=0, E=0)
+2026/12/08 22:42:31 - Fecha de hoy 2 2.0 - Finished processing (I=0, O=0, R=20, W=20, U=0, E=0)
+2026/12/08 22:42:31 - Fecha de hoy 2 2 2 2.0 - Finished processing (I=0, O=0, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:31 - Flag tipo cambio 2 2 2.0 - Finished processing (I=0, O=0, R=20, W=20, U=0, E=0)
+2026/12/08 22:42:31 - Flag tipo cambio 2.0 - Finished processing (I=0, O=0, R=40, W=40, U=0, E=0)
+2026/12/08 22:42:31 - Flag tipo cambio 2 2 2 2 2.0 - Finished processing (I=0, O=0, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:31 - Switch / case 2 2.0 - Finished processing (I=0, O=0, R=20, W=20, U=0, E=0)
+2026/12/08 22:42:31 - Switch / case.0 - Finished processing (I=0, O=0, R=40, W=40, U=0, E=0)
+2026/12/08 22:42:31 - Switch / case 2 2 2 2.0 - Finished processing (I=0, O=0, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:31 - Insertar en paciente.0 - Finished processing (I=0, O=30, R=30, W=30, U=0, E=0)
+2026/12/08 22:42:31 - Insertar en cama.0 - Finished processing (I=0, O=40, R=40, W=40, U=0, E=0)
+2026/12/08 22:42:31 - Insertar en personal sanitario.0 - Finished processing (I=0, O=25, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:31 - Insertar en medicina.0 - Finished processing (I=0, O=20, R=20, W=20, U=0, E=0)
+2026/12/08 22:42:31 - Insertar en medico.0 - Finished processing (I=0, O=25, R=25, W=25, U=0, E=0)
+2026/12/08 22:42:31 - job_maestro - Starting entry [05_puentes_y_grupos]
+2026/12/08 22:42:31 - 05_puentes_y_grupos - Using run configuration [Pentaho local]
+2026/12/08 22:42:31 - 05_puentes_y_grupos - Dispatching started for transformation [05_puentes_y_grupos]
+2026/12/08 22:42:31 - Cargar Equipo médicos.0 - Finished reading query, closing connection.
+2026/12/08 22:42:31 - Cargar equipo personal sanitario.0 - Finished reading query, closing connection.
+2026/12/08 22:42:31 - cargar grupo polizas.0 - Finished reading query, closing connection.
+2026/12/08 22:42:31 - Cargar Equipo médicos.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:31 - cargar grupo polizas.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:31 - Cargar equipo personal sanitario.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:31 - job_maestro - Starting entry [06_hechos]
+2026/12/08 22:42:31 - 06_hechos - Using run configuration [Pentaho local]
+2026/12/08 22:42:31 - 06_hechos - Dispatching started for transformation [06_hechos]
+2026/12/08 22:42:31 - Cargar hecho diagnostico.0 - Finished reading query, closing connection.
+2026/12/08 22:42:31 - Cargar hecho tratamiento.0 - Finished reading query, closing connection.
+2026/12/08 22:42:31 - Cargar hecho hospitalizacion.0 - Finished reading query, closing connection.
+2026/12/08 22:42:31 - Cargar hecho intervencion.0 - Finished reading query, closing connection.
+2026/12/08 22:42:31 - Cargar hecho diagnostico.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:31 - Cargar hecho historia medica.0 - Finished reading query, closing connection.
+2026/12/08 22:42:31 - cargar hecho epidemiologia.0 - Finished reading query, closing connection.
+2026/12/08 22:42:31 - Cargar hecho intervencion.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:31 - Cargar hecho efecto secundario.0 - Finished reading query, closing connection.
+2026/12/08 22:42:31 - Cargar hecho facturacion.0 - Finished reading query, closing connection.
+2026/12/08 22:42:31 - Cargar hecho tratamiento.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:31 - Cargar hecho hospitalizacion.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:31 - cargar hecho epidemiologia.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:31 - Cargar hecho historia medica.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:31 - Cargar hecho facturacion.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:31 - Cargar hecho efecto secundario.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/12/08 22:42:31 - job_maestro - Starting entry [Success]
+2026/12/08 22:42:31 - job_maestro - Finished job entry [Success] (result=[true])
+2026/12/08 22:42:31 - job_maestro - Finished job entry [06_hechos] (result=[true])
+2026/12/08 22:42:31 - job_maestro - Finished job entry [05_puentes_y_grupos] (result=[true])
+2026/12/08 22:42:31 - job_maestro - Finished job entry [04_dimensiones_cambio2] (result=[true])
+2026/12/08 22:42:31 - job_maestro - Finished job entry [03_dimensiones_cambio1_dependientes] (result=[true])
+2026/12/08 22:42:31 - job_maestro - Finished job entry [03_dimensiones_cambio1_independientes] (result=[true])
+2026/12/08 22:42:31 - job_maestro - Finished job entry [02_limpieza_fuzzy_epidemiologia] (result=[true])
+2026/12/08 22:42:31 - job_maestro - Finished job entry [02_limpieza_de_datos] (result=[true])
+2026/12/08 22:42:31 - job_maestro - Finished job entry [01_extraccion_transacciones_oltp] (result=[true])
+2026/12/08 22:42:31 - job_maestro - Finished job entry [01_extraccion_dimensiones_oltp] (result=[true])
+2026/12/08 22:42:31 - job_maestro - Finished job entry [01_extraccion_archivos_planos] (result=[true])
+2026/12/08 22:42:31 - job_maestro - Job execution finished
+2026/12/08 22:42:31 - Spoon - Job has ended.

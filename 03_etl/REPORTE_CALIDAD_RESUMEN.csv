@@ -1,0 +1,4 @@
+"id_reporte","id_lote","fecha_ejecucion","fuente_datos","tabla_destino","registros_leidos","registros_cargados","registros_rechazados","registros_corregidos","registros_actualizados","registros_eliminados","observaciones"
+1,NULL,"2026-12-08 22:42:29.26225","HISTORIAS_MEDICAS.csv","staging.stg_raw_historias_medicas",26,26,0,0,0,0,"Limpieza de espacios, estandarización de indicadores SI/NO y manejo de valores NI"
+2,NULL,"2026-12-08 22:42:29.265312","POLIZAS_DE_SEGUROS.csv","staging.stg_polizas_consolidadas",30,26,4,26,0,0,"Rechazo de filas vacías, corrección de montos/NI y consolidación con pólizas del OLTP"
+3,NULL,"2026-12-08 22:42:29.638836","EPIDEMIOLOGIA.txt","staging.stg_raw_epidemiologia",7,7,0,0,0,0,"Limpieza automática con Fuzzy Match (Jaro-Winkler >= 0.75) contra catálogos OLTP"

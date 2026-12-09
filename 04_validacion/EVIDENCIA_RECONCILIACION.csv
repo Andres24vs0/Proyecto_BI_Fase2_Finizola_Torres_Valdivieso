@@ -1,0 +1,14 @@
+"prueba","valor_origen","valor_dwh","diferencia"
+"1. Facturación (Suma monto)",247709.95,247709.95,0.00
+"2a. Intervenciones (Conteo)",50,50,0
+"2b. Intervenciones (Suma costo)",206358.01,206358.01,0.00
+"3a. Diagnósticos (Conteo)",100,100,0
+"3b. Diagnósticos (Suma costo)",31990.00,31990.00,0.00
+"4a. Tratamientos (Conteo líneas)",163,163,0
+"4b. Tratamientos (Suma costo)",45340.00,45340.10,-0.10
+"5. Efectos secundarios (Conteo)",52,52,0
+"6a. Hospitalización (Conteo)",45,45,0
+"6b. Hospitalización (Suma días)",333,333,0
+"7. Historias médicas (Conteo)",26,26,0
+"8a. Epidemiología (Conteo)",7,7,0
+"8b. Epidemiología (Suma casos)",85,85,0
