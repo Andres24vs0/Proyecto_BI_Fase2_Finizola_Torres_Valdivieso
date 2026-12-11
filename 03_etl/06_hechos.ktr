@@ -430,7 +430,7 @@
     <created_date>2026/12/08 21:55:57.213</created_date>
     <modified_user>-</modified_user>
     <modified_date>2026/12/08 21:55:57.213</modified_date>
-    <key_for_session_key/>
+    <key_for_session_key>H4sIAAAAAAAA/wMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
@@ -552,8 +552,34 @@ SELECT
     dg.costo::numeric(12,2)
 FROM staging.stg_oltp_realiza r
 JOIN staging.stg_oltp_diagn dg ON dg.id_diagn = r.id_diagn
-JOIN dwh.dim_medico dm ON dm.ci_medico = r.ci_medico AND dm.indicador_actual = 1
-JOIN dwh.dim_paciente dp ON dp.ci_paciente = r.ci_pac AND dp.indicador_actual = 1
+JOIN LATERAL (
+    SELECT m.sk_medico
+    FROM dwh.dim_medico m
+    WHERE m.ci_medico = r.ci_medico
+    ORDER BY
+        CASE
+            WHEN r.f_elaboracion >= m.fecha_inicio::date
+             AND (m.fecha_fin IS NULL OR r.f_elaboracion &lt; m.fecha_fin::date) THEN 0
+            WHEN r.f_elaboracion &lt; m.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        m.fecha_inicio ASC, m.sk_medico ASC
+    LIMIT 1
+) dm ON TRUE
+JOIN LATERAL (
+    SELECT p.sk_paciente
+    FROM dwh.dim_paciente p
+    WHERE p.ci_paciente = r.ci_pac
+    ORDER BY
+        CASE
+            WHEN r.f_elaboracion >= p.fecha_inicio::date
+             AND (p.fecha_fin IS NULL OR r.f_elaboracion &lt; p.fecha_fin::date) THEN 0
+            WHEN r.f_elaboracion &lt; p.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        p.fecha_inicio ASC, p.sk_paciente ASC
+    LIMIT 1
+) dp ON TRUE
 JOIN dwh.dim_diagnostico dd ON dd.id_diagnostico = r.id_diagn
 JOIN dwh.dim_enfermedad de ON de.id_enfermedad = r.id_enfermedad
 JOIN dwh.dim_tiempo dt ON dt.fecha_completa = r.f_elaboracion
@@ -589,100 +615,6 @@ WHERE NOT EXISTS (
     </GUI>
   </step>
   <step>
-    <name>Cargar hecho tratamiento</name>
-    <type>ExecSQL</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <connection>Proyecto_BI</connection>
-    <execute_each_row>N</execute_each_row>
-    <single_statement>N</single_statement>
-    <replace_variables>N</replace_variables>
-    <quoteString>N</quoteString>
-    <sql>INSERT INTO dwh.hecho_tratamiento (
-    medico, paciente, tratamiento, medicina,
-    fecha_elaboracion, fecha_inicio, fecha_fin,
-    numero_ingreso, cantidad_dias_aplicacion, dosis_unitaria, dosis_diarias, costo_total
-)
-WITH lineas AS (
-    SELECT
-        p.id_prescribe,
-        p.ci_medico,
-        p.ci_pac,
-        p.id_tratamiento,
-        p.id_ingreso,
-        p.f_elaboracion,
-        p.dosis_unitaria,
-        p.frecuencia_diaria,
-        p.dias_aplicacion,
-        a.id_medicina,
-        a.cant_dias,
-        a.f_inicio,
-        a.f_fin,
-        t.costo,
-        COUNT(*) OVER (PARTITION BY p.id_prescribe) AS cant_medicinas
-    FROM staging.stg_oltp_prescribe p
-    JOIN staging.stg_oltp_aplica a ON a.id_tratamiento = p.id_tratamiento
-    JOIN staging.stg_oltp_tratamiento t ON t.id_tratamiento = p.id_tratamiento
-)
-SELECT
-    dm.sk_medico,
-    dp.sk_paciente,
-    dtr.sk_tratamiento,
-    dmed.sk_medicina,
-    dt_elab.sk_tiempo,
-    dt_ini.sk_tiempo,
-    dt_fin.sk_tiempo,
-    l.id_ingreso,
-    COALESCE(l.cant_dias, l.dias_aplicacion)::integer AS cantidad_dias_aplicacion,
-    l.dosis_unitaria::numeric(10,2),
-    (COALESCE(l.dosis_unitaria, 1) * COALESCE(l.frecuencia_diaria, 1))::numeric(10,2) AS dosis_diarias,
-    ROUND((l.costo / NULLIF(l.cant_medicinas, 0))::numeric, 2)::numeric(12,2) AS costo_total
-FROM lineas l
-JOIN dwh.dim_medico dm ON dm.ci_medico = l.ci_medico AND dm.indicador_actual = 1
-JOIN dwh.dim_paciente dp ON dp.ci_paciente = l.ci_pac AND dp.indicador_actual = 1
-JOIN dwh.dim_tratamiento dtr ON dtr.id_tratamiento = l.id_tratamiento
-JOIN dwh.dim_medicina dmed ON dmed.id_medicina = l.id_medicina AND dmed.indicador_actual = 1
-JOIN dwh.dim_tiempo dt_elab ON dt_elab.fecha_completa = l.f_elaboracion
-JOIN dwh.dim_tiempo dt_ini ON dt_ini.fecha_completa = l.f_inicio
-JOIN dwh.dim_tiempo dt_fin ON dt_fin.fecha_completa = l.f_fin
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM dwh.hecho_tratamiento h
-    WHERE h.medico = dm.sk_medico
-      AND h.paciente = dp.sk_paciente
-      AND h.tratamiento = dtr.sk_tratamiento
-      AND h.medicina = dmed.sk_medicina
-      AND h.fecha_elaboracion = dt_elab.sk_tiempo
-      AND h.numero_ingreso = l.id_ingreso
-);</sql>
-    <set_params>N</set_params>
-    <insert_field/>
-    <update_field/>
-    <delete_field/>
-    <read_field/>
-    <arguments>
-    </arguments>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>400</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
     <name>Cargar hecho efecto secundario</name>
     <type>ExecSQL</type>
     <description/>
@@ -712,10 +644,49 @@ SELECT
 FROM staging.stg_oltp_prescribe_efecto pe
 JOIN staging.stg_oltp_prescribe p ON p.id_prescribe = pe.id_prescribe
 JOIN staging.stg_oltp_aplica a ON a.id_tratamiento = p.id_tratamiento
-JOIN dwh.dim_medico dm ON dm.ci_medico = p.ci_medico AND dm.indicador_actual = 1
-JOIN dwh.dim_paciente dp ON dp.ci_paciente = p.ci_pac AND dp.indicador_actual = 1
+JOIN LATERAL (
+    SELECT m.sk_medico
+    FROM dwh.dim_medico m
+    WHERE m.ci_medico = p.ci_medico
+    ORDER BY
+        CASE
+            WHEN pe.f_aparicion >= m.fecha_inicio::date
+             AND (m.fecha_fin IS NULL OR pe.f_aparicion &lt; m.fecha_fin::date) THEN 0
+            WHEN pe.f_aparicion &lt; m.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        m.fecha_inicio ASC, m.sk_medico ASC
+    LIMIT 1
+) dm ON TRUE
+JOIN LATERAL (
+    SELECT pac.sk_paciente
+    FROM dwh.dim_paciente pac
+    WHERE pac.ci_paciente = p.ci_pac
+    ORDER BY
+        CASE
+            WHEN pe.f_aparicion >= pac.fecha_inicio::date
+             AND (pac.fecha_fin IS NULL OR pe.f_aparicion &lt; pac.fecha_fin::date) THEN 0
+            WHEN pe.f_aparicion &lt; pac.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        pac.fecha_inicio ASC, pac.sk_paciente ASC
+    LIMIT 1
+) dp ON TRUE
 JOIN dwh.dim_tratamiento dtr ON dtr.id_tratamiento = p.id_tratamiento
-JOIN dwh.dim_medicina dmed ON dmed.id_medicina = a.id_medicina AND dmed.indicador_actual = 1
+JOIN LATERAL (
+    SELECT med.sk_medicina
+    FROM dwh.dim_medicina med
+    WHERE med.id_medicina = a.id_medicina
+    ORDER BY
+        CASE
+            WHEN pe.f_aparicion >= med.fecha_inicio::date
+             AND (med.fecha_fin IS NULL OR pe.f_aparicion &lt; med.fecha_fin::date) THEN 0
+            WHEN pe.f_aparicion &lt; med.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        med.fecha_inicio ASC, med.sk_medicina ASC
+    LIMIT 1
+) dmed ON TRUE
 JOIN dwh.dim_efecto_secundario def ON def.id_efecto_secundario = pe.id_efecto
 JOIN dwh.dim_tiempo dt ON dt.fecha_completa = pe.f_aparicion
 WHERE NOT EXISTS (
@@ -751,223 +722,6 @@ WHERE NOT EXISTS (
     </GUI>
   </step>
   <step>
-    <name>Cargar hecho intervencion</name>
-    <type>ExecSQL</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <connection>Proyecto_BI</connection>
-    <execute_each_row>N</execute_each_row>
-    <single_statement>N</single_statement>
-    <replace_variables>N</replace_variables>
-    <quoteString>N</quoteString>
-    <sql>INSERT INTO dwh.hecho_intervencion (
-    paciente, intervencion, equipo_medicos, equipo_personal, grupo_polizas,
-    fecha, numero_ingreso, duracion, gasto_equipos, honorario_equipo, costo
-)
-WITH eq_med_stg AS (
-    SELECT pm.id_practica, ARRAY_AGG(DISTINCT dm.sk_medico ORDER BY dm.sk_medico) AS miembros
-    FROM staging.stg_oltp_practica_medicos pm
-    JOIN dwh.dim_medico dm ON dm.ci_medico = pm.ci_medico AND dm.indicador_actual = 1
-    GROUP BY pm.id_practica
-),
-eq_med_dwh AS (
-    SELECT fk_equipo_medicos, ARRAY_AGG(fk_medico ORDER BY fk_medico) AS miembros
-    FROM dwh.puente_medicos GROUP BY fk_equipo_medicos
-),
-eq_pers_stg AS (
-    SELECT pp.id_practica, ARRAY_AGG(DISTINCT dp.sk_personal ORDER BY dp.sk_personal) AS miembros
-    FROM staging.stg_oltp_practica_personal pp
-    JOIN dwh.dim_personal_sanitario dp ON dp.ci_personal = pp.ci_personal AND dp.indicador_actual = 1
-    GROUP BY pp.id_practica
-),
-eq_pers_dwh AS (
-    SELECT fk_equipo_personal, ARRAY_AGG(fk_personal_sanitario ORDER BY fk_personal_sanitario) AS miembros
-    FROM dwh.puente_personal_sanitario GROUP BY fk_equipo_personal
-),
-pol_pac AS (
-    SELECT c.ci_pac, dpo.sk_poliza,
-           MAX(CASE WHEN UPPER(TRIM(c.tipo_poliza)) = 'PRINCIPAL' THEN 1 ELSE 0 END)::smallint AS ind_p
-    FROM staging.stg_polizas_consolidadas c
-    JOIN dwh.dim_poliza dpo ON dpo.numero_poliza = c.numero_poliza
-    GROUP BY c.ci_pac, dpo.sk_poliza
-),
-grp_pol_stg AS (
-    SELECT ci_pac, ARRAY_AGG(sk_poliza || ':' || ind_p ORDER BY sk_poliza) AS miembros
-    FROM pol_pac GROUP BY ci_pac
-),
-grp_pol_dwh AS (
-    SELECT fk_grupo_polizas, ARRAY_AGG(fk_poliza || ':' || indicador_principal ORDER BY fk_poliza) AS miembros
-    FROM dwh.puente_polizas GROUP BY fk_grupo_polizas
-)
-SELECT
-    dp.sk_paciente,
-    di.sk_intervencion,
-    COALESCE(emd.fk_equipo_medicos, (SELECT sk_equipo_medicos FROM dwh.dim_equipo_medicos WHERE cantidad = 0 LIMIT 1)),
-    COALESCE(epd.fk_equipo_personal, (SELECT sk_equipo_personal FROM dwh.dim_equipo_personal_sanitario WHERE cantidad = 0 LIMIT 1)),
-    COALESCE(gpd.fk_grupo_polizas, (SELECT sk_grupo_polizas FROM dwh.dim_grupo_polizas WHERE cantidad = 0 LIMIT 1)),
-    dt.sk_tiempo,
-    pr.id_ingreso,
-    pr.duracion::numeric(10,2),
-    pr.gasto_equipos::numeric(12,2),
-    pr.honorario_equipo::numeric(12,2),
-    pr.costo::numeric(12,2)
-FROM staging.stg_oltp_practica pr
-JOIN dwh.dim_paciente dp ON dp.ci_paciente = pr.ci_pac AND dp.indicador_actual = 1
-JOIN dwh.dim_intervencion di ON di.id_intervencion = pr.id_intervencion
-JOIN dwh.dim_tiempo dt ON dt.fecha_completa = pr.f
-LEFT JOIN eq_med_stg ems ON ems.id_practica = pr.id_practica
-LEFT JOIN eq_med_dwh emd ON emd.miembros = ems.miembros
-LEFT JOIN eq_pers_stg eps ON eps.id_practica = pr.id_practica
-LEFT JOIN eq_pers_dwh epd ON epd.miembros = eps.miembros
-LEFT JOIN grp_pol_stg gps ON gps.ci_pac = pr.ci_pac
-LEFT JOIN grp_pol_dwh gpd ON gpd.miembros = gps.miembros
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM dwh.hecho_intervencion h
-    WHERE h.paciente = dp.sk_paciente
-      AND h.intervencion = di.sk_intervencion
-      AND h.fecha = dt.sk_tiempo
-      AND h.numero_ingreso = pr.id_ingreso
-);</sql>
-    <set_params>N</set_params>
-    <insert_field/>
-    <update_field/>
-    <delete_field/>
-    <read_field/>
-    <arguments>
-    </arguments>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>800</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Cargar hecho hospitalizacion</name>
-    <type>ExecSQL</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <connection>Proyecto_BI</connection>
-    <execute_each_row>N</execute_each_row>
-    <single_statement>N</single_statement>
-    <replace_variables>N</replace_variables>
-    <quoteString>N</quoteString>
-    <sql>-- 1. Actualizar hospitalizaciones existentes (ej. cuando reciben alta o cambia su fecha_fin)
-UPDATE dwh.hecho_hospitalizacion h
-SET
-    estado_hospitalizacion = deh.sk_estado_hospitalizacion,
-    fecha_fin = dt_fin.sk_tiempo,
-    dias_estadia = COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio))::integer,
-    dias_cubiertos_seguro = o.dias_cubiertos_seguro::integer,
-    costo_diario = o.costo_diario::numeric(12,2),
-    costo_total = (COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio), 0) * COALESCE(o.costo_diario, 0))::numeric(12,2)
-FROM staging.stg_oltp_ocupa o
-JOIN dwh.dim_paciente dp ON dp.ci_paciente = o.ci_pac AND dp.indicador_actual = 1
-JOIN dwh.dim_cama dc ON dc.id_cama = o.id_number_cama AND dc.indicador_actual = 1
-JOIN dwh.dim_estado_hospitalizacion deh ON UPPER(TRIM(deh.descripcion)) = UPPER(TRIM(o.status))
-JOIN dwh.dim_tiempo dt_ini ON dt_ini.fecha_completa = o.f_inicio
-LEFT JOIN dwh.dim_tiempo dt_fin ON dt_fin.fecha_completa = o.f_fin
-WHERE h.paciente = dp.sk_paciente
-  AND h.cama = dc.sk_cama
-  AND h.fecha_inicio = dt_ini.sk_tiempo
-  AND h.numero_ingreso = o.id_ingreso
-  AND (
-      h.estado_hospitalizacion IS DISTINCT FROM deh.sk_estado_hospitalizacion
-      OR h.fecha_fin IS DISTINCT FROM dt_fin.sk_tiempo
-      OR h.dias_estadia IS DISTINCT FROM COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio))::integer
-  );
-
--- 2. Insertar nuevas hospitalizaciones
-INSERT INTO dwh.hecho_hospitalizacion (
-    paciente, cama, grupo_polizas, estado_hospitalizacion,
-    fecha_inicio, fecha_fin, numero_ingreso,
-    dias_estadia, dias_cubiertos_seguro, costo_diario, costo_total
-)
-WITH pol_pac AS (
-    SELECT c.ci_pac, dpo.sk_poliza,
-           MAX(CASE WHEN UPPER(TRIM(c.tipo_poliza)) = 'PRINCIPAL' THEN 1 ELSE 0 END)::smallint AS ind_p
-    FROM staging.stg_polizas_consolidadas c
-    JOIN dwh.dim_poliza dpo ON dpo.numero_poliza = c.numero_poliza
-    GROUP BY c.ci_pac, dpo.sk_poliza
-),
-grp_pol_stg AS (
-    SELECT ci_pac, ARRAY_AGG(sk_poliza || ':' || ind_p ORDER BY sk_poliza) AS miembros
-    FROM pol_pac GROUP BY ci_pac
-),
-grp_pol_dwh AS (
-    SELECT fk_grupo_polizas, ARRAY_AGG(fk_poliza || ':' || indicador_principal ORDER BY fk_poliza) AS miembros
-    FROM dwh.puente_polizas GROUP BY fk_grupo_polizas
-)
-SELECT
-    dp.sk_paciente,
-    dc.sk_cama,
-    COALESCE(gpd.fk_grupo_polizas, (SELECT sk_grupo_polizas FROM dwh.dim_grupo_polizas WHERE cantidad = 0 LIMIT 1)),
-    deh.sk_estado_hospitalizacion,
-    dt_ini.sk_tiempo,
-    dt_fin.sk_tiempo,
-    o.id_ingreso,
-    COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio))::integer,
-    o.dias_cubiertos_seguro::integer,
-    o.costo_diario::numeric(12,2),
-    (COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio), 0) * COALESCE(o.costo_diario, 0))::numeric(12,2)
-FROM staging.stg_oltp_ocupa o
-JOIN dwh.dim_paciente dp ON dp.ci_paciente = o.ci_pac AND dp.indicador_actual = 1
-JOIN dwh.dim_cama dc ON dc.id_cama = o.id_number_cama AND dc.indicador_actual = 1
-JOIN dwh.dim_estado_hospitalizacion deh ON UPPER(TRIM(deh.descripcion)) = UPPER(TRIM(o.status))
-JOIN dwh.dim_tiempo dt_ini ON dt_ini.fecha_completa = o.f_inicio
-LEFT JOIN dwh.dim_tiempo dt_fin ON dt_fin.fecha_completa = o.f_fin
-LEFT JOIN grp_pol_stg gps ON gps.ci_pac = o.ci_pac
-LEFT JOIN grp_pol_dwh gpd ON gpd.miembros = gps.miembros
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM dwh.hecho_hospitalizacion h
-    WHERE h.paciente = dp.sk_paciente
-      AND h.cama = dc.sk_cama
-      AND h.fecha_inicio = dt_ini.sk_tiempo
-      AND h.numero_ingreso = o.id_ingreso
-);</sql>
-    <set_params>N</set_params>
-    <insert_field/>
-    <update_field/>
-    <delete_field/>
-    <read_field/>
-    <arguments>
-    </arguments>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1000</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
     <name>Cargar hecho facturacion</name>
     <type>ExecSQL</type>
     <description/>
@@ -983,7 +737,7 @@ WHERE NOT EXISTS (
     <single_statement>N</single_statement>
     <replace_variables>N</replace_variables>
     <quoteString>N</quoteString>
-    <sql>-- 1. Actualizar facturas ya cargadas cuando cambia su estado de pago o se registra fecha de cobro
+    <sql>-- 1. Actualizar facturas ya cargadas cuando cambia estado o fecha de cobro
 UPDATE dwh.hecho_facturacion h
 SET
     fecha_cobro = dt_cob.sk_tiempo,
@@ -1028,7 +782,20 @@ JOIN det_agrupado d ON d.id_factura = f.id_factura
 JOIN dwh.dim_tipo_servicio dts ON UPPER(TRIM(dts.descripcion)) = UPPER(TRIM(d.tipo_servicio))
 JOIN dwh.dim_tiempo dt_emi ON dt_emi.fecha_completa = f.f_emision
 LEFT JOIN dwh.dim_tiempo dt_cob ON dt_cob.fecha_completa = f.f_pago
-JOIN dwh.dim_paciente dp ON dp.ci_paciente = f.ci_pac AND dp.indicador_actual = 1
+JOIN LATERAL (
+    SELECT p.sk_paciente
+    FROM dwh.dim_paciente p
+    WHERE p.ci_paciente = f.ci_pac
+    ORDER BY
+        CASE
+            WHEN f.f_emision >= p.fecha_inicio::date
+             AND (p.fecha_fin IS NULL OR f.f_emision &lt; p.fecha_fin::date) THEN 0
+            WHEN f.f_emision &lt; p.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        p.fecha_inicio ASC, p.sk_paciente ASC
+    LIMIT 1
+) dp ON TRUE
 JOIN dwh.dim_aseguradora da ON da.id_aseguradora = COALESCE(f.id_aseguradora, 0)
 JOIN dwh.dim_estado_factura def ON UPPER(TRIM(def.descripcion)) = UPPER(TRIM(f.estado_pago))
 WHERE NOT EXISTS (
@@ -1104,8 +871,21 @@ SELECT
     hp.sistolica,
     hp.diastolica
 FROM hist_parseada hp
-JOIN dwh.dim_paciente dp ON dp.ci_paciente = hp.ci_pac AND dp.indicador_actual = 1
 LEFT JOIN staging.stg_oltp_historia_medica hm ON hm.ci_pac = hp.ci_pac
+JOIN LATERAL (
+    SELECT p.sk_paciente
+    FROM dwh.dim_paciente p
+    WHERE p.ci_paciente = hp.ci_pac
+    ORDER BY
+        CASE
+            WHEN COALESCE(hp.fecha_dt, hm.f_elaboracion) >= p.fecha_inicio::date
+             AND (p.fecha_fin IS NULL OR COALESCE(hp.fecha_dt, hm.f_elaboracion) &lt; p.fecha_fin::date) THEN 0
+            WHEN COALESCE(hp.fecha_dt, hm.f_elaboracion) &lt; p.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        p.fecha_inicio ASC, p.sk_paciente ASC
+    LIMIT 1
+) dp ON TRUE
 JOIN dwh.dim_tiempo dt ON dt.fecha_completa = COALESCE(hp.fecha_dt, hm.f_elaboracion)
 WHERE NOT EXISTS (
     SELECT 1
@@ -1130,6 +910,438 @@ WHERE NOT EXISTS (
     </remotesteps>
     <GUI>
       <xloc>1400</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Cargar hecho hospitalizacion</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Proyecto_BI</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>-- 1. Actualizar hospitalizaciones existentes
+UPDATE dwh.hecho_hospitalizacion h
+SET
+    estado_hospitalizacion = deh.sk_estado_hospitalizacion,
+    fecha_fin = dt_fin.sk_tiempo,
+    dias_estadia = COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio))::integer,
+    dias_cubiertos_seguro = o.dias_cubiertos_seguro::integer,
+    costo_diario = o.costo_diario::numeric(12,2),
+    costo_total = (COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio), 0) * COALESCE(o.costo_diario, 0))::numeric(12,2)
+FROM staging.stg_oltp_ocupa o
+JOIN LATERAL (
+    SELECT p.sk_paciente
+    FROM dwh.dim_paciente p
+    WHERE p.ci_paciente = o.ci_pac
+    ORDER BY
+        CASE
+            WHEN o.f_inicio >= p.fecha_inicio::date
+             AND (p.fecha_fin IS NULL OR o.f_inicio &lt; p.fecha_fin::date) THEN 0
+            WHEN o.f_inicio &lt; p.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        p.fecha_inicio ASC, p.sk_paciente ASC
+    LIMIT 1
+) dp ON TRUE
+JOIN LATERAL (
+    SELECT c.sk_cama
+    FROM dwh.dim_cama c
+    WHERE c.id_cama = o.id_number_cama
+    ORDER BY
+        CASE
+            WHEN o.f_inicio >= c.fecha_inicio::date
+             AND (c.fecha_fin IS NULL OR o.f_inicio &lt; c.fecha_fin::date) THEN 0
+            WHEN o.f_inicio &lt; c.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        c.fecha_inicio ASC, c.sk_cama ASC
+    LIMIT 1
+) dc ON TRUE
+JOIN dwh.dim_estado_hospitalizacion deh ON UPPER(TRIM(deh.descripcion)) = UPPER(TRIM(o.status))
+JOIN dwh.dim_tiempo dt_ini ON dt_ini.fecha_completa = o.f_inicio
+LEFT JOIN dwh.dim_tiempo dt_fin ON dt_fin.fecha_completa = o.f_fin
+WHERE h.paciente = dp.sk_paciente
+  AND h.cama = dc.sk_cama
+  AND h.fecha_inicio = dt_ini.sk_tiempo
+  AND h.numero_ingreso = o.id_ingreso
+  AND (
+      h.estado_hospitalizacion IS DISTINCT FROM deh.sk_estado_hospitalizacion
+      OR h.fecha_fin IS DISTINCT FROM dt_fin.sk_tiempo
+      OR h.dias_estadia IS DISTINCT FROM COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio))::integer
+  );
+
+-- 2. Insertar nuevas hospitalizaciones
+INSERT INTO dwh.hecho_hospitalizacion (
+    paciente, cama, grupo_polizas, estado_hospitalizacion,
+    fecha_inicio, fecha_fin, numero_ingreso,
+    dias_estadia, dias_cubiertos_seguro, costo_diario, costo_total
+)
+WITH pol_pac AS (
+    SELECT c.ci_pac, dpo.sk_poliza,
+           MAX(CASE WHEN UPPER(TRIM(c.tipo_poliza)) = 'PRINCIPAL' THEN 1 ELSE 0 END)::smallint AS ind_p
+    FROM staging.stg_polizas_consolidadas c
+    JOIN dwh.dim_poliza dpo ON dpo.numero_poliza = c.numero_poliza
+    GROUP BY c.ci_pac, dpo.sk_poliza
+),
+grp_pol_stg AS (
+    SELECT ci_pac, ARRAY_AGG(sk_poliza || ':' || ind_p ORDER BY sk_poliza) AS miembros
+    FROM pol_pac GROUP BY ci_pac
+),
+grp_pol_dwh AS (
+    SELECT fk_grupo_polizas, ARRAY_AGG(fk_poliza || ':' || indicador_principal ORDER BY fk_poliza) AS miembros
+    FROM dwh.puente_polizas GROUP BY fk_grupo_polizas
+)
+SELECT
+    dp.sk_paciente,
+    dc.sk_cama,
+    COALESCE(gpd.fk_grupo_polizas, (SELECT sk_grupo_polizas FROM dwh.dim_grupo_polizas WHERE cantidad = 0 LIMIT 1)),
+    deh.sk_estado_hospitalizacion,
+    dt_ini.sk_tiempo,
+    dt_fin.sk_tiempo,
+    o.id_ingreso,
+    COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio))::integer,
+    o.dias_cubiertos_seguro::integer,
+    o.costo_diario::numeric(12,2),
+    (COALESCE(o.cantidad_dias, (o.f_fin - o.f_inicio), 0) * COALESCE(o.costo_diario, 0))::numeric(12,2)
+FROM staging.stg_oltp_ocupa o
+JOIN LATERAL (
+    SELECT p.sk_paciente
+    FROM dwh.dim_paciente p
+    WHERE p.ci_paciente = o.ci_pac
+    ORDER BY
+        CASE
+            WHEN o.f_inicio >= p.fecha_inicio::date
+             AND (p.fecha_fin IS NULL OR o.f_inicio &lt; p.fecha_fin::date) THEN 0
+            WHEN o.f_inicio &lt; p.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        p.fecha_inicio ASC, p.sk_paciente ASC
+    LIMIT 1
+) dp ON TRUE
+JOIN LATERAL (
+    SELECT c.sk_cama
+    FROM dwh.dim_cama c
+    WHERE c.id_cama = o.id_number_cama
+    ORDER BY
+        CASE
+            WHEN o.f_inicio >= c.fecha_inicio::date
+             AND (c.fecha_fin IS NULL OR o.f_inicio &lt; c.fecha_fin::date) THEN 0
+            WHEN o.f_inicio &lt; c.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        c.fecha_inicio ASC, c.sk_cama ASC
+    LIMIT 1
+) dc ON TRUE
+JOIN dwh.dim_estado_hospitalizacion deh ON UPPER(TRIM(deh.descripcion)) = UPPER(TRIM(o.status))
+JOIN dwh.dim_tiempo dt_ini ON dt_ini.fecha_completa = o.f_inicio
+LEFT JOIN dwh.dim_tiempo dt_fin ON dt_fin.fecha_completa = o.f_fin
+LEFT JOIN grp_pol_stg gps ON gps.ci_pac = o.ci_pac
+LEFT JOIN grp_pol_dwh gpd ON gpd.miembros = gps.miembros
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dwh.hecho_hospitalizacion h
+    WHERE h.paciente = dp.sk_paciente
+      AND h.cama = dc.sk_cama
+      AND h.fecha_inicio = dt_ini.sk_tiempo
+      AND h.numero_ingreso = o.id_ingreso
+);</sql>
+    <set_params>N</set_params>
+    <insert_field/>
+    <update_field/>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1000</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Cargar hecho intervencion</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Proyecto_BI</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>INSERT INTO dwh.hecho_intervencion (
+    paciente, intervencion, equipo_medicos, equipo_personal, grupo_polizas,
+    fecha, numero_ingreso, duracion, gasto_equipos, honorario_equipo, costo
+)
+WITH eq_med_stg AS (
+    SELECT pm.id_practica, ARRAY_AGG(DISTINCT dm.sk_medico ORDER BY dm.sk_medico) AS miembros
+    FROM staging.stg_oltp_practica_medicos pm
+    JOIN staging.stg_oltp_practica pr ON pr.id_practica = pm.id_practica
+    JOIN LATERAL (
+        SELECT m.sk_medico
+        FROM dwh.dim_medico m
+        WHERE m.ci_medico = pm.ci_medico
+        ORDER BY
+            CASE
+                WHEN pr.f >= m.fecha_inicio::date
+                 AND (m.fecha_fin IS NULL OR pr.f &lt; m.fecha_fin::date) THEN 0
+                WHEN pr.f &lt; m.fecha_inicio::date THEN 1
+                ELSE 2
+            END ASC,
+            m.fecha_inicio ASC, m.sk_medico ASC
+        LIMIT 1
+    ) dm ON TRUE
+    GROUP BY pm.id_practica
+),
+eq_med_dwh AS (
+    SELECT fk_equipo_medicos, ARRAY_AGG(fk_medico ORDER BY fk_medico) AS miembros
+    FROM dwh.puente_medicos GROUP BY fk_equipo_medicos
+),
+eq_pers_stg AS (
+    SELECT pp.id_practica, ARRAY_AGG(DISTINCT dp.sk_personal ORDER BY dp.sk_personal) AS miembros
+    FROM staging.stg_oltp_practica_personal pp
+    JOIN staging.stg_oltp_practica pr ON pr.id_practica = pp.id_practica
+    JOIN LATERAL (
+        SELECT ps.sk_personal
+        FROM dwh.dim_personal_sanitario ps
+        WHERE ps.ci_personal = pp.ci_personal
+        ORDER BY
+            CASE
+                WHEN pr.f >= ps.fecha_inicio::date
+                 AND (ps.fecha_fin IS NULL OR pr.f &lt; ps.fecha_fin::date) THEN 0
+                WHEN pr.f &lt; ps.fecha_inicio::date THEN 1
+                ELSE 2
+            END ASC,
+            ps.fecha_inicio ASC, ps.sk_personal ASC
+        LIMIT 1
+    ) dp ON TRUE
+    GROUP BY pp.id_practica
+),
+eq_pers_dwh AS (
+    SELECT fk_equipo_personal, ARRAY_AGG(fk_personal_sanitario ORDER BY fk_personal_sanitario) AS miembros
+    FROM dwh.puente_personal_sanitario GROUP BY fk_equipo_personal
+),
+pol_pac AS (
+    SELECT c.ci_pac, dpo.sk_poliza,
+           MAX(CASE WHEN UPPER(TRIM(c.tipo_poliza)) = 'PRINCIPAL' THEN 1 ELSE 0 END)::smallint AS ind_p
+    FROM staging.stg_polizas_consolidadas c
+    JOIN dwh.dim_poliza dpo ON dpo.numero_poliza = c.numero_poliza
+    GROUP BY c.ci_pac, dpo.sk_poliza
+),
+grp_pol_stg AS (
+    SELECT ci_pac, ARRAY_AGG(sk_poliza || ':' || ind_p ORDER BY sk_poliza) AS miembros
+    FROM pol_pac GROUP BY ci_pac
+),
+grp_pol_dwh AS (
+    SELECT fk_grupo_polizas, ARRAY_AGG(fk_poliza || ':' || indicador_principal ORDER BY fk_poliza) AS miembros
+    FROM dwh.puente_polizas GROUP BY fk_grupo_polizas
+)
+SELECT
+    dp.sk_paciente,
+    di.sk_intervencion,
+    COALESCE(emd.fk_equipo_medicos, (SELECT sk_equipo_medicos FROM dwh.dim_equipo_medicos WHERE cantidad = 0 LIMIT 1)),
+    COALESCE(epd.fk_equipo_personal, (SELECT sk_equipo_personal FROM dwh.dim_equipo_personal_sanitario WHERE cantidad = 0 LIMIT 1)),
+    COALESCE(gpd.fk_grupo_polizas, (SELECT sk_grupo_polizas FROM dwh.dim_grupo_polizas WHERE cantidad = 0 LIMIT 1)),
+    dt.sk_tiempo,
+    pr.id_ingreso,
+    pr.duracion::numeric(10,2),
+    pr.gasto_equipos::numeric(12,2),
+    pr.honorario_equipo::numeric(12,2),
+    pr.costo::numeric(12,2)
+FROM staging.stg_oltp_practica pr
+JOIN LATERAL (
+    SELECT p.sk_paciente
+    FROM dwh.dim_paciente p
+    WHERE p.ci_paciente = pr.ci_pac
+    ORDER BY
+        CASE
+            WHEN pr.f >= p.fecha_inicio::date
+             AND (p.fecha_fin IS NULL OR pr.f &lt; p.fecha_fin::date) THEN 0
+            WHEN pr.f &lt; p.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        p.fecha_inicio ASC, p.sk_paciente ASC
+    LIMIT 1
+) dp ON TRUE
+JOIN dwh.dim_intervencion di ON di.id_intervencion = pr.id_intervencion
+JOIN dwh.dim_tiempo dt ON dt.fecha_completa = pr.f
+LEFT JOIN eq_med_stg ems ON ems.id_practica = pr.id_practica
+LEFT JOIN eq_med_dwh emd ON emd.miembros = ems.miembros
+LEFT JOIN eq_pers_stg eps ON eps.id_practica = pr.id_practica
+LEFT JOIN eq_pers_dwh epd ON epd.miembros = eps.miembros
+LEFT JOIN grp_pol_stg gps ON gps.ci_pac = pr.ci_pac
+LEFT JOIN grp_pol_dwh gpd ON gpd.miembros = gps.miembros
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dwh.hecho_intervencion h
+    WHERE h.paciente = dp.sk_paciente
+      AND h.intervencion = di.sk_intervencion
+      AND h.fecha = dt.sk_tiempo
+      AND h.numero_ingreso = pr.id_ingreso
+);</sql>
+    <set_params>N</set_params>
+    <insert_field/>
+    <update_field/>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Cargar hecho tratamiento</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Proyecto_BI</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>INSERT INTO dwh.hecho_tratamiento (
+    medico, paciente, tratamiento, medicina,
+    fecha_elaboracion, fecha_inicio, fecha_fin,
+    numero_ingreso, cantidad_dias_aplicacion, dosis_unitaria, dosis_diarias, costo_total
+)
+WITH lineas AS (
+    SELECT
+        p.id_prescribe, p.ci_medico, p.ci_pac, p.id_tratamiento, p.id_ingreso,
+        p.f_elaboracion, p.dosis_unitaria, p.frecuencia_diaria, p.dias_aplicacion,
+        a.id_medicina, a.cant_dias, a.f_inicio, a.f_fin, t.costo,
+        COUNT(*) OVER (PARTITION BY p.id_prescribe) AS cant_medicinas
+    FROM staging.stg_oltp_prescribe p
+    JOIN staging.stg_oltp_aplica a ON a.id_tratamiento = p.id_tratamiento
+    JOIN staging.stg_oltp_tratamiento t ON t.id_tratamiento = p.id_tratamiento
+)
+SELECT
+    dm.sk_medico,
+    dp.sk_paciente,
+    dtr.sk_tratamiento,
+    dmed.sk_medicina,
+    dt_elab.sk_tiempo,
+    dt_ini.sk_tiempo,
+    dt_fin.sk_tiempo,
+    l.id_ingreso,
+    COALESCE(l.cant_dias, l.dias_aplicacion)::integer AS cantidad_dias_aplicacion,
+    l.dosis_unitaria::numeric(10,2),
+    (COALESCE(l.dosis_unitaria, 1) * COALESCE(l.frecuencia_diaria, 1))::numeric(10,2) AS dosis_diarias,
+    ROUND((l.costo / NULLIF(l.cant_medicinas, 0))::numeric, 2)::numeric(12,2) AS costo_total
+FROM lineas l
+JOIN LATERAL (
+    SELECT m.sk_medico
+    FROM dwh.dim_medico m
+    WHERE m.ci_medico = l.ci_medico
+    ORDER BY
+        CASE
+            WHEN l.f_elaboracion >= m.fecha_inicio::date
+             AND (m.fecha_fin IS NULL OR l.f_elaboracion &lt; m.fecha_fin::date) THEN 0
+            WHEN l.f_elaboracion &lt; m.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        m.fecha_inicio ASC, m.sk_medico ASC
+    LIMIT 1
+) dm ON TRUE
+JOIN LATERAL (
+    SELECT p.sk_paciente
+    FROM dwh.dim_paciente p
+    WHERE p.ci_paciente = l.ci_pac
+    ORDER BY
+        CASE
+            WHEN l.f_elaboracion >= p.fecha_inicio::date
+             AND (p.fecha_fin IS NULL OR l.f_elaboracion &lt; p.fecha_fin::date) THEN 0
+            WHEN l.f_elaboracion &lt; p.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        p.fecha_inicio ASC, p.sk_paciente ASC
+    LIMIT 1
+) dp ON TRUE
+JOIN dwh.dim_tratamiento dtr ON dtr.id_tratamiento = l.id_tratamiento
+JOIN LATERAL (
+    SELECT med.sk_medicina
+    FROM dwh.dim_medicina med
+    WHERE med.id_medicina = l.id_medicina
+    ORDER BY
+        CASE
+            WHEN l.f_elaboracion >= med.fecha_inicio::date
+             AND (med.fecha_fin IS NULL OR l.f_elaboracion &lt; med.fecha_fin::date) THEN 0
+            WHEN l.f_elaboracion &lt; med.fecha_inicio::date THEN 1
+            ELSE 2
+        END ASC,
+        med.fecha_inicio ASC, med.sk_medicina ASC
+    LIMIT 1
+) dmed ON TRUE
+JOIN dwh.dim_tiempo dt_elab ON dt_elab.fecha_completa = l.f_elaboracion
+JOIN dwh.dim_tiempo dt_ini ON dt_ini.fecha_completa = l.f_inicio
+JOIN dwh.dim_tiempo dt_fin ON dt_fin.fecha_completa = l.f_fin
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dwh.hecho_tratamiento h
+    WHERE h.medico = dm.sk_medico
+      AND h.paciente = dp.sk_paciente
+      AND h.tratamiento = dtr.sk_tratamiento
+      AND h.medicina = dmed.sk_medicina
+      AND h.fecha_elaboracion = dt_elab.sk_tiempo
+      AND h.numero_ingreso = l.id_ingreso
+);</sql>
+    <set_params>N</set_params>
+    <insert_field/>
+    <update_field/>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>400</xloc>
       <yloc>100</yloc>
       <draw>Y</draw>
     </GUI>
