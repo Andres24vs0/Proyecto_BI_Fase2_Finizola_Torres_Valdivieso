@@ -1,0 +1,248 @@
+table 'dwh dim_paciente'
+	lineageTag: 11287277-26b6-4710-bc8d-01dea02abac0
+
+	column sk_paciente
+		dataType: int64
+		formatString: 0
+		lineageTag: 6975e48c-3bc9-4071-8f8d-4ef4ba81af04
+		summarizeBy: none
+		sourceColumn: sk_paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_paciente
+		dataType: double
+		lineageTag: 4be12022-5323-487b-a50a-b07d801f9904
+		summarizeBy: sum
+		sourceColumn: ci_paciente
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre
+		dataType: string
+		lineageTag: 9ddd3193-8edc-43ca-8a5b-6bfa9fd8535f
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column apellido
+		dataType: string
+		lineageTag: 51210ea0-2871-4d58-bbe6-613af685d659
+		summarizeBy: none
+		sourceColumn: apellido
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_nacimiento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 622ff9c9-efb7-4731-abf9-2846e5f93a1c
+		summarizeBy: none
+		sourceColumn: fecha_nacimiento
+
+		variation Variation
+			isDefault
+			relationship: 58029cd8-594f-477a-a2b8-264574b984c8
+			defaultHierarchy: LocalDateTable_851f4551-65b4-477f-b033-f91d23608852.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tipo_sangre
+		dataType: string
+		lineageTag: 517791a8-a835-4857-a25c-f8e3fe1c3c49
+		summarizeBy: none
+		sourceColumn: tipo_sangre
+
+		annotation SummarizationSetBy = Automatic
+
+	column nacionalidad
+		dataType: string
+		lineageTag: 9df70c84-5653-4a24-84e3-58c6d67d7e09
+		summarizeBy: none
+		sourceColumn: nacionalidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_fumador
+		dataType: int64
+		formatString: 0
+		lineageTag: 70603f67-1def-4b2f-87cb-be682174ae47
+		summarizeBy: sum
+		sourceColumn: indicador_fumador
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_hipertenso
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f05c035-ea81-4ab0-900a-8d87bcc59730
+		summarizeBy: sum
+		sourceColumn: indicador_hipertenso
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_artritis
+		dataType: int64
+		formatString: 0
+		lineageTag: cf3a4cec-ab2d-4745-8e77-711021800a36
+		summarizeBy: sum
+		sourceColumn: indicador_artritis
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_osteoporosis
+		dataType: int64
+		formatString: 0
+		lineageTag: 38e12a41-1a8f-43ff-aad4-f4b5fac4254b
+		summarizeBy: sum
+		sourceColumn: indicador_osteoporosis
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_diabetes
+		dataType: int64
+		formatString: 0
+		lineageTag: 387cd06a-2c09-46e2-b0ff-23b140c980c2
+		summarizeBy: sum
+		sourceColumn: indicador_diabetes
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_problemas_respiratorios
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c1769fd-2e32-4e00-a5a3-e6d99ababf64
+		summarizeBy: sum
+		sourceColumn: indicador_problemas_respiratorios
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_sx
+		dataType: double
+		lineageTag: 7c40e5f5-ad85-47d1-ad81-321ba3928e13
+		summarizeBy: sum
+		sourceColumn: id_sx
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descripcion_sx
+		dataType: string
+		lineageTag: bba8f711-bf5b-4033-85c8-2bcad8afe4b7
+		summarizeBy: none
+		sourceColumn: descripcion_sx
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_estado_civil
+		dataType: double
+		lineageTag: 6c14d620-3cf4-4ecc-8ec7-d6486b467644
+		summarizeBy: sum
+		sourceColumn: id_estado_civil
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descripcion_estado_civil
+		dataType: string
+		lineageTag: a3eccadf-fc14-416e-9bc8-b97f40a13af2
+		summarizeBy: none
+		sourceColumn: descripcion_estado_civil
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_estado
+		dataType: double
+		lineageTag: 149d5c3e-f0e2-4609-a1a0-19d202f4be77
+		summarizeBy: sum
+		sourceColumn: id_estado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre_estado
+		dataType: string
+		lineageTag: bcb0095d-0096-43e1-9c20-c0b31c2ecb44
+		summarizeBy: none
+		sourceColumn: nombre_estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_ciudad
+		dataType: double
+		lineageTag: 4aa1fb7c-3db4-49d5-bc75-37213c2d1d37
+		summarizeBy: sum
+		sourceColumn: id_ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre_ciudad
+		dataType: string
+		lineageTag: f9666e7b-e914-4034-a28f-c71afd958009
+		summarizeBy: none
+		sourceColumn: nombre_ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_inicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 898a0fa1-c1d2-44cc-9a79-4b68d3185b68
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+		variation Variation
+			isDefault
+			relationship: 41b8637b-73f6-4fc0-baa3-98aa40e9d199
+			defaultHierarchy: LocalDateTable_7d11e9e5-bf8d-4d5d-9904-04a00e3c6417.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_fin
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b79c4ae1-fbe7-42d7-af38-463d751b3269
+		summarizeBy: none
+		sourceColumn: fecha_fin
+
+		variation Variation
+			isDefault
+			relationship: 6af04299-fd08-46c4-85af-32a3838fded7
+			defaultHierarchy: LocalDateTable_8398f8ac-8f11-4c91-b50b-0845c0b1d52c.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column indicador_actual
+		dataType: int64
+		formatString: 0
+		lineageTag: e210ee60-d414-4173-bba7-637455a5ec00
+		summarizeBy: sum
+		sourceColumn: indicador_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_paciente' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_paciente = Origen{[Schema="dwh",Item="dim_paciente"]}[Data]
+				in
+				    dwh_dim_paciente
+
+	annotation PBI_ResultType = Table
+

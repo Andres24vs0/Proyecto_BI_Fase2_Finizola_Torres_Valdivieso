@@ -1,0 +1,49 @@
+table 'dwh dim_diagnostico'
+	lineageTag: 25dfcdf6-a9b5-4ded-b1cb-b483c1701e1a
+
+	column sk_diagnostico
+		dataType: int64
+		formatString: 0
+		lineageTag: adf5f34a-52ff-4858-934c-adfcec872dea
+		summarizeBy: none
+		sourceColumn: sk_diagnostico
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_diagnostico
+		dataType: double
+		lineageTag: 2e4bc752-5477-40aa-b57a-5e7657cdfe56
+		summarizeBy: none
+		sourceColumn: id_diagnostico
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre
+		dataType: string
+		lineageTag: 62579278-9484-4f61-bd73-c0a7480bc591
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 4a98e07d-b59a-4842-91e7-821a6bd89319
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_diagnostico' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_diagnostico = Origen{[Schema="dwh",Item="dim_diagnostico"]}[Data]
+				in
+				    dwh_dim_diagnostico
+
+	annotation PBI_ResultType = Table
+

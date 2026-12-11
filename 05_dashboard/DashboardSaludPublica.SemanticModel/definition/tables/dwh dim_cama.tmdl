@@ -1,0 +1,130 @@
+table 'dwh dim_cama'
+	lineageTag: 00a3a4e7-4682-4d99-a522-7d8e8b523fd5
+
+	column sk_cama
+		dataType: int64
+		formatString: 0
+		lineageTag: bf25d4aa-269a-4d98-8d6d-e402ad0d61d7
+		summarizeBy: none
+		sourceColumn: sk_cama
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cama
+		dataType: double
+		lineageTag: 238b0735-5c91-4a1b-9354-7843151025d9
+		summarizeBy: sum
+		sourceColumn: id_cama
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column piso_area
+		dataType: double
+		lineageTag: c46814d2-5a64-4c0a-ba96-b0b92c8e0fdd
+		summarizeBy: sum
+		sourceColumn: piso_area
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_especialidad_area
+		dataType: double
+		lineageTag: 6ca141db-5d1a-4bca-9844-851a35f22573
+		summarizeBy: sum
+		sourceColumn: id_especialidad_area
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descripcion_especialidad_area
+		dataType: string
+		lineageTag: 64ede095-a322-42a7-8aaa-cfa77767c3bd
+		summarizeBy: none
+		sourceColumn: descripcion_especialidad_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_medico_jefe_area
+		dataType: double
+		lineageTag: 0528a719-10d9-48e2-b246-27b65c222755
+		summarizeBy: sum
+		sourceColumn: ci_medico_jefe_area
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre_medico_jefe_area
+		dataType: string
+		lineageTag: c9b7a55d-69b2-4a4c-8a44-1d8a9050fef5
+		summarizeBy: none
+		sourceColumn: nombre_medico_jefe_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column pasillo
+		dataType: double
+		lineageTag: ed17074b-7d41-40af-89b5-507299279896
+		summarizeBy: sum
+		sourceColumn: pasillo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fecha_inicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1a1b13a2-8d53-418a-9139-da86232f51b4
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+		variation Variation
+			isDefault
+			relationship: f6bdcea3-eac7-4b47-afd0-e49d4474a570
+			defaultHierarchy: LocalDateTable_9e738377-93f0-455a-b5a9-e87b0719685e.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_fin
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: edbfcfb9-4de0-4779-bfba-da10ea6a6c70
+		summarizeBy: none
+		sourceColumn: fecha_fin
+
+		variation Variation
+			isDefault
+			relationship: bc65b5b3-6710-4001-bfd0-058d9a80aeb7
+			defaultHierarchy: LocalDateTable_a9be99df-987f-4d0b-a26b-7a9532f390bd.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column indicador_actual
+		dataType: int64
+		formatString: 0
+		lineageTag: 32914455-4681-4b0d-90dd-afae9cc903ae
+		summarizeBy: sum
+		sourceColumn: indicador_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_cama' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_cama = Origen{[Schema="dwh",Item="dim_cama"]}[Data]
+				in
+				    dwh_dim_cama
+
+	annotation PBI_ResultType = Table
+

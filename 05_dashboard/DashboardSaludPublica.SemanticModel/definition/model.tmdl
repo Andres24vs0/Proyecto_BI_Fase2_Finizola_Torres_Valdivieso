@@ -1,0 +1,64 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["PuertoServidor","BaseDatos","dwh dim_diagnostico","dwh dim_efecto_secundario","dwh dim_enfermedad","dwh dim_equipo_medicos","dwh dim_equipo_personal_sanitario","dwh dim_estado_factura","dwh dim_estado_hospitalizacion","dwh dim_grupo_polizas","dwh dim_intervencion","dwh dim_medicina","dwh dim_medico","dwh dim_paciente","dwh dim_personal_sanitario","dwh dim_poliza","dwh dim_situacion_epidemiologica","dwh dim_tiempo","dwh dim_tipo_servicio","dwh dim_tratamiento","dwh hecho_diagnostico","dwh hecho_efecto_secundario_tratamiento","dwh hecho_epidemiologia","dwh hecho_facturacion","dwh hecho_historia_medica","dwh hecho_hospitalizacion","dwh hecho_intervencion","dwh hecho_tratamiento","dwh puente_medicos","dwh puente_personal_sanitario","dwh puente_polizas","dwh dim_cama","dwh dim_aseguradora"]
+
+ref table 'dwh dim_diagnostico'
+ref table 'dwh dim_efecto_secundario'
+ref table 'dwh dim_enfermedad'
+ref table 'dwh dim_equipo_medicos'
+ref table 'dwh dim_equipo_personal_sanitario'
+ref table 'dwh dim_estado_factura'
+ref table 'dwh dim_estado_hospitalizacion'
+ref table 'dwh dim_grupo_polizas'
+ref table 'dwh dim_intervencion'
+ref table 'dwh dim_medicina'
+ref table DateTableTemplate_763aa91b-69f8-41c1-84ea-04279eb68bc3
+ref table LocalDateTable_17a1672f-fb8a-42c9-a096-9dad85c4a9fc
+ref table LocalDateTable_966849d5-7092-4988-88f1-1cd53ed86dc1
+ref table 'dwh dim_medico'
+ref table LocalDateTable_c0e5f9b6-5010-479a-a5ae-46f4dc4d5506
+ref table LocalDateTable_01971eb2-0397-49d0-998c-f67186f6f09e
+ref table LocalDateTable_5ebf747c-009d-45b2-a6c4-9051b7dbc42a
+ref table LocalDateTable_05185297-ab9d-40b9-b0f9-a9ef533df609
+ref table 'dwh dim_paciente'
+ref table LocalDateTable_851f4551-65b4-477f-b033-f91d23608852
+ref table LocalDateTable_7d11e9e5-bf8d-4d5d-9904-04a00e3c6417
+ref table LocalDateTable_8398f8ac-8f11-4c91-b50b-0845c0b1d52c
+ref table 'dwh dim_personal_sanitario'
+ref table LocalDateTable_718c5bb5-dcab-4f4a-a456-c2a403dc1673
+ref table LocalDateTable_5e5b95b3-1d61-4b11-b7d4-bc8b28707b57
+ref table 'dwh dim_poliza'
+ref table 'dwh dim_situacion_epidemiologica'
+ref table 'dwh dim_tiempo'
+ref table LocalDateTable_1e9efb60-5be4-44b8-8831-5d42943d8815
+ref table 'dwh dim_tipo_servicio'
+ref table 'dwh dim_tratamiento'
+ref table 'dwh hecho_diagnostico'
+ref table 'dwh hecho_efecto_secundario_tratamiento'
+ref table 'dwh hecho_epidemiologia'
+ref table 'dwh hecho_facturacion'
+ref table 'dwh hecho_historia_medica'
+ref table 'dwh hecho_hospitalizacion'
+ref table 'dwh hecho_intervencion'
+ref table 'dwh hecho_tratamiento'
+ref table 'dwh puente_medicos'
+ref table 'dwh puente_personal_sanitario'
+ref table 'dwh puente_polizas'
+ref table 'dwh dim_cama'
+ref table LocalDateTable_9e738377-93f0-455a-b5a9-e87b0719685e
+ref table LocalDateTable_a9be99df-987f-4d0b-a26b-7a9532f390bd
+ref table 'dwh dim_aseguradora'
+
+ref cultureInfo es-ES
+

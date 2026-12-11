@@ -1,0 +1,186 @@
+table 'dwh dim_medicina'
+	lineageTag: bdba81b5-3274-4b1b-818a-dca12a94b4fd
+
+	column sk_medicina
+		dataType: int64
+		formatString: 0
+		lineageTag: e3aee4b9-15b6-4971-92d4-8ab3d160b7fd
+		summarizeBy: none
+		sourceColumn: sk_medicina
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_medicina
+		dataType: double
+		lineageTag: ec5bfb3c-068c-4362-904e-78aa6c6641dd
+		summarizeBy: sum
+		sourceColumn: id_medicina
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre
+		dataType: string
+		lineageTag: d9920cd6-fdd9-4bbf-811f-29e1ab42b740
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column presentacion
+		dataType: string
+		lineageTag: 050d3baa-62bb-4dce-b7ea-d84cce98e711
+		summarizeBy: none
+		sourceColumn: presentacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column posologia
+		dataType: string
+		lineageTag: f30ea50c-5264-47a3-87ee-c24ba31af2a5
+		summarizeBy: none
+		sourceColumn: posologia
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidad_medida
+		dataType: string
+		lineageTag: 094b6ff9-873b-4112-baa2-d09e81232e62
+		summarizeBy: none
+		sourceColumn: unidad_medida
+
+		annotation SummarizationSetBy = Automatic
+
+	column efectos_secundarios_escritos
+		dataType: string
+		lineageTag: 73795d2b-4081-4f4f-8c44-a0ca9d51c461
+		summarizeBy: none
+		sourceColumn: efectos_secundarios_escritos
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_estado_proveedor
+		dataType: double
+		lineageTag: c8819d17-dbf9-496a-a8f7-075fce8a55a7
+		summarizeBy: sum
+		sourceColumn: id_estado_proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre_estado_proveedor
+		dataType: string
+		lineageTag: 1e1e1a7e-6da1-4446-bc5a-40e87fd30ee1
+		summarizeBy: none
+		sourceColumn: nombre_estado_proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_ciudad_proveedor
+		dataType: double
+		lineageTag: ac6004fb-babc-4e27-ae1a-6d96b64a597d
+		summarizeBy: sum
+		sourceColumn: id_ciudad_proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre_ciudad_proveedor
+		dataType: string
+		lineageTag: cfba293b-bae0-4e1b-bbf4-4728202dbae3
+		summarizeBy: none
+		sourceColumn: nombre_ciudad_proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_tipo_proveedor
+		dataType: double
+		lineageTag: 96b14d00-fda4-454f-8ae5-e57bc22da0d1
+		summarizeBy: sum
+		sourceColumn: id_tipo_proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column desc_tipo_proveedor
+		dataType: string
+		lineageTag: 73cbdb3c-b7d0-49e5-8a2a-601596da2ba7
+		summarizeBy: none
+		sourceColumn: desc_tipo_proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_proveedor
+		dataType: double
+		lineageTag: 6dcda937-d25f-4203-8739-cea85cc0f437
+		summarizeBy: sum
+		sourceColumn: id_proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre_proveedor
+		dataType: string
+		lineageTag: 14ffc94f-fcd9-47d3-8f7f-80dffea2c9fc
+		summarizeBy: none
+		sourceColumn: nombre_proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_inicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 70b6fb8b-5330-42e1-a054-4d7552c2de6a
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+		variation Variation
+			isDefault
+			relationship: 02146e7d-9c84-4deb-8e4c-99ab8b7fce9b
+			defaultHierarchy: LocalDateTable_17a1672f-fb8a-42c9-a096-9dad85c4a9fc.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_fin
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 728b6707-b387-4417-aa94-9508d39a6535
+		summarizeBy: none
+		sourceColumn: fecha_fin
+
+		variation Variation
+			isDefault
+			relationship: a55270aa-ede1-4ed4-a5e8-2d972cd7a843
+			defaultHierarchy: LocalDateTable_966849d5-7092-4988-88f1-1cd53ed86dc1.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column indicador_actual
+		dataType: int64
+		formatString: 0
+		lineageTag: e76abac7-2a6b-479e-97f4-24c3c8058403
+		summarizeBy: sum
+		sourceColumn: indicador_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_medicina' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_medicina = Origen{[Schema="dwh",Item="dim_medicina"]}[Data]
+				in
+				    dwh_dim_medicina
+
+	annotation PBI_ResultType = Table
+

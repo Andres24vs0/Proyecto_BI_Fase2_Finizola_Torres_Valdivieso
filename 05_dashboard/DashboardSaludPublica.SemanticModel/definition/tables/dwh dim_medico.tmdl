@@ -1,0 +1,278 @@
+table 'dwh dim_medico'
+	lineageTag: dca00b16-8a4f-4fc8-af84-dba3edfb03d0
+
+	column sk_medico
+		dataType: int64
+		formatString: 0
+		lineageTag: 59548624-e235-499e-a359-c9b6ea010d16
+		summarizeBy: none
+		sourceColumn: sk_medico
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_medico
+		dataType: double
+		lineageTag: bf74b4ce-c832-4a60-baf4-296c70ddf1ee
+		summarizeBy: sum
+		sourceColumn: ci_medico
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column codigo_colegio_medico
+		dataType: double
+		lineageTag: b773a77d-01a5-474d-819e-cb2d98407b89
+		summarizeBy: sum
+		sourceColumn: codigo_colegio_medico
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre
+		dataType: string
+		lineageTag: c23a8ee6-a9d5-47be-9a88-5b81422d10a9
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column apellido
+		dataType: string
+		lineageTag: f92f2d9e-85b6-4555-ab87-8b8c40a8d16b
+		summarizeBy: none
+		sourceColumn: apellido
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_nacimiento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d82a5cc3-3e69-491e-896a-a579e526ffac
+		summarizeBy: none
+		sourceColumn: fecha_nacimiento
+
+		variation Variation
+			isDefault
+			relationship: 6408c1c5-1692-47f1-aa01-33a1fd3247c6
+			defaultHierarchy: LocalDateTable_c0e5f9b6-5010-479a-a5ae-46f4dc4d5506.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_contratacion
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a741b0d1-948b-42ce-a788-c960a3485741
+		summarizeBy: none
+		sourceColumn: fecha_contratacion
+
+		variation Variation
+			isDefault
+			relationship: e78f29ba-2ba9-456b-9023-5c6f39d77e0a
+			defaultHierarchy: LocalDateTable_01971eb2-0397-49d0-998c-f67186f6f09e.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_especialidad_principal
+		dataType: double
+		lineageTag: 51bc3719-c39b-407a-bd8f-35b45ad039cc
+		summarizeBy: sum
+		sourceColumn: id_especialidad_principal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descripcion_especialidad_principal
+		dataType: string
+		lineageTag: c0907a51-af61-4b40-af90-f4d3a1f41bfa
+		summarizeBy: none
+		sourceColumn: descripcion_especialidad_principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column años_experiencia_especialidad_principal
+		dataType: double
+		lineageTag: 42967f0a-4887-4a80-af86-43f4bd80cb93
+		summarizeBy: sum
+		sourceColumn: años_experiencia_especialidad_principal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column piso_area
+		dataType: double
+		lineageTag: a93f51d0-30fb-424b-9c33-5b5a6a96dcfc
+		summarizeBy: sum
+		sourceColumn: piso_area
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_especialidad_area
+		dataType: double
+		lineageTag: e8ed3c9c-0911-4552-95d6-6ed9e69b66dd
+		summarizeBy: sum
+		sourceColumn: id_especialidad_area
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descripcion_especialidad_area
+		dataType: string
+		lineageTag: 1188b759-5ea2-4600-a758-edbe7dbb26e5
+		summarizeBy: none
+		sourceColumn: descripcion_especialidad_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_medico_jefe_area
+		dataType: double
+		lineageTag: f55ed259-801b-40a0-935c-b466f5369bee
+		summarizeBy: sum
+		sourceColumn: ci_medico_jefe_area
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre_medico_jefe_area
+		dataType: string
+		lineageTag: 1139d1cb-91b4-4199-99bc-398858364bba
+		summarizeBy: none
+		sourceColumn: nombre_medico_jefe_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_sx
+		dataType: double
+		lineageTag: 61577019-14c6-427a-b0c3-f736c9c08d6c
+		summarizeBy: sum
+		sourceColumn: id_sx
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descripcion_sx
+		dataType: string
+		lineageTag: 9fa9dde3-d12c-435a-a290-e1efd96308ca
+		summarizeBy: none
+		sourceColumn: descripcion_sx
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_estado_civil
+		dataType: double
+		lineageTag: c50eb3a1-f269-49a9-9c65-5d8a38cc583c
+		summarizeBy: sum
+		sourceColumn: id_estado_civil
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descripcion_estado_civil
+		dataType: string
+		lineageTag: 2f26ecca-9ba5-4c50-b466-cefe72701bee
+		summarizeBy: none
+		sourceColumn: descripcion_estado_civil
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_estado
+		dataType: double
+		lineageTag: 59f7166c-4437-450f-bf6f-fc5da80f544e
+		summarizeBy: sum
+		sourceColumn: id_estado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre_estado
+		dataType: string
+		lineageTag: 7b5d76cc-c7fd-4bff-a931-ead420fffecc
+		summarizeBy: none
+		sourceColumn: nombre_estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_ciudad
+		dataType: double
+		lineageTag: f2847096-057d-47ad-a8d1-7f036e127b2c
+		summarizeBy: sum
+		sourceColumn: id_ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre_ciudad
+		dataType: string
+		lineageTag: 1ad52787-eb0a-427e-999d-f4dad9cbf8ad
+		summarizeBy: none
+		sourceColumn: nombre_ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_inicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: efdf6264-91ec-485b-87a4-92a437f35474
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+		variation Variation
+			isDefault
+			relationship: f5d616fd-dc6b-4aca-86bc-051ff71f8258
+			defaultHierarchy: LocalDateTable_5ebf747c-009d-45b2-a6c4-9051b7dbc42a.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_fin
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d16a3c73-3d52-4fed-aa34-22e0fd1c0776
+		summarizeBy: none
+		sourceColumn: fecha_fin
+
+		variation Variation
+			isDefault
+			relationship: ba78ebb2-e637-4ec4-8ff4-a3cc0afeeee4
+			defaultHierarchy: LocalDateTable_05185297-ab9d-40b9-b0f9-a9ef533df609.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column indicador_actual
+		dataType: int64
+		formatString: 0
+		lineageTag: d2cfd394-771d-4438-806c-8d052a093884
+		summarizeBy: sum
+		sourceColumn: indicador_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_medico' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_medico = Origen{[Schema="dwh",Item="dim_medico"]}[Data]
+				in
+				    dwh_dim_medico
+
+	annotation PBI_ResultType = Table
+

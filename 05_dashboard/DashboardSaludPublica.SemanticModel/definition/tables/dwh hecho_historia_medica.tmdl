@@ -1,0 +1,98 @@
+table 'dwh hecho_historia_medica'
+	lineageTag: 43f68ad9-4f6b-47d7-8728-49507b1eaf8a
+
+	column sk_hecho_historia
+		dataType: int64
+		formatString: 0
+		lineageTag: 01ac12f6-7990-4b89-ad99-003c635c6df5
+		summarizeBy: sum
+		sourceColumn: sk_hecho_historia
+
+		annotation SummarizationSetBy = Automatic
+
+	column paciente
+		dataType: int64
+		formatString: 0
+		lineageTag: 199dbf0f-22b1-449c-bb66-18d0cb3e464f
+		summarizeBy: none
+		sourceColumn: paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_registro
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d630e3f-d8a5-465d-b907-978fc91aea74
+		summarizeBy: none
+		sourceColumn: fecha_registro
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_historia
+		dataType: double
+		lineageTag: c8cd805a-a8f5-4f6c-9f0f-d250d652e6e8
+		summarizeBy: sum
+		sourceColumn: numero_historia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column edad
+		dataType: int64
+		formatString: 0
+		lineageTag: 3562f5f8-10ee-4a0e-99b6-58d5c35b145a
+		summarizeBy: sum
+		sourceColumn: edad
+
+		annotation SummarizationSetBy = Automatic
+
+	column peso_actual
+		dataType: double
+		lineageTag: 7e836590-071e-475e-b53c-69780e525624
+		summarizeBy: sum
+		sourceColumn: peso_actual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column peso_ideal
+		dataType: double
+		lineageTag: 94a107e5-fdde-4c82-90b5-e0cebcc90e83
+		summarizeBy: sum
+		sourceColumn: peso_ideal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tension_sistolica
+		dataType: int64
+		formatString: 0
+		lineageTag: f3541776-c3c4-4f97-8c84-720466debc2e
+		summarizeBy: sum
+		sourceColumn: tension_sistolica
+
+		annotation SummarizationSetBy = Automatic
+
+	column tension_diastolica
+		dataType: int64
+		formatString: 0
+		lineageTag: 8295b197-64d9-4d87-9e4d-cd0dfa698d97
+		summarizeBy: sum
+		sourceColumn: tension_diastolica
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh hecho_historia_medica' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_hecho_historia_medica = Origen{[Schema="dwh",Item="hecho_historia_medica"]}[Data]
+				in
+				    dwh_hecho_historia_medica
+
+	annotation PBI_ResultType = Table
+

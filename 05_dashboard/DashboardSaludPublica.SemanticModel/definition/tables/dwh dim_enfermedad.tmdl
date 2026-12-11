@@ -1,0 +1,41 @@
+table 'dwh dim_enfermedad'
+	lineageTag: bc708a43-48e1-4809-b4bc-72638d93fcb3
+
+	column sk_enfermedad
+		dataType: int64
+		formatString: 0
+		lineageTag: 378edc1c-aadb-41e0-b0bf-63b85451c815
+		summarizeBy: none
+		sourceColumn: sk_enfermedad
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_enfermedad
+		dataType: double
+		lineageTag: 49e3d536-5a90-42b0-b808-ceddd7c0bf96
+		summarizeBy: sum
+		sourceColumn: id_enfermedad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre
+		dataType: string
+		lineageTag: 1866b037-36bd-4fc4-8790-9e1d187714bd
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_enfermedad' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_enfermedad = Origen{[Schema="dwh",Item="dim_enfermedad"]}[Data]
+				in
+				    dwh_dim_enfermedad
+
+	annotation PBI_ResultType = Table
+

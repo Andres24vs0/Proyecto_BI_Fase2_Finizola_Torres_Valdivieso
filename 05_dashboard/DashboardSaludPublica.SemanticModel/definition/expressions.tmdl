@@ -1,0 +1,14 @@
+expression PuertoServidor = "localhost:5433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fb486205-b127-4171-8ae7-0aba1ebfb9bf
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+
+expression BaseDatos = "SaludPublica" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1d8ac8fa-dc9e-48ae-a881-03093265cc8f
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+

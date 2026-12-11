@@ -1,0 +1,32 @@
+table 'dwh dim_grupo_polizas'
+	lineageTag: 91f4a1ea-b78e-4760-ae80-04cd3de6ab2b
+
+	column sk_grupo_polizas
+		dataType: int64
+		formatString: 0
+		lineageTag: c2abf651-2ad6-49f1-a578-e8f27a34bd5f
+		summarizeBy: none
+		sourceColumn: sk_grupo_polizas
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: 6be84abe-d20a-4683-b63e-10326b270430
+		summarizeBy: sum
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_grupo_polizas' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_grupo_polizas = Origen{[Schema="dwh",Item="dim_grupo_polizas"]}[Data]
+				in
+				    dwh_dim_grupo_polizas
+
+	annotation PBI_ResultType = Table
+

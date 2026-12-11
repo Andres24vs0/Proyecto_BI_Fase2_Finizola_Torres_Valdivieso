@@ -1,0 +1,135 @@
+table 'dwh hecho_tratamiento'
+	lineageTag: 670513a5-9b3b-45d6-b65a-a8ce2655e78b
+
+	column sk_hecho_tratamiento
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ef9a11a-be12-455f-9a5a-dadfd5e2967f
+		summarizeBy: sum
+		sourceColumn: sk_hecho_tratamiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column medico
+		dataType: int64
+		formatString: 0
+		lineageTag: c671baf2-1782-40b3-a1b0-0fa2a665ab0f
+		summarizeBy: none
+		sourceColumn: medico
+
+		annotation SummarizationSetBy = Automatic
+
+	column paciente
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f6ab830-481f-450c-af2f-f002b43d6a6a
+		summarizeBy: none
+		sourceColumn: paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column tratamiento
+		dataType: int64
+		formatString: 0
+		lineageTag: 807d4459-402c-4021-bc53-0de66c02e235
+		summarizeBy: none
+		sourceColumn: tratamiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicina
+		dataType: int64
+		formatString: 0
+		lineageTag: ae62439c-e7d9-4dc6-9462-77bd22185be3
+		summarizeBy: none
+		sourceColumn: medicina
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_elaboracion
+		dataType: int64
+		formatString: 0
+		lineageTag: d659c871-5210-4d1d-a78e-b0bac668d5f2
+		summarizeBy: sum
+		sourceColumn: fecha_elaboracion
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_inicio
+		dataType: int64
+		formatString: 0
+		lineageTag: db6476b1-4177-4f02-af55-97870fa34d13
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_fin
+		dataType: int64
+		formatString: 0
+		lineageTag: ae41d373-6d08-4a19-9c41-6dea27c19dce
+		summarizeBy: sum
+		sourceColumn: fecha_fin
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_ingreso
+		dataType: double
+		lineageTag: 5ffaa285-cf83-4c88-817b-e8c88d60635a
+		summarizeBy: sum
+		sourceColumn: numero_ingreso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cantidad_dias_aplicacion
+		dataType: int64
+		formatString: 0
+		lineageTag: 37f8b79c-0a3b-475e-964a-d9904765d8be
+		summarizeBy: sum
+		sourceColumn: cantidad_dias_aplicacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column dosis_unitaria
+		dataType: double
+		lineageTag: 3e85b3c1-a3a3-4509-a78d-f8c2f6ddede3
+		summarizeBy: sum
+		sourceColumn: dosis_unitaria
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dosis_diarias
+		dataType: double
+		lineageTag: 7c77edd2-389a-4b29-9d2c-87bfed4dae29
+		summarizeBy: sum
+		sourceColumn: dosis_diarias
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costo_total
+		dataType: double
+		lineageTag: ab8ba2e8-8745-4a9d-8ae4-a0417453d058
+		summarizeBy: sum
+		sourceColumn: costo_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'dwh hecho_tratamiento' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_hecho_tratamiento = Origen{[Schema="dwh",Item="hecho_tratamiento"]}[Data]
+				in
+				    dwh_hecho_tratamiento
+
+	annotation PBI_ResultType = Table
+

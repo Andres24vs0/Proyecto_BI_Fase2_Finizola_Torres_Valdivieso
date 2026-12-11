@@ -1,0 +1,112 @@
+table 'dwh dim_poliza'
+	lineageTag: 27950078-87f0-4296-96ac-02ecc2185419
+
+	column sk_poliza
+		dataType: int64
+		formatString: 0
+		lineageTag: bb25acb1-d42f-4119-a548-e62ed3a98ecc
+		summarizeBy: none
+		sourceColumn: sk_poliza
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_poliza
+		dataType: string
+		lineageTag: d2984367-e5de-46a2-843c-3221c8b23cf1
+		summarizeBy: none
+		sourceColumn: numero_poliza
+
+		annotation SummarizationSetBy = Automatic
+
+	column fk_aseguradora
+		dataType: int64
+		formatString: 0
+		lineageTag: bbb5c2ad-2790-4796-a7e1-5d54a3c15aae
+		summarizeBy: none
+		sourceColumn: fk_aseguradora
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_titular
+		dataType: int64
+		formatString: 0
+		lineageTag: 2dd41c64-8590-4583-992b-4e3cdefa6fb9
+		summarizeBy: sum
+		sourceColumn: indicador_titular
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_hospitalizacion
+		dataType: int64
+		formatString: 0
+		lineageTag: 480a1b32-d15f-4e00-981d-821be524469d
+		summarizeBy: sum
+		sourceColumn: indicador_hospitalizacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_cirugia
+		dataType: int64
+		formatString: 0
+		lineageTag: a438fd77-af5c-44a0-b37c-ba19e2f66520
+		summarizeBy: sum
+		sourceColumn: indicador_cirugia
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_maternidad
+		dataType: int64
+		formatString: 0
+		lineageTag: 51b13da0-898c-4d79-bb70-be1996031a26
+		summarizeBy: sum
+		sourceColumn: indicador_maternidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_radiografias
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d4cb218-05b9-4686-b371-876cd3069684
+		summarizeBy: sum
+		sourceColumn: indicador_radiografias
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_examenes
+		dataType: int64
+		formatString: 0
+		lineageTag: d7ddb402-32a4-4040-bab9-5830d188d0f3
+		summarizeBy: sum
+		sourceColumn: indicador_examenes
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_ambulancia
+		dataType: int64
+		formatString: 0
+		lineageTag: 89ecd037-863f-4979-b35c-73ebf23e9ef4
+		summarizeBy: sum
+		sourceColumn: indicador_ambulancia
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_aprobada
+		dataType: int64
+		formatString: 0
+		lineageTag: 70b6b8c7-6f29-4881-aa07-6ad8f4389722
+		summarizeBy: sum
+		sourceColumn: indicador_aprobada
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_poliza' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_poliza = Origen{[Schema="dwh",Item="dim_poliza"]}[Data]
+				in
+				    dwh_dim_poliza
+
+	annotation PBI_ResultType = Table
+

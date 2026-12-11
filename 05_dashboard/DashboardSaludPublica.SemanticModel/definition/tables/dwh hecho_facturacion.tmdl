@@ -1,0 +1,116 @@
+table 'dwh hecho_facturacion'
+	lineageTag: 8b4636f0-2ed2-413a-8cdd-69f8de617f7e
+
+	column sk_facturacion
+		dataType: int64
+		formatString: 0
+		lineageTag: d41edfc4-6b68-4abf-b478-51ab23dcc24f
+		summarizeBy: sum
+		sourceColumn: sk_facturacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_servicio
+		dataType: int64
+		formatString: 0
+		lineageTag: 69f9d6c3-4778-4081-8758-0363fa17fe04
+		summarizeBy: none
+		sourceColumn: tipo_servicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_emision
+		dataType: int64
+		formatString: 0
+		lineageTag: c8430610-aac1-43c8-89fb-98a975777b4c
+		summarizeBy: none
+		sourceColumn: fecha_emision
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_cobro
+		dataType: int64
+		formatString: 0
+		lineageTag: f1f58d3a-27ff-4adf-8a8e-be6a8c2ddcc4
+		summarizeBy: sum
+		sourceColumn: fecha_cobro
+
+		annotation SummarizationSetBy = Automatic
+
+	column paciente
+		dataType: int64
+		formatString: 0
+		lineageTag: 43b3b480-3efe-458b-aee1-123f0c4bff99
+		summarizeBy: none
+		sourceColumn: paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column aseguradora
+		dataType: int64
+		formatString: 0
+		lineageTag: 9eb14c3a-83e2-456d-8571-ca5e31881a6c
+		summarizeBy: none
+		sourceColumn: aseguradora
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado_factura
+		dataType: int64
+		formatString: 0
+		lineageTag: bd40e814-340a-4a70-9823-45cba362f04f
+		summarizeBy: none
+		sourceColumn: estado_factura
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_factura
+		dataType: double
+		lineageTag: dc64280f-3cea-4e07-b0ee-a3b86bbc3510
+		summarizeBy: sum
+		sourceColumn: numero_factura
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column numero_ingreso
+		dataType: double
+		lineageTag: f1bdfc75-c2e8-45c9-85eb-a0081f516b41
+		summarizeBy: sum
+		sourceColumn: numero_ingreso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monto
+		dataType: double
+		lineageTag: 20ca0c5c-57ee-416f-a88d-bfe31760b489
+		summarizeBy: sum
+		sourceColumn: monto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dias_demora_pago
+		dataType: int64
+		formatString: 0
+		lineageTag: 17efeb20-7cee-4257-a4b2-83ec3f16d03e
+		summarizeBy: sum
+		sourceColumn: dias_demora_pago
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh hecho_facturacion' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_hecho_facturacion = Origen{[Schema="dwh",Item="hecho_facturacion"]}[Data]
+				in
+				    dwh_hecho_facturacion
+
+	annotation PBI_ResultType = Table
+

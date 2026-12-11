@@ -1,0 +1,32 @@
+table 'dwh puente_personal_sanitario'
+	lineageTag: 8c891686-05e6-4a00-8106-72fa7950eab3
+
+	column fk_equipo_personal
+		dataType: int64
+		formatString: 0
+		lineageTag: 07436b0b-cf63-472d-9df2-c1241d63ef93
+		summarizeBy: none
+		sourceColumn: fk_equipo_personal
+
+		annotation SummarizationSetBy = Automatic
+
+	column fk_personal_sanitario
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e5936f2-2230-4b5b-bc6e-5d6a056e13d6
+		summarizeBy: none
+		sourceColumn: fk_personal_sanitario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh puente_personal_sanitario' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_puente_personal_sanitario = Origen{[Schema="dwh",Item="puente_personal_sanitario"]}[Data]
+				in
+				    dwh_puente_personal_sanitario
+
+	annotation PBI_ResultType = Table
+

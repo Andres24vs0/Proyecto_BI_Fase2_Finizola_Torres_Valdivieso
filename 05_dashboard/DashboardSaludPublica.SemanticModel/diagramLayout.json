@@ -1,0 +1,425 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 1301.0893071513528
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 373.79937099999796,
+            "y": 1210.3724549999936
+          },
+          "nodeIndex": "dwh dim_aseguradora",
+          "nodeLineageTag": "d8ebaa9b-6b0f-4399-8eee-72dd3486e594",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 29
+        },
+        {
+          "location": {
+            "x": 900.50322799999662,
+            "y": 2180.7915909999879
+          },
+          "nodeIndex": "dwh dim_cama",
+          "nodeLineageTag": "00a3a4e7-4682-4d99-a522-7d8e8b523fd5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 2072.3572750876588,
+            "y": 678.24732236446175
+          },
+          "nodeIndex": "dwh dim_diagnostico",
+          "nodeLineageTag": "25dfcdf6-a9b5-4ded-b1cb-b483c1701e1a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 2357.5546992889622,
+            "y": 2431.5603644481948
+          },
+          "nodeIndex": "dwh dim_efecto_secundario",
+          "nodeLineageTag": "5a5d8dcd-7cab-4bf2-8a3a-09662aecc072",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1443.3486738922409,
+            "y": 524.8078098899623
+          },
+          "nodeIndex": "dwh dim_enfermedad",
+          "nodeLineageTag": "bc708a43-48e1-4809-b4bc-72638d93fcb3",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 23
+        },
+        {
+          "location": {
+            "x": 1139.9429912932137,
+            "y": 2429.7395054894132
+          },
+          "nodeIndex": "dwh dim_equipo_medicos",
+          "nodeLineageTag": "e0afd255-6a9a-4873-99fe-e75e87c2e3ad",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 24
+        },
+        {
+          "location": {
+            "x": 1464.8392650000017,
+            "y": 2778.7727199999858
+          },
+          "nodeIndex": "dwh dim_equipo_personal_sanitario",
+          "nodeLineageTag": "b9ac9280-f471-4803-aa87-090b28f9a5d3",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 26
+        },
+        {
+          "location": {
+            "x": 882.54593600000612,
+            "y": 980.638304999995
+          },
+          "nodeIndex": "dwh dim_estado_factura",
+          "nodeLineageTag": "65fd9096-16be-445b-b402-61fffc452af5",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 31
+        },
+        {
+          "location": {
+            "x": 1102.7697400000068,
+            "y": 1873.5050489999903
+          },
+          "nodeIndex": "dwh dim_estado_hospitalizacion",
+          "nodeLineageTag": "9217f01c-b511-4f0e-9e74-527e94eae13d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 819.87022000000968,
+            "y": 2543.1551069999864
+          },
+          "nodeIndex": "dwh dim_grupo_polizas",
+          "nodeLineageTag": "91f4a1ea-b78e-4760-ae80-04cd3de6ab2b",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1783.8875924256511,
+            "y": 2357.9676577558535
+          },
+          "nodeIndex": "dwh dim_intervencion",
+          "nodeLineageTag": "3c553ac7-872d-4f2d-b800-33132e1b30d0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 2734.9048656546147,
+            "y": 1533.9865728148991
+          },
+          "nodeIndex": "dwh dim_medicina",
+          "nodeLineageTag": "bdba81b5-3274-4b1b-818a-dca12a94b4fd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1434.9764127647713,
+            "y": 1474.2004681148096
+          },
+          "nodeIndex": "dwh dim_medico",
+          "nodeLineageTag": "dca00b16-8a4f-4fc8-af84-dba3edfb03d0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1449.5228528827597,
+            "y": 1859.8976501448667
+          },
+          "nodeIndex": "dwh dim_paciente",
+          "nodeLineageTag": "11287277-26b6-4710-bc8d-01dea02abac0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 643.33942517451783,
+            "y": 2757.6119174764863
+          },
+          "nodeIndex": "dwh dim_personal_sanitario",
+          "nodeLineageTag": "8a92a0d7-e724-4476-9717-143843ece2f0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 25
+        },
+        {
+          "location": {
+            "x": 479.13449217452035,
+            "y": 1817.6215859999902
+          },
+          "nodeIndex": "dwh dim_poliza",
+          "nodeLineageTag": "27950078-87f0-4296-96ac-02ecc2185419",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1200.1023837762243,
+            "y": 648.28766286021016
+          },
+          "nodeIndex": "dwh dim_situacion_epidemiologica",
+          "nodeLineageTag": "2cf11836-570b-42ab-b682-c9eaa643f2d6",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1434.223549845098,
+            "y": 1082.8001462073053
+          },
+          "nodeIndex": "dwh dim_tiempo",
+          "nodeLineageTag": "d5bd3644-23f2-4830-bc3c-e519ef0d96db",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 537.74581949398521,
+            "y": 960.77898053308149
+          },
+          "nodeIndex": "dwh dim_tipo_servicio",
+          "nodeLineageTag": "360daa64-2484-49f2-bc78-0d7fbf87b85b",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 28
+        },
+        {
+          "location": {
+            "x": 2506.8020242209118,
+            "y": 1359.7476626589469
+          },
+          "nodeIndex": "dwh dim_tratamiento",
+          "nodeLineageTag": "e662bf71-8c37-4b51-8406-b52d490c3092",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1843.64273948332,
+            "y": 887.17157369049221
+          },
+          "nodeIndex": "dwh hecho_diagnostico",
+          "nodeLineageTag": "2196d941-7d65-4ddf-8cb0-cc6d8a30fda4",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 2421.0709160211459,
+            "y": 2086.6640085167578
+          },
+          "nodeIndex": "dwh hecho_efecto_secundario_tratamiento",
+          "nodeLineageTag": "5856fa2b-76dd-456f-b0f6-71b5eec4526c",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 1438.37875200029,
+            "y": 772.78725729146925
+          },
+          "nodeIndex": "dwh hecho_epidemiologia",
+          "nodeLineageTag": "0e4ba45f-dd72-4189-9eb5-56220e7a5395",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 682.99991236642188,
+            "y": 1178.4369678309297
+          },
+          "nodeIndex": "dwh hecho_facturacion",
+          "nodeLineageTag": "8b4636f0-2ed2-413a-8cdd-69f8de617f7e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 30
+        },
+        {
+          "location": {
+            "x": 2160.0861452855515,
+            "y": 1784.7632305354884
+          },
+          "nodeIndex": "dwh hecho_historia_medica",
+          "nodeLineageTag": "43f68ad9-4f6b-47d7-8728-49507b1eaf8a",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 768.357307493995,
+            "y": 1814.7692038820751
+          },
+          "nodeIndex": "dwh hecho_hospitalizacion",
+          "nodeLineageTag": "f6da0b81-735f-43f1-960b-8bab6caba945",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 1460.4459115472741,
+            "y": 2327.3542669018657
+          },
+          "nodeIndex": "dwh hecho_intervencion",
+          "nodeLineageTag": "95247513-fb0f-439b-bcd3-8786bc306739",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 2589.5478944366441,
+            "y": 981.35768770412
+          },
+          "nodeIndex": "dwh hecho_tratamiento",
+          "nodeLineageTag": "670513a5-9b3b-45d6-b65a-a8ce2655e78b",
+          "size": {
+            "height": 292.16422423418794,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 1143.0237521071422,
+            "y": 2168.6824384413371
+          },
+          "nodeIndex": "dwh puente_medicos",
+          "nodeLineageTag": "62a9a169-8d35-4b01-8fab-fe5839f2409e",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 1036.292417494,
+            "y": 2784.7781428820704
+          },
+          "nodeIndex": "dwh puente_personal_sanitario",
+          "nodeLineageTag": "8c891686-05e6-4a00-8106-72fa7950eab3",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 22
+        },
+        {
+          "location": {
+            "x": 471.71469849400444,
+            "y": 2397.207210882073
+          },
+          "nodeIndex": "dwh puente_polizas",
+          "nodeLineageTag": "e447a3cb-4437-4640-9e34-146789f84da3",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 27
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 35.723911128792295,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

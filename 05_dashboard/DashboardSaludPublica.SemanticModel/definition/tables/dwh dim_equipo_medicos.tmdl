@@ -1,0 +1,32 @@
+table 'dwh dim_equipo_medicos'
+	lineageTag: e0afd255-6a9a-4873-99fe-e75e87c2e3ad
+
+	column sk_equipo_medicos
+		dataType: int64
+		formatString: 0
+		lineageTag: 999de36e-82d2-47c2-99f0-39d98c4e0646
+		summarizeBy: none
+		sourceColumn: sk_equipo_medicos
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: 25d66445-02bc-4746-8c76-b2afa7a656df
+		summarizeBy: sum
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_equipo_medicos' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_equipo_medicos = Origen{[Schema="dwh",Item="dim_equipo_medicos"]}[Data]
+				in
+				    dwh_dim_equipo_medicos
+
+	annotation PBI_ResultType = Table
+

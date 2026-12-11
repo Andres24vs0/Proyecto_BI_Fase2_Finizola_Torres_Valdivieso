@@ -1,0 +1,145 @@
+table 'dwh dim_tiempo'
+	lineageTag: d5bd3644-23f2-4830-bc3c-e519ef0d96db
+
+	column sk_tiempo
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ccfa10b-1194-4500-a3fd-e794e5462353
+		summarizeBy: none
+		sourceColumn: sk_tiempo
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_completa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c875ee41-fbbf-4932-aa2c-e101702db62f
+		summarizeBy: none
+		sourceColumn: fecha_completa
+
+		variation Variation
+			isDefault
+			relationship: 085ca306-7a6e-4ba3-9397-572df40e535e
+			defaultHierarchy: LocalDateTable_1e9efb60-5be4-44b8-8831-5d42943d8815.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column año
+		dataType: int64
+		formatString: 0
+		lineageTag: ba78f78c-055d-42ee-a54b-a5d15ddfc870
+		summarizeBy: sum
+		sourceColumn: año
+
+		annotation SummarizationSetBy = Automatic
+
+	column semestre
+		dataType: int64
+		formatString: 0
+		lineageTag: d16ec046-3e30-4b96-9dec-2c234f2411e1
+		summarizeBy: sum
+		sourceColumn: semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 738f6dd1-fed8-4b34-8da5-3c03b323bee6
+		summarizeBy: sum
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 30e9a56e-afe8-4e51-917f-1d1eae04ae17
+		summarizeBy: sum
+		sourceColumn: numero_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_mes
+		dataType: string
+		lineageTag: cc834ffa-d053-432d-a427-8cda55385ec6
+		summarizeBy: none
+		sourceColumn: nombre_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_semana_año
+		dataType: int64
+		formatString: 0
+		lineageTag: 840152dc-1bd6-4c0d-a197-7d7cc7fd6074
+		summarizeBy: sum
+		sourceColumn: numero_semana_año
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_semana_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a3a9dc1-1470-4f92-ae76-755e9f3cd931
+		summarizeBy: sum
+		sourceColumn: numero_semana_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_dia_semana
+		dataType: int64
+		formatString: 0
+		lineageTag: e99ff753-7e3c-45a1-88da-2a6d5ca1a990
+		summarizeBy: sum
+		sourceColumn: numero_dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_dia_semana
+		dataType: string
+		lineageTag: c58ef577-85e5-483a-847a-8bd394bc5d55
+		summarizeBy: none
+		sourceColumn: nombre_dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: f54e4611-6f9b-4926-8f39-8d98c3f9b4b4
+		summarizeBy: sum
+		sourceColumn: dia_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_año
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b2b80e5-e097-47bf-8311-54974004adb6
+		summarizeBy: sum
+		sourceColumn: dia_año
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_fin_semana
+		dataType: int64
+		formatString: 0
+		lineageTag: d3429f06-08ef-49a6-b36a-a17921df84c9
+		summarizeBy: sum
+		sourceColumn: indicador_fin_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_tiempo' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_tiempo = Origen{[Schema="dwh",Item="dim_tiempo"]}[Data]
+				in
+				    dwh_dim_tiempo
+
+	annotation PBI_ResultType = Table
+

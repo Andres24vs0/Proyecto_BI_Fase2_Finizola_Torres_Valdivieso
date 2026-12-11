@@ -1,0 +1,264 @@
+relationship 02146e7d-9c84-4deb-8e4c-99ab8b7fce9b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_medicina'.fecha_inicio
+	toColumn: LocalDateTable_17a1672f-fb8a-42c9-a096-9dad85c4a9fc.Date
+
+relationship a55270aa-ede1-4ed4-a5e8-2d972cd7a843
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_medicina'.fecha_fin
+	toColumn: LocalDateTable_966849d5-7092-4988-88f1-1cd53ed86dc1.Date
+
+relationship 6408c1c5-1692-47f1-aa01-33a1fd3247c6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_medico'.fecha_nacimiento
+	toColumn: LocalDateTable_c0e5f9b6-5010-479a-a5ae-46f4dc4d5506.Date
+
+relationship e78f29ba-2ba9-456b-9023-5c6f39d77e0a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_medico'.fecha_contratacion
+	toColumn: LocalDateTable_01971eb2-0397-49d0-998c-f67186f6f09e.Date
+
+relationship f5d616fd-dc6b-4aca-86bc-051ff71f8258
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_medico'.fecha_inicio
+	toColumn: LocalDateTable_5ebf747c-009d-45b2-a6c4-9051b7dbc42a.Date
+
+relationship ba78ebb2-e637-4ec4-8ff4-a3cc0afeeee4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_medico'.fecha_fin
+	toColumn: LocalDateTable_05185297-ab9d-40b9-b0f9-a9ef533df609.Date
+
+relationship 58029cd8-594f-477a-a2b8-264574b984c8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_paciente'.fecha_nacimiento
+	toColumn: LocalDateTable_851f4551-65b4-477f-b033-f91d23608852.Date
+
+relationship 41b8637b-73f6-4fc0-baa3-98aa40e9d199
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_paciente'.fecha_inicio
+	toColumn: LocalDateTable_7d11e9e5-bf8d-4d5d-9904-04a00e3c6417.Date
+
+relationship 6af04299-fd08-46c4-85af-32a3838fded7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_paciente'.fecha_fin
+	toColumn: LocalDateTable_8398f8ac-8f11-4c91-b50b-0845c0b1d52c.Date
+
+relationship c7824e6e-d606-4c7b-aede-9da7250903b6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_personal_sanitario'.fecha_inicio
+	toColumn: LocalDateTable_718c5bb5-dcab-4f4a-a456-c2a403dc1673.Date
+
+relationship 98a72ed5-be7e-44ff-a01a-bdd41d24a140
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_personal_sanitario'.fecha_fin
+	toColumn: LocalDateTable_5e5b95b3-1d61-4b11-b7d4-bc8b28707b57.Date
+
+relationship 085ca306-7a6e-4ba3-9397-572df40e535e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_tiempo'.fecha_completa
+	toColumn: LocalDateTable_1e9efb60-5be4-44b8-8831-5d42943d8815.Date
+
+relationship f6bdcea3-eac7-4b47-afd0-e49d4474a570
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_cama'.fecha_inicio
+	toColumn: LocalDateTable_9e738377-93f0-455a-b5a9-e87b0719685e.Date
+
+relationship bc65b5b3-6710-4001-bfd0-058d9a80aeb7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dim_cama'.fecha_fin
+	toColumn: LocalDateTable_a9be99df-987f-4d0b-a26b-7a9532f390bd.Date
+
+relationship 84c1282a-e912-6ba4-0e6d-aebdbf14bdba
+	fromColumn: 'dwh hecho_epidemiologia'.situacion_epidemiologica
+	toColumn: 'dwh dim_situacion_epidemiologica'.sk_situacion_epidemiologica
+
+relationship 2332e541-b524-1678-8e99-6ac857c8f9bb
+	fromColumn: 'dwh hecho_epidemiologia'.enfermedad
+	toColumn: 'dwh dim_enfermedad'.sk_enfermedad
+
+relationship 729175fe-18af-bc7d-7a49-9833128dd226
+	fromColumn: 'dwh hecho_epidemiologia'.fecha_registro
+	toColumn: 'dwh dim_tiempo'.sk_tiempo
+
+relationship 4e048d29-97b2-037c-e450-e7189e0a41f6
+	fromColumn: 'dwh hecho_diagnostico'.enfermedad
+	toColumn: 'dwh dim_enfermedad'.sk_enfermedad
+
+relationship 29d1f920-3c52-660f-c281-079a85bed558
+	fromColumn: 'dwh hecho_diagnostico'.diagnostico
+	toColumn: 'dwh dim_diagnostico'.sk_diagnostico
+
+relationship 768798ba-d5ad-bbd1-8eb7-17d9f31a9544
+	fromColumn: 'dwh hecho_diagnostico'.fecha_elaboracion
+	toColumn: 'dwh dim_tiempo'.sk_tiempo
+
+relationship 9238f41d-41e9-610d-481b-7493507ad047
+	fromColumn: 'dwh hecho_diagnostico'.medico
+	toColumn: 'dwh dim_medico'.sk_medico
+
+relationship 1c284037-e406-84b5-4f62-10b265b5c587
+	fromColumn: 'dwh hecho_diagnostico'.paciente
+	toColumn: 'dwh dim_paciente'.sk_paciente
+
+relationship ca4b0178-b8f4-3026-9a86-f51b4a6575e0
+	fromColumn: 'dwh hecho_tratamiento'.fecha_inicio
+	toColumn: 'dwh dim_tiempo'.sk_tiempo
+
+relationship 3339f23f-85ac-c1a8-a094-27b5bc0de6da
+	isActive: false
+	fromColumn: 'dwh hecho_tratamiento'.fecha_fin
+	toColumn: 'dwh dim_tiempo'.sk_tiempo
+
+relationship 2f1f924a-2204-94a1-2c1e-3f7d8b54f206
+	fromColumn: 'dwh hecho_tratamiento'.medico
+	toColumn: 'dwh dim_medico'.sk_medico
+
+relationship a69f8c23-d90b-2b16-9f9e-204bf01bed92
+	fromColumn: 'dwh hecho_tratamiento'.tratamiento
+	toColumn: 'dwh dim_tratamiento'.sk_tratamiento
+
+relationship 00bc087d-f5fa-b112-c130-97765d3c0bc1
+	fromColumn: 'dwh hecho_tratamiento'.medicina
+	toColumn: 'dwh dim_medicina'.sk_medicina
+
+relationship 769fb8a5-df34-cd33-8e20-401e4fc30607
+	fromColumn: 'dwh hecho_tratamiento'.paciente
+	toColumn: 'dwh dim_paciente'.sk_paciente
+
+relationship 26f30ea9-304a-75ff-4cff-3d4a72197d6b
+	fromColumn: 'dwh hecho_efecto_secundario_tratamiento'.efecto_secundario
+	toColumn: 'dwh dim_efecto_secundario'.sk_efecto_secundario
+
+relationship 8dc6228b-c054-7b4d-af3d-cbdef12a3f2f
+	fromColumn: 'dwh hecho_efecto_secundario_tratamiento'.tratamiento
+	toColumn: 'dwh dim_tratamiento'.sk_tratamiento
+
+relationship acff4a0d-3c83-c87f-7311-bae3ab86dbfb
+	fromColumn: 'dwh hecho_efecto_secundario_tratamiento'.medicina
+	toColumn: 'dwh dim_medicina'.sk_medicina
+
+relationship 1f2b65f8-e346-6d49-dbfa-20f6b6c2dd64
+	fromColumn: 'dwh hecho_efecto_secundario_tratamiento'.fecha_aparicion
+	toColumn: 'dwh dim_tiempo'.sk_tiempo
+
+relationship 876e3721-2a3b-310e-d886-110d9475eee2
+	fromColumn: 'dwh hecho_efecto_secundario_tratamiento'.medico
+	toColumn: 'dwh dim_medico'.sk_medico
+
+relationship b7333cf7-6592-d57c-32f0-db58f434f795
+	fromColumn: 'dwh hecho_efecto_secundario_tratamiento'.paciente
+	toColumn: 'dwh dim_paciente'.sk_paciente
+
+relationship 82a2ff7e-54a5-face-4e91-1911e8fd9923
+	fromColumn: 'dwh hecho_historia_medica'.paciente
+	toColumn: 'dwh dim_paciente'.sk_paciente
+
+relationship 50d541cb-05d3-89fa-9346-cbd425c67441
+	fromColumn: 'dwh hecho_historia_medica'.fecha_registro
+	toColumn: 'dwh dim_tiempo'.sk_tiempo
+
+relationship 490f62cf-8adc-a60f-3aea-cff63fd571f9
+	fromColumn: 'dwh puente_medicos'.fk_medico
+	toColumn: 'dwh dim_medico'.sk_medico
+
+relationship 017dd775-304b-65ef-1ecc-40ead91e508a
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'dwh puente_medicos'.fk_equipo_medicos
+	toColumn: 'dwh dim_equipo_medicos'.sk_equipo_medicos
+
+relationship 08b1ce5a-1196-114c-8f3e-95b0d1dbbc52
+	fromColumn: 'dwh hecho_intervencion'.equipo_medicos
+	toColumn: 'dwh dim_equipo_medicos'.sk_equipo_medicos
+
+relationship a92d827d-98d1-9ba2-dc62-9bf7a9468685
+	fromColumn: 'dwh hecho_intervencion'.paciente
+	toColumn: 'dwh dim_paciente'.sk_paciente
+
+relationship c8838f6e-43a6-0d88-0118-5f5607bdb670
+	fromColumn: 'dwh hecho_intervencion'.fecha
+	toColumn: 'dwh dim_tiempo'.sk_tiempo
+
+relationship 9371e755-2b78-aa93-609a-f54360936fd1
+	fromColumn: 'dwh hecho_intervencion'.intervencion
+	toColumn: 'dwh dim_intervencion'.sk_intervencion
+
+relationship 46bae9b2-8b29-1983-6b55-40f82d86de2d
+	fromColumn: 'dwh hecho_intervencion'.equipo_personal
+	toColumn: 'dwh dim_equipo_personal_sanitario'.sk_equipo_personal
+
+relationship e9264bc8-97af-6f41-c995-328dff96db16
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'dwh puente_personal_sanitario'.fk_equipo_personal
+	toColumn: 'dwh dim_equipo_personal_sanitario'.sk_equipo_personal
+
+relationship 8cc4cdae-7772-8231-9cae-4411b27a4a93
+	fromColumn: 'dwh puente_personal_sanitario'.fk_personal_sanitario
+	toColumn: 'dwh dim_personal_sanitario'.sk_personal
+
+relationship 45780abc-b370-6e65-fc47-94948f01eac2
+	fromColumn: 'dwh hecho_intervencion'.grupo_polizas
+	toColumn: 'dwh dim_grupo_polizas'.sk_grupo_polizas
+
+relationship 4494aa86-7188-d6dc-599d-c58d1544830a
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'dwh puente_polizas'.fk_grupo_polizas
+	toColumn: 'dwh dim_grupo_polizas'.sk_grupo_polizas
+
+relationship e1965c24-61f6-7341-ae87-d5897ea49798
+	fromColumn: 'dwh puente_polizas'.fk_poliza
+	toColumn: 'dwh dim_poliza'.sk_poliza
+
+relationship 87b1c735-1322-9fa6-c66b-c49efc494610
+	fromColumn: 'dwh hecho_hospitalizacion'.cama
+	toColumn: 'dwh dim_cama'.sk_cama
+
+relationship 5afc7796-ccbe-a957-db08-5d5623f615e0
+	fromColumn: 'dwh dim_poliza'.fk_aseguradora
+	toColumn: 'dwh dim_aseguradora'.sk_aseguradora
+
+relationship e6249ca2-43da-2f13-2898-2776c4015cd9
+	fromColumn: 'dwh hecho_hospitalizacion'.estado_hospitalizacion
+	toColumn: 'dwh dim_estado_hospitalizacion'.sk_estado_hospitalizacion
+
+relationship 3ac2b298-1055-85b7-fb6a-3490f6355ae3
+	fromColumn: 'dwh hecho_hospitalizacion'.fecha_inicio
+	toColumn: 'dwh dim_tiempo'.sk_tiempo
+
+relationship ce0beb41-56dc-ea54-5ce1-5ff685a86562
+	isActive: false
+	fromColumn: 'dwh hecho_hospitalizacion'.fecha_fin
+	toColumn: 'dwh dim_tiempo'.sk_tiempo
+
+relationship 1ab75d06-1d80-e4a9-850a-4f80690722d2
+	fromColumn: 'dwh hecho_hospitalizacion'.grupo_polizas
+	toColumn: 'dwh dim_grupo_polizas'.sk_grupo_polizas
+
+relationship 62deda94-6470-fefa-79b8-a7bb25cb378e
+	fromColumn: 'dwh hecho_hospitalizacion'.paciente
+	toColumn: 'dwh dim_paciente'.sk_paciente
+
+relationship 6c9daf2b-1d79-e2c5-1198-9a2aeba14497
+	fromColumn: 'dwh hecho_facturacion'.tipo_servicio
+	toColumn: 'dwh dim_tipo_servicio'.sk_tipo_servicio
+
+relationship 783cd52e-4ff8-c460-30c6-5a40ac9ff631
+	fromColumn: 'dwh hecho_facturacion'.estado_factura
+	toColumn: 'dwh dim_estado_factura'.sk_estado_factura
+
+relationship c709dc47-f178-3d83-1ef5-250b14a107fe
+	fromColumn: 'dwh hecho_facturacion'.aseguradora
+	toColumn: 'dwh dim_aseguradora'.sk_aseguradora
+
+relationship 836793df-dc8e-8e93-7805-e7a556ed697e
+	fromColumn: 'dwh hecho_facturacion'.fecha_emision
+	toColumn: 'dwh dim_tiempo'.sk_tiempo
+
+relationship 8cc93e77-7cea-fec6-e01f-b1bb86f42593
+	isActive: false
+	fromColumn: 'dwh hecho_facturacion'.fecha_cobro
+	toColumn: 'dwh dim_tiempo'.sk_tiempo
+
+relationship 1995a31d-7ed7-b0d8-a172-df3b09f4fa15
+	fromColumn: 'dwh hecho_facturacion'.paciente
+	toColumn: 'dwh dim_paciente'.sk_paciente
+

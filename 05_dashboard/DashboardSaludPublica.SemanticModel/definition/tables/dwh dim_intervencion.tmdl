@@ -1,0 +1,57 @@
+table 'dwh dim_intervencion'
+	lineageTag: 3c553ac7-872d-4f2d-b800-33132e1b30d0
+
+	column sk_intervencion
+		dataType: int64
+		formatString: 0
+		lineageTag: c7742ae7-2330-4002-a616-b511f295c05b
+		summarizeBy: none
+		sourceColumn: sk_intervencion
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_intervencion
+		dataType: double
+		lineageTag: ea2f767b-f78d-46ec-8aed-a3785934bcf5
+		summarizeBy: none
+		sourceColumn: id_intervencion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tipo
+		dataType: string
+		lineageTag: bc670737-a45b-44ed-abe5-52273aaa2e6c
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column descripcion
+		dataType: string
+		lineageTag: 99ac7b18-1b23-46bc-9f15-0b5f87970d31
+		summarizeBy: none
+		sourceColumn: descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_riesgo
+		dataType: string
+		lineageTag: 7a57861d-69dc-462f-8542-97cb4e37b999
+		summarizeBy: none
+		sourceColumn: nivel_riesgo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_intervencion' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_intervencion = Origen{[Schema="dwh",Item="dim_intervencion"]}[Data]
+				in
+				    dwh_dim_intervencion
+
+	annotation PBI_ResultType = Table
+

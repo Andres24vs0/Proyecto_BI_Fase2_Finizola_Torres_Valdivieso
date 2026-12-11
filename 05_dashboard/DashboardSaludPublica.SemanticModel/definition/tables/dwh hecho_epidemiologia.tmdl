@@ -1,0 +1,68 @@
+table 'dwh hecho_epidemiologia'
+	lineageTag: 0e4ba45f-dd72-4189-9eb5-56220e7a5395
+
+	column sk_hecho_epidemiologia
+		dataType: int64
+		formatString: 0
+		lineageTag: 1da92ed3-c1bb-4c45-96b5-2aa5eb1c06de
+		summarizeBy: sum
+		sourceColumn: sk_hecho_epidemiologia
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacion_epidemiologica
+		dataType: int64
+		formatString: 0
+		lineageTag: e1a9caef-fa73-438f-a11c-41e649e5a924
+		summarizeBy: none
+		sourceColumn: situacion_epidemiologica
+
+		annotation SummarizationSetBy = Automatic
+
+	column enfermedad
+		dataType: int64
+		formatString: 0
+		lineageTag: b4652773-310c-4075-87f0-95155addbdeb
+		summarizeBy: none
+		sourceColumn: enfermedad
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_registro
+		dataType: int64
+		formatString: 0
+		lineageTag: e9f0086b-ac6e-4205-8a17-3ea2e7299199
+		summarizeBy: none
+		sourceColumn: fecha_registro
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad_casos
+		dataType: int64
+		formatString: 0
+		lineageTag: 4eebfbdb-2642-4752-a741-431dfeec049f
+		summarizeBy: sum
+		sourceColumn: cantidad_casos
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad_habitantes
+		dataType: int64
+		formatString: 0
+		lineageTag: e639f2e7-4e29-48dd-8869-45155dc75fdc
+		summarizeBy: sum
+		sourceColumn: cantidad_habitantes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh hecho_epidemiologia' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_hecho_epidemiologia = Origen{[Schema="dwh",Item="hecho_epidemiologia"]}[Data]
+				in
+				    dwh_hecho_epidemiologia
+
+	annotation PBI_ResultType = Table
+

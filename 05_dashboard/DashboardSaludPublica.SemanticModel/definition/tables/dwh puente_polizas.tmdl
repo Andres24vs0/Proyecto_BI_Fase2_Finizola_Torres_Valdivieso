@@ -1,0 +1,41 @@
+table 'dwh puente_polizas'
+	lineageTag: e447a3cb-4437-4640-9e34-146789f84da3
+
+	column fk_grupo_polizas
+		dataType: int64
+		formatString: 0
+		lineageTag: e45b0187-006e-487c-a0b1-551298d8fd6b
+		summarizeBy: none
+		sourceColumn: fk_grupo_polizas
+
+		annotation SummarizationSetBy = Automatic
+
+	column fk_poliza
+		dataType: int64
+		formatString: 0
+		lineageTag: bbc01b23-9122-4d15-948c-ae3889dec5a7
+		summarizeBy: none
+		sourceColumn: fk_poliza
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicador_principal
+		dataType: int64
+		formatString: 0
+		lineageTag: 42f378f1-aa3f-4482-b8a6-2bbd073b5d08
+		summarizeBy: sum
+		sourceColumn: indicador_principal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh puente_polizas' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_puente_polizas = Origen{[Schema="dwh",Item="puente_polizas"]}[Data]
+				in
+				    dwh_puente_polizas
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,59 @@
+table 'dwh dim_aseguradora'
+	lineageTag: d8ebaa9b-6b0f-4399-8eee-72dd3486e594
+
+	column sk_aseguradora
+		dataType: int64
+		formatString: 0
+		lineageTag: b0cf2fe3-b451-4e60-979a-73e5d4567c12
+		summarizeBy: none
+		sourceColumn: sk_aseguradora
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_aseguradora
+		dataType: double
+		lineageTag: 78de221b-cd65-4d85-88e6-1517d1a3ca70
+		summarizeBy: sum
+		sourceColumn: id_aseguradora
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nombre
+		dataType: string
+		lineageTag: 7202c268-b640-4825-abac-75f20b7fe963
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column rif
+		dataType: string
+		lineageTag: 358a91e5-eb3f-417a-8e71-bee47274872a
+		summarizeBy: none
+		sourceColumn: rif
+
+		annotation SummarizationSetBy = Automatic
+
+	column correo
+		dataType: string
+		lineageTag: 12fae8a9-1299-4fea-a50e-3ed6a81d4e64
+		summarizeBy: none
+		sourceColumn: correo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_aseguradora' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_aseguradora = Origen{[Schema="dwh",Item="dim_aseguradora"]}[Data]
+				in
+				    dwh_dim_aseguradora
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

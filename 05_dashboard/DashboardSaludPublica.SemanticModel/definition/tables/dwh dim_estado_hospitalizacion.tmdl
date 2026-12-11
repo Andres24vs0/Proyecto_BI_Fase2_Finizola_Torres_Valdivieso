@@ -1,0 +1,31 @@
+table 'dwh dim_estado_hospitalizacion'
+	lineageTag: 9217f01c-b511-4f0e-9e74-527e94eae13d
+
+	column sk_estado_hospitalizacion
+		dataType: int64
+		formatString: 0
+		lineageTag: c7f88a7e-856b-498a-a947-05eefb615086
+		summarizeBy: none
+		sourceColumn: sk_estado_hospitalizacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column descripcion
+		dataType: string
+		lineageTag: 8fbeb0e1-79bd-41c0-8aef-c13dcc92caa0
+		summarizeBy: none
+		sourceColumn: descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_estado_hospitalizacion' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_estado_hospitalizacion = Origen{[Schema="dwh",Item="dim_estado_hospitalizacion"]}[Data]
+				in
+				    dwh_dim_estado_hospitalizacion
+
+	annotation PBI_ResultType = Table
+

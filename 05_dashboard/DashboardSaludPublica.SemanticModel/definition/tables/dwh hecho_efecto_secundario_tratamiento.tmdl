@@ -1,0 +1,87 @@
+table 'dwh hecho_efecto_secundario_tratamiento'
+	lineageTag: 5856fa2b-76dd-456f-b0f6-71b5eec4526c
+
+	column sk_hecho_efecto
+		dataType: int64
+		formatString: 0
+		lineageTag: c362fb18-6fff-4c57-b321-4184886f8751
+		summarizeBy: sum
+		sourceColumn: sk_hecho_efecto
+
+		annotation SummarizationSetBy = Automatic
+
+	column medico
+		dataType: int64
+		formatString: 0
+		lineageTag: 41dff50e-5b58-49ce-adaa-989994106e91
+		summarizeBy: none
+		sourceColumn: medico
+
+		annotation SummarizationSetBy = Automatic
+
+	column paciente
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d79bc1c-a924-4557-b411-baeae73daf2b
+		summarizeBy: none
+		sourceColumn: paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column tratamiento
+		dataType: int64
+		formatString: 0
+		lineageTag: 60178f93-9026-46c4-8004-43c6299730dd
+		summarizeBy: none
+		sourceColumn: tratamiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicina
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c4f3afd-c3ee-4963-81f5-9d702f2b6eb6
+		summarizeBy: none
+		sourceColumn: medicina
+
+		annotation SummarizationSetBy = Automatic
+
+	column efecto_secundario
+		dataType: int64
+		formatString: 0
+		lineageTag: 7411cfe0-d588-4b8d-b3e0-fa354d15d4bf
+		summarizeBy: none
+		sourceColumn: efecto_secundario
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_aparicion
+		dataType: int64
+		formatString: 0
+		lineageTag: b590cc76-de76-4d00-a86c-8a4586f50c9f
+		summarizeBy: none
+		sourceColumn: fecha_aparicion
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_ingreso
+		dataType: double
+		lineageTag: c64372a8-4699-407f-873c-0830274ff9fd
+		summarizeBy: sum
+		sourceColumn: numero_ingreso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'dwh hecho_efecto_secundario_tratamiento' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_hecho_efecto_secundario_tratamiento = Origen{[Schema="dwh",Item="hecho_efecto_secundario_tratamiento"]}[Data]
+				in
+				    dwh_hecho_efecto_secundario_tratamiento
+
+	annotation PBI_ResultType = Table
+

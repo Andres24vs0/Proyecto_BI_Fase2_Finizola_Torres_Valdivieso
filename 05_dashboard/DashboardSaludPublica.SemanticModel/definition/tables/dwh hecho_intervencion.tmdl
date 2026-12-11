@@ -1,0 +1,127 @@
+table 'dwh hecho_intervencion'
+	lineageTag: 95247513-fb0f-439b-bcd3-8786bc306739
+
+	column sk_hecho_intervencion
+		dataType: int64
+		formatString: 0
+		lineageTag: de2dc16b-e4b3-4a2c-86f6-55b10d328b04
+		summarizeBy: sum
+		sourceColumn: sk_hecho_intervencion
+
+		annotation SummarizationSetBy = Automatic
+
+	column paciente
+		dataType: int64
+		formatString: 0
+		lineageTag: e60e4cfa-f07d-41ff-b7f4-cb0be4eb2c1d
+		summarizeBy: none
+		sourceColumn: paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column intervencion
+		dataType: int64
+		formatString: 0
+		lineageTag: 62166020-3c51-43a4-b98e-2c6fae33a95c
+		summarizeBy: none
+		sourceColumn: intervencion
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipo_medicos
+		dataType: int64
+		formatString: 0
+		lineageTag: 70a56be8-9127-4ddb-9328-a2d44fc9d14b
+		summarizeBy: none
+		sourceColumn: equipo_medicos
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipo_personal
+		dataType: int64
+		formatString: 0
+		lineageTag: 3894f64f-3a00-4ceb-a846-5265e838cf00
+		summarizeBy: none
+		sourceColumn: equipo_personal
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_polizas
+		dataType: int64
+		formatString: 0
+		lineageTag: c695980e-c416-42d4-bdf9-57449a0e641a
+		summarizeBy: none
+		sourceColumn: grupo_polizas
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cc08d38-d5e3-4ea0-9b93-80353093da92
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_ingreso
+		dataType: double
+		lineageTag: cb3656a3-e384-405f-aa6a-558114c8b8fb
+		summarizeBy: sum
+		sourceColumn: numero_ingreso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column duracion
+		dataType: double
+		lineageTag: 85b3cb52-a448-4f03-a88a-881a98689d3e
+		summarizeBy: sum
+		sourceColumn: duracion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gasto_equipos
+		dataType: double
+		lineageTag: e2c53efd-0af5-4023-a677-978ac7a2c1b8
+		summarizeBy: sum
+		sourceColumn: gasto_equipos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column honorario_equipo
+		dataType: double
+		lineageTag: ce654e32-1c98-448f-9182-8238a5026169
+		summarizeBy: sum
+		sourceColumn: honorario_equipo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costo
+		dataType: double
+		lineageTag: 78fa5575-7e7d-4d65-8dc5-45491de31405
+		summarizeBy: sum
+		sourceColumn: costo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'dwh hecho_intervencion' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_hecho_intervencion = Origen{[Schema="dwh",Item="hecho_intervencion"]}[Data]
+				in
+				    dwh_hecho_intervencion
+
+	annotation PBI_ResultType = Table
+

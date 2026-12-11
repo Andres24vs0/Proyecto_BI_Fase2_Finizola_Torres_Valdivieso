@@ -1,0 +1,31 @@
+table 'dwh dim_estado_factura'
+	lineageTag: 65fd9096-16be-445b-b402-61fffc452af5
+
+	column sk_estado_factura
+		dataType: int64
+		formatString: 0
+		lineageTag: 765a9125-0aae-45b9-b6fa-eb0b366d9cc4
+		summarizeBy: none
+		sourceColumn: sk_estado_factura
+
+		annotation SummarizationSetBy = Automatic
+
+	column descripcion
+		dataType: string
+		lineageTag: 5e15a63b-a2be-4d67-affa-624df572c634
+		summarizeBy: none
+		sourceColumn: descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_estado_factura' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_estado_factura = Origen{[Schema="dwh",Item="dim_estado_factura"]}[Data]
+				in
+				    dwh_dim_estado_factura
+
+	annotation PBI_ResultType = Table
+

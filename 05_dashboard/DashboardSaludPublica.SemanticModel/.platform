@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "DashboardSaludPublica"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "109a697a-e8bd-4a53-9aac-d21057c05cab"
+  }
+}

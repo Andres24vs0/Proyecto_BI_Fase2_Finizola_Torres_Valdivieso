@@ -1,0 +1,31 @@
+table 'dwh dim_tipo_servicio'
+	lineageTag: 360daa64-2484-49f2-bc78-0d7fbf87b85b
+
+	column sk_tipo_servicio
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b794df5-7a07-43b0-9d2c-1957c241649f
+		summarizeBy: none
+		sourceColumn: sk_tipo_servicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column descripcion
+		dataType: string
+		lineageTag: 00779227-e532-48b1-92f3-3f97a0460faa
+		summarizeBy: none
+		sourceColumn: descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_tipo_servicio' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_tipo_servicio = Origen{[Schema="dwh",Item="dim_tipo_servicio"]}[Data]
+				in
+				    dwh_dim_tipo_servicio
+
+	annotation PBI_ResultType = Table
+

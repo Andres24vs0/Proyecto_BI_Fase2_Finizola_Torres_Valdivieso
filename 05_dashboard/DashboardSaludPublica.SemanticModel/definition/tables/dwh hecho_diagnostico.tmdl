@@ -1,0 +1,88 @@
+table 'dwh hecho_diagnostico'
+	lineageTag: 2196d941-7d65-4ddf-8cb0-cc6d8a30fda4
+
+	column sk_hecho_diagnostico
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f5d2295-c6af-4bac-834f-5f0a877b7912
+		summarizeBy: sum
+		sourceColumn: sk_hecho_diagnostico
+
+		annotation SummarizationSetBy = Automatic
+
+	column medico
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c1953f4-c55b-4326-bb6b-0be1cbd8db45
+		summarizeBy: none
+		sourceColumn: medico
+
+		annotation SummarizationSetBy = Automatic
+
+	column paciente
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a7ddc88-cbbd-48cf-ae74-137d2f3676ed
+		summarizeBy: none
+		sourceColumn: paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnostico
+		dataType: int64
+		formatString: 0
+		lineageTag: a5382b10-7986-441a-b966-fc9c991e6ea6
+		summarizeBy: none
+		sourceColumn: diagnostico
+
+		annotation SummarizationSetBy = Automatic
+
+	column enfermedad
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f65ab20-ccce-4636-a9e0-a8670f5968d7
+		summarizeBy: none
+		sourceColumn: enfermedad
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_elaboracion
+		dataType: int64
+		formatString: 0
+		lineageTag: f6f26191-287f-4f94-a3ad-f7695bc8400e
+		summarizeBy: none
+		sourceColumn: fecha_elaboracion
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_ingreso
+		dataType: double
+		lineageTag: 7abd3693-66b0-4abf-9700-2370952bf4c9
+		summarizeBy: sum
+		sourceColumn: numero_ingreso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costo
+		dataType: double
+		lineageTag: 223e6dcd-6e76-465a-b03b-6178951da8ad
+		summarizeBy: sum
+		sourceColumn: costo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'dwh hecho_diagnostico' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_hecho_diagnostico = Origen{[Schema="dwh",Item="hecho_diagnostico"]}[Data]
+				in
+				    dwh_hecho_diagnostico
+
+	annotation PBI_ResultType = Table
+

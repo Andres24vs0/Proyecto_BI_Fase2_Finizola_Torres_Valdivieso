@@ -1,0 +1,49 @@
+table 'dwh dim_efecto_secundario'
+	lineageTag: 5a5d8dcd-7cab-4bf2-8a3a-09662aecc072
+
+	column sk_efecto_secundario
+		dataType: int64
+		formatString: 0
+		lineageTag: e7064fb2-8ce6-40db-b930-f1fca86c8478
+		summarizeBy: none
+		sourceColumn: sk_efecto_secundario
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_efecto_secundario
+		dataType: double
+		lineageTag: 78e01fd0-f21f-435f-b380-ec8d13483e37
+		summarizeBy: none
+		sourceColumn: id_efecto_secundario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descripcion
+		dataType: string
+		lineageTag: b537ff71-0b51-4b0d-9613-453afade317e
+		summarizeBy: none
+		sourceColumn: descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	column severidad
+		dataType: string
+		lineageTag: 28e51740-6d68-49f9-939b-5ec11cbff16a
+		summarizeBy: none
+		sourceColumn: severidad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_efecto_secundario' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_efecto_secundario = Origen{[Schema="dwh",Item="dim_efecto_secundario"]}[Data]
+				in
+				    dwh_dim_efecto_secundario
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,41 @@
+table 'dwh dim_tratamiento'
+	lineageTag: e662bf71-8c37-4b51-8406-b52d490c3092
+
+	column sk_tratamiento
+		dataType: int64
+		formatString: 0
+		lineageTag: 34c245ba-3884-429e-9b35-78151041e428
+		summarizeBy: none
+		sourceColumn: sk_tratamiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_tratamiento
+		dataType: double
+		lineageTag: 1f557b79-8104-474a-8f44-666b0499f56c
+		summarizeBy: sum
+		sourceColumn: id_tratamiento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descripcion
+		dataType: string
+		lineageTag: aec7db69-0936-4eef-b6a1-3614d31dbc70
+		summarizeBy: none
+		sourceColumn: descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_tratamiento' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_tratamiento = Origen{[Schema="dwh",Item="dim_tratamiento"]}[Data]
+				in
+				    dwh_dim_tratamiento
+
+	annotation PBI_ResultType = Table
+

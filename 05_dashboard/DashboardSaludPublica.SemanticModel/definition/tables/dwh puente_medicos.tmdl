@@ -1,0 +1,32 @@
+table 'dwh puente_medicos'
+	lineageTag: 62a9a169-8d35-4b01-8fab-fe5839f2409e
+
+	column fk_equipo_medicos
+		dataType: int64
+		formatString: 0
+		lineageTag: b8613227-2541-448f-9915-071430cdab24
+		summarizeBy: none
+		sourceColumn: fk_equipo_medicos
+
+		annotation SummarizationSetBy = Automatic
+
+	column fk_medico
+		dataType: int64
+		formatString: 0
+		lineageTag: b34ed967-f017-4d02-aec0-8ea27ceced84
+		summarizeBy: none
+		sourceColumn: fk_medico
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh puente_medicos' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_puente_medicos = Origen{[Schema="dwh",Item="puente_medicos"]}[Data]
+				in
+				    dwh_puente_medicos
+
+	annotation PBI_ResultType = Table
+

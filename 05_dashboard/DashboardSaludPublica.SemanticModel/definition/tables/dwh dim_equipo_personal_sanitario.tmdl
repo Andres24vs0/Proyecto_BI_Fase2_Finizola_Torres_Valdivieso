@@ -1,0 +1,32 @@
+table 'dwh dim_equipo_personal_sanitario'
+	lineageTag: b9ac9280-f471-4803-aa87-090b28f9a5d3
+
+	column sk_equipo_personal
+		dataType: int64
+		formatString: 0
+		lineageTag: 58f44d08-e556-4965-b968-c95af5645c59
+		summarizeBy: none
+		sourceColumn: sk_equipo_personal
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: c961b9a2-410d-4f8c-9bba-79179bddff36
+		summarizeBy: sum
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_equipo_personal_sanitario' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_dim_equipo_personal_sanitario = Origen{[Schema="dwh",Item="dim_equipo_personal_sanitario"]}[Data]
+				in
+				    dwh_dim_equipo_personal_sanitario
+
+	annotation PBI_ResultType = Table
+

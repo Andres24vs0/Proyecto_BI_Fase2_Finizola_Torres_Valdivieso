@@ -1,0 +1,127 @@
+table 'dwh hecho_hospitalizacion'
+	lineageTag: f6da0b81-735f-43f1-960b-8bab6caba945
+
+	column sk_hecho_hospitalizacion
+		dataType: int64
+		formatString: 0
+		lineageTag: b5fc25d8-84b5-4922-a1f5-ab36471b7f20
+		summarizeBy: sum
+		sourceColumn: sk_hecho_hospitalizacion
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column paciente
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b45a8ab-4d99-4388-b3c1-516ccfdc632e
+		summarizeBy: none
+		sourceColumn: paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column cama
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ab38f0f-5e55-4b92-b389-de8a577fa9e7
+		summarizeBy: none
+		sourceColumn: cama
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_polizas
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ce12854-baee-473c-b9c4-cd2fe1701ade
+		summarizeBy: none
+		sourceColumn: grupo_polizas
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado_hospitalizacion
+		dataType: int64
+		formatString: 0
+		lineageTag: 61a69ce8-c7c7-4f9e-910f-dc86d930a7fb
+		summarizeBy: none
+		sourceColumn: estado_hospitalizacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_inicio
+		dataType: int64
+		formatString: 0
+		lineageTag: e3ce50a9-0a3d-45e4-980f-02664787db26
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_fin
+		dataType: int64
+		formatString: 0
+		lineageTag: f1686791-e590-410b-a1b9-b438aedc0ef2
+		summarizeBy: sum
+		sourceColumn: fecha_fin
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_ingreso
+		dataType: double
+		lineageTag: fa578dd4-9db7-4e6f-8653-8b3c4138bf2d
+		summarizeBy: sum
+		sourceColumn: numero_ingreso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dias_estadia
+		dataType: int64
+		formatString: 0
+		lineageTag: c854bea3-0472-4010-9be2-331f72621053
+		summarizeBy: sum
+		sourceColumn: dias_estadia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_cubiertos_seguro
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c25c6d1-f6ed-4f5c-89cf-7c4af31b7ffe
+		summarizeBy: sum
+		sourceColumn: dias_cubiertos_seguro
+
+		annotation SummarizationSetBy = Automatic
+
+	column costo_diario
+		dataType: double
+		lineageTag: 204189e2-789f-40ba-a453-7a6633b956cd
+		summarizeBy: sum
+		sourceColumn: costo_diario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costo_total
+		dataType: double
+		lineageTag: f38dc33f-ca55-4fcc-95b2-21bbaf1bec7e
+		summarizeBy: sum
+		sourceColumn: costo_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'dwh hecho_hospitalizacion' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(PuertoServidor, BaseDatos),
+				    dwh_hecho_hospitalizacion = Origen{[Schema="dwh",Item="hecho_hospitalizacion"]}[Data]
+				in
+				    dwh_hecho_hospitalizacion
+
+	annotation PBI_ResultType = Table
+
