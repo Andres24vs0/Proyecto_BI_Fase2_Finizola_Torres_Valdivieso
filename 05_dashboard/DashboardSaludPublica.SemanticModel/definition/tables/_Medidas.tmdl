@@ -1,0 +1,125 @@
+table _Medidas
+	lineageTag: 98dddfa4-d933-416c-bfb6-2ca5697f5527
+
+	measure 'Egresos Quirurgicos' = SUMX('dwh hecho_intervencion', 'dwh hecho_intervencion'[gasto_equipos] + 'dwh hecho_intervencion'[honorario_equipo])
+		lineageTag: b303e5a2-3941-4bbd-bad4-869ac861c826
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ingresos Cobrados' =
+			
+			CALCULATE(
+			    SUM('dwh hecho_facturacion'[monto]),
+			    UPPER('dwh dim_estado_factura'[descripcion]) = "PAGADA",
+			    USERELATIONSHIP('dwh dim_tiempo'[sk_tiempo], 'dwh hecho_facturacion'[fecha_cobro])
+			)
+		lineageTag: afc5f1d6-8114-45b5-8ff5-42af064730a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resultado Neto' = [Ingresos Cobrados] - [Egresos Quirurgicos]
+		lineageTag: 6423d3e6-3979-482d-b2b3-dc70c9b01044
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Relacion Ingresos Egresos' = DIVIDE([Ingresos Cobrados], [Egresos Quirurgicos], 0)
+		lineageTag: e485d3e9-1378-4e4d-a190-ea52eedb0ee1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Saldo Pendiente Total' =
+			
+			CALCULATE(
+			    SUM('dwh hecho_facturacion'[monto]),
+			    UPPER('dwh dim_estado_factura'[descripcion]) <> "PAGADA"
+			)
+		lineageTag: 538a1e2f-6d9b-45ec-8df1-3d56e48f0ed8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tramo 0-30 Dias' = CALCULATE([Saldo Pendiente Total], 'dwh hecho_facturacion'[Dias Antiguedad] <= 30)
+		lineageTag: 63f6c2fe-6c1e-4b57-9cdd-596e7cafab21
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tramo 31-60 Dias' = CALCULATE([Saldo Pendiente Total], 'dwh hecho_facturacion'[Dias Antiguedad] >= 31 && 'dwh hecho_facturacion'[Dias Antiguedad] <= 60)
+		lineageTag: d0341098-df46-4788-8df6-eb6717ccb567
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tramo 61-90 Dias' = CALCULATE([Saldo Pendiente Total], 'dwh hecho_facturacion'[Dias Antiguedad] >= 61 && 'dwh hecho_facturacion'[Dias Antiguedad] <= 90)
+		lineageTag: 800aa987-4a9b-401f-a1ae-3c1f102926bc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tramo Mas 90 Dias' = CALCULATE([Saldo Pendiente Total], 'dwh hecho_facturacion'[Dias Antiguedad] > 90)
+		lineageTag: 260f7591-e22d-4111-8ddd-1a31b6afaacc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pct Mora Critica' = DIVIDE([Tramo Mas 90 Dias], [Saldo Pendiente Total], 0)
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 70868b83-2d88-4261-ada1-f18e2c9c645d
+
+	measure 'Num Intervenciones' = COUNTROWS('dwh hecho_intervencion')
+		formatString: 0
+		lineageTag: b257b1bb-16b7-4f3f-b277-16aa9f762f25
+
+	measure 'Horas Quirurgicas' = DIVIDE(SUM('dwh hecho_intervencion'[duracion]), 60, 0)
+		lineageTag: b2669551-6a50-4f09-ac7b-33e663943ff4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pct Alto Riesgo' = DIVIDE(CALCULATE([Num Intervenciones], UPPER('dwh dim_intervencion'[nivel_riesgo]) = "ALTO"), [Num Intervenciones], 0)
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 0c8930ba-2be9-4477-af08-4d5b948b6eb6
+
+	measure 'Honorarios Asignados' = SUMX('dwh hecho_intervencion', DIVIDE('dwh hecho_intervencion'[honorario_equipo], RELATED('dwh dim_equipo_medicos'[cantidad]), 0))
+		lineageTag: ec132179-1ed3-4721-aef8-0fa784326c29
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ingresos Atendidos' = DISTINCTCOUNT('dwh hecho_diagnostico'[numero_ingreso])
+		formatString: 0
+		lineageTag: fd613937-7a07-49f6-a9ed-27cc7ad3dabf
+
+	measure 'Prom Diagnosticos Ingreso' = DIVIDE(COUNTROWS('dwh hecho_diagnostico'), [Ingresos Atendidos], 0)
+		lineageTag: 49aa1600-65f6-470b-924d-9975debdf526
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pct Multimorbilidad' = VAR TablaIngresos = SUMMARIZE('dwh hecho_diagnostico', 'dwh hecho_diagnostico'[numero_ingreso], "ConteoDiag", COUNTROWS('dwh hecho_diagnostico')) VAR IngresosMulti = COUNTROWS(FILTER(TablaIngresos, [ConteoDiag] >= 3)) RETURN DIVIDE(IngresosMulti, [Ingresos Atendidos], 0)
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 2e65f4fd-5fe0-419f-9eb0-461d19e66d95
+
+	measure 'Costo Promedio Ingreso' = DIVIDE(SUM('dwh hecho_diagnostico'[costo]), [Ingresos Atendidos], 0)
+		lineageTag: 288b2dd3-1b12-4137-a871-c60f03f2c0f6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Duracion Promedio Min' = AVERAGE('dwh hecho_intervencion'[duracion])
+		lineageTag: 43a94bd2-5f9b-4d3e-8e98-524577a43453
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Costo Promedio Paciente' = AVERAGE('dwh hecho_intervencion'[costo])
+		lineageTag: 7bae79ea-3527-49e4-b8cf-bfa78315303b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: ca46c6b6-70a0-45a2-9a71-661c0a8de744
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = {BLANK()}
+
+	annotation PBI_Id = aad1cc580cce4169bae64ffe033aa0f4
+

@@ -67,6 +67,9 @@ table 'dwh dim_tiempo'
 		lineageTag: cc834ffa-d053-432d-a427-8cda55385ec6
 		summarizeBy: none
 		sourceColumn: nombre_mes
+		sortByColumn: numero_mes
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

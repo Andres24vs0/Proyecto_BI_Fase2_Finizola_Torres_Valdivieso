@@ -103,6 +103,13 @@ table 'dwh hecho_facturacion'
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Dias Antiguedad' = DATEDIFF(RELATED('dwh dim_tiempo'[fecha_completa]), TODAY(), DAY)
+		formatString: 0
+		lineageTag: e6c5c0d1-a83b-42b6-8589-44564aa27d15
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'dwh hecho_facturacion' = m
 		mode: import
 		source =

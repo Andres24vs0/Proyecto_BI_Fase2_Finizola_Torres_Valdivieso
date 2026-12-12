@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7e150905a8ceee98454d",
+  "position": {
+    "x": 0,
+    "y": 549,
+    "z": 1000,
+    "height": 531,
+    "width": 961,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh dim_medico"
+                    }
+                  },
+                  "Property": "descripcion_especialidad_principal"
+                }
+              },
+              "queryRef": "dwh dim_medico.descripcion_especialidad_principal",
+              "nativeQueryRef": "descripcion_especialidad_principal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Ingresos Atendidos"
+                }
+              },
+              "queryRef": "_Medidas.Ingresos Atendidos",
+              "nativeQueryRef": "Ingresos Atendidos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Prom Diagnosticos Ingreso"
+                }
+              },
+              "queryRef": "_Medidas.Prom Diagnosticos Ingreso",
+              "nativeQueryRef": "Prom Diagnosticos Ingreso"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Pct Multimorbilidad"
+                }
+              },
+              "queryRef": "_Medidas.Pct Multimorbilidad",
+              "nativeQueryRef": "Pct Multimorbilidad"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Costo Promedio Ingreso"
+                }
+              },
+              "queryRef": "_Medidas.Costo Promedio Ingreso",
+              "nativeQueryRef": "Costo Promedio Ingreso"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

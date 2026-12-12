@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f147a7732d09f5f5690f",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 539.2885007879712,
+    "width": 960.71924974810759,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh dim_medico"
+                    }
+                  },
+                  "Property": "descripcion_especialidad_principal"
+                }
+              },
+              "queryRef": "dwh dim_medico.descripcion_especialidad_principal",
+              "nativeQueryRef": "descripcion_especialidad_principal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh dim_medico"
+                    }
+                  },
+                  "Property": "nombre"
+                }
+              },
+              "queryRef": "dwh dim_medico.nombre",
+              "nativeQueryRef": "nombre"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh dim_medico"
+                    }
+                  },
+                  "Property": "apellido"
+                }
+              },
+              "queryRef": "dwh dim_medico.apellido",
+              "nativeQueryRef": "apellido"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Num Intervenciones"
+                }
+              },
+              "queryRef": "_Medidas.Num Intervenciones",
+              "nativeQueryRef": "Num Intervenciones"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Horas Quirurgicas"
+                }
+              },
+              "queryRef": "_Medidas.Horas Quirurgicas",
+              "nativeQueryRef": "Horas Quirurgicas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Pct Alto Riesgo"
+                }
+              },
+              "queryRef": "_Medidas.Pct Alto Riesgo",
+              "nativeQueryRef": "Pct Alto Riesgo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Honorarios Asignados"
+                }
+              },
+              "queryRef": "_Medidas.Honorarios Asignados",
+              "nativeQueryRef": "Honorarios Asignados"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Horas Quirurgicas"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

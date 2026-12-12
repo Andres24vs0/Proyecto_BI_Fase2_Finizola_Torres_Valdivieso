@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "4a833ca1e141c7a21c6a",
+  "displayName": "Facturación (Ind 1 y 2)",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

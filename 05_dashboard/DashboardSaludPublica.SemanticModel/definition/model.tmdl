@@ -1,7 +1,7 @@
 model Model
 	culture: es-ES
 	defaultPowerBIDataSourceVersion: powerBI_V3
-	sourceQueryCulture: es-ES
+	sourceQueryCulture: es-VE
 	valueFilterBehavior: independent
 	dataAccessOptions
 		legacyRedirects
@@ -59,6 +59,7 @@ ref table 'dwh dim_cama'
 ref table LocalDateTable_9e738377-93f0-455a-b5a9-e87b0719685e
 ref table LocalDateTable_a9be99df-987f-4d0b-a26b-7a9532f390bd
 ref table 'dwh dim_aseguradora'
+ref table _Medidas
 
 ref cultureInfo es-ES
 

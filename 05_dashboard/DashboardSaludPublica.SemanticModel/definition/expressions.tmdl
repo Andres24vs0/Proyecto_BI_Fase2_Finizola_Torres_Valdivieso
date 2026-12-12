@@ -1,4 +1,4 @@
-expression PuertoServidor = "localhost:5433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression PuertoServidor = "localhost:5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: fb486205-b127-4171-8ae7-0aba1ebfb9bf
 
 	annotation PBI_NavigationStepName = Navegación

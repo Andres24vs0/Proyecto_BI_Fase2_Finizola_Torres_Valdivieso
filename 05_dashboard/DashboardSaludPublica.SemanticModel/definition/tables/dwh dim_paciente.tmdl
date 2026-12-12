@@ -235,6 +235,38 @@ table 'dwh dim_paciente'
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Factores Riesgo Grupo' = ```
+			
+			VAR FechaUltima = 
+			    CALCULATE(
+			        MAX('dwh dim_tiempo'[fecha_completa]),
+			        CALCULATETABLE('dwh hecho_historia_medica')
+			    )
+			VAR PesoAct = 
+			    CALCULATE(
+			        MAX('dwh hecho_historia_medica'[peso_actual]),
+			        'dwh dim_tiempo'[fecha_completa] = FechaUltima
+			    )
+			VAR PesoId = 
+			    CALCULATE(
+			        MAX('dwh hecho_historia_medica'[peso_ideal]),
+			        'dwh dim_tiempo'[fecha_completa] = FechaUltima
+			    )
+			VAR Sobrepeso = IF(NOT ISBLANK(PesoAct) && PesoAct > 1.2 * PesoId, 1, 0)
+			VAR TotalFactores = 
+			    COALESCE('dwh dim_paciente'[indicador_hipertenso], 0) +
+			    COALESCE('dwh dim_paciente'[indicador_diabetes], 0) +
+			    COALESCE('dwh dim_paciente'[indicador_artritis], 0) +
+			    COALESCE('dwh dim_paciente'[indicador_osteoporosis], 0) +
+			    Sobrepeso
+			RETURN
+			IF(TotalFactores >= 3, "3 o más", FORMAT(TotalFactores, "0"))
+			```
+		lineageTag: 0f8451b6-8c8f-49a5-92b9-680b711e55df
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'dwh dim_paciente' = m
 		mode: import
 		source =

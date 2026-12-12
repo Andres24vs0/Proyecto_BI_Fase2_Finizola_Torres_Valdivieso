@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ae0e0409566fb9c4f270",
+  "position": {
+    "x": 971.43359082336531,
+    "y": 0,
+    "z": 2000,
+    "height": 1078.5770015759424,
+    "width": 948.21918516030689,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "lineClusteredColumnComboChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh dim_paciente"
+                    }
+                  },
+                  "Property": "Factores Riesgo Grupo"
+                }
+              },
+              "queryRef": "dwh dim_paciente.Factores Riesgo Grupo",
+              "nativeQueryRef": "Factores Riesgo Grupo",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Duracion Promedio Min"
+                }
+              },
+              "queryRef": "_Medidas.Duracion Promedio Min",
+              "nativeQueryRef": "Duracion Promedio Min"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Costo Promedio Paciente"
+                }
+              },
+              "queryRef": "_Medidas.Costo Promedio Paciente",
+              "nativeQueryRef": "Costo Promedio Paciente"
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Pct Alto Riesgo"
+                }
+              },
+              "queryRef": "_Medidas.Pct Alto Riesgo",
+              "nativeQueryRef": "Pct Alto Riesgo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dwh dim_paciente"
+                  }
+                },
+                "Property": "Factores Riesgo Grupo"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
