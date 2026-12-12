@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0a147a22e9facaf6b0b2",
+  "displayName": "Tratamientos, Epidemiología y Hospitalización (Ind 5, 6 y 7)",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "fb5ad32477313c75fc8e",
+    "type": "Default",
+    "parameters": []
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {}
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "14076a022b6000dc5080",
+      "target": "486787a90da720a46136",
+      "type": "DataFilter"
+    },
+    {
+      "source": "14076a022b6000dc5080",
+      "target": "3d4dcd09cc854251f46e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "14076a022b6000dc5080",
+      "target": "3e6250e72fd3b78c78ce",
+      "type": "NoFilter"
+    },
+    {
+      "source": "14076a022b6000dc5080",
+      "target": "2de227b9b5b03ba33f3a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "14076a022b6000dc5080",
+      "target": "f94cb86e7b0c13db8f67",
+      "type": "NoFilter"
+    },
+    {
+      "source": "14076a022b6000dc5080",
+      "target": "f1a35cefbda2316fb954",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f46fb1470a3589118493",
+      "target": "3d4dcd09cc854251f46e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f46fb1470a3589118493",
+      "target": "f94cb86e7b0c13db8f67",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f46fb1470a3589118493",
+      "target": "f1a35cefbda2316fb954",
+      "type": "NoFilter"
+    },
+    {
+      "source": "efffda6f6592e4a6b343",
+      "target": "3d4dcd09cc854251f46e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "efffda6f6592e4a6b343",
+      "target": "e779bcb31893d63b592f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "efffda6f6592e4a6b343",
+      "target": "f94cb86e7b0c13db8f67",
+      "type": "NoFilter"
+    },
+    {
+      "source": "efffda6f6592e4a6b343",
+      "target": "f1a35cefbda2316fb954",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4d0468d64be3008a5f10",
+      "target": "e779bcb31893d63b592f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4d0468d64be3008a5f10",
+      "target": "3d4dcd09cc854251f46e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4d0468d64be3008a5f10",
+      "target": "3e6250e72fd3b78c78ce",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4d0468d64be3008a5f10",
+      "target": "2de227b9b5b03ba33f3a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4d0468d64be3008a5f10",
+      "target": "f94cb86e7b0c13db8f67",
+      "type": "NoFilter"
+    },
+    {
+      "source": "376a95598383b221c6da",
+      "target": "3e6250e72fd3b78c78ce",
+      "type": "NoFilter"
+    },
+    {
+      "source": "376a95598383b221c6da",
+      "target": "2de227b9b5b03ba33f3a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "376a95598383b221c6da",
+      "target": "e779bcb31893d63b592f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "376a95598383b221c6da",
+      "target": "3d4dcd09cc854251f46e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "da6dbd1680356d1081b9",
+      "target": "3e6250e72fd3b78c78ce",
+      "type": "NoFilter"
+    },
+    {
+      "source": "da6dbd1680356d1081b9",
+      "target": "2de227b9b5b03ba33f3a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "da6dbd1680356d1081b9",
+      "target": "3d4dcd09cc854251f46e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "da6dbd1680356d1081b9",
+      "target": "e779bcb31893d63b592f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f46fb1470a3589118493",
+      "target": "e779bcb31893d63b592f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f46fb1470a3589118493",
+      "target": "3e6250e72fd3b78c78ce",
+      "type": "DataFilter"
+    }
+  ]
+}

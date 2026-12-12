@@ -39,6 +39,13 @@ table 'dwh dim_situacion_epidemiologica'
 
 		annotation SummarizationSetBy = Automatic
 
+	column Ubicacion = [nombre_estado] & ", Venezuela"
+		lineageTag: 31106b81-b028-464c-813b-ab0d7e11d1e9
+		dataCategory: Place
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'dwh dim_situacion_epidemiologica' = m
 		mode: import
 		source =

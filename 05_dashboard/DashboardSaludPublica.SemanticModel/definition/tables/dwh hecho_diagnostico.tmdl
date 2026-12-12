@@ -75,6 +75,22 @@ table 'dwh hecho_diagnostico'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column 'CI Paciente' = RELATED('dwh dim_paciente'[ci_paciente])
+		lineageTag: 4de52f33-a151-4b11-88c8-7ad2ce9ffd7e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Estado Paciente' = RELATED('dwh dim_paciente'[id_estado])
+		lineageTag: 137b992e-0750-41d5-929b-1677b016ebad
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition 'dwh hecho_diagnostico' = m
 		mode: import
 		source =

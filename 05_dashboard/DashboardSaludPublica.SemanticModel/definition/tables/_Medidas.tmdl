@@ -107,6 +107,117 @@ table _Medidas
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Aplicaciones Tratamiento' =
+			
+			COUNTROWS(
+			    SUMMARIZE('dwh hecho_tratamiento',
+			        'dwh hecho_tratamiento'[medicina], 'dwh hecho_tratamiento'[tratamiento],
+			        'dwh hecho_tratamiento'[paciente], 'dwh hecho_tratamiento'[numero_ingreso]))
+		formatString: 0
+		lineageTag: f76ce3a1-93b1-443e-8240-b86b54c330ec
+
+	measure 'Aplicaciones Con Efecto' =
+			
+			VAR Aplicaciones =
+			    SUMMARIZE('dwh hecho_tratamiento',
+			        'dwh hecho_tratamiento'[medicina], 'dwh hecho_tratamiento'[tratamiento],
+			        'dwh hecho_tratamiento'[paciente], 'dwh hecho_tratamiento'[numero_ingreso])
+			VAR ConEfecto =
+			    SUMMARIZE('dwh hecho_efecto_secundario_tratamiento',
+			        'dwh hecho_efecto_secundario_tratamiento'[medicina], 'dwh hecho_efecto_secundario_tratamiento'[tratamiento],
+			        'dwh hecho_efecto_secundario_tratamiento'[paciente], 'dwh hecho_efecto_secundario_tratamiento'[numero_ingreso])
+			RETURN COUNTROWS(INTERSECT(Aplicaciones, ConEfecto))
+		formatString: 0
+		lineageTag: 0c3c8b6a-9052-407f-ad67-32cd341ff2ec
+
+	measure 'Aplicaciones Con Efecto Grave' =
+			
+			CALCULATE([Aplicaciones Con Efecto], 'dwh dim_efecto_secundario'[severidad] = "GRAVE")
+		formatString: 0
+		lineageTag: d283e83f-eac3-4c44-b473-0c77245cf4d3
+
+	measure 'Tasa Efectos' = DIVIDE([Aplicaciones Con Efecto], [Aplicaciones Tratamiento], 0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 97d9268d-bd2b-41b2-ac78-510ec6796792
+
+	measure 'Tasa Efectos Graves' = DIVIDE([Aplicaciones Con Efecto Grave], [Aplicaciones Tratamiento], 0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 2b56110f-a36d-4c2a-b338-39eeac906928
+
+	measure 'Casos Epidemiologicos' = SUM('dwh hecho_epidemiologia'[cantidad_casos])
+		formatString: 0
+		lineageTag: fa232044-dd3b-4503-9995-ae74474ff1ec
+
+	measure 'Habitantes Estado' =
+			
+			SUMX(VALUES('dwh dim_situacion_epidemiologica'[id_estado]),
+			     CALCULATE(MAX('dwh hecho_epidemiologia'[cantidad_habitantes])))
+		formatString: 0
+		lineageTag: 049c56f6-e8a6-4f12-8cde-ff2ad327a6c0
+
+	measure 'Tasa por 100k Hab' = DIVIDE([Casos Epidemiologicos] * 100000, [Habitantes Estado], 0)
+		lineageTag: d7b55f8a-a63d-48e7-ae09-77f717fb2ad8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pacientes Atendidos Epi' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('dwh hecho_diagnostico'[CI Paciente]),
+			    TREATAS(VALUES('dwh dim_situacion_epidemiologica'[id_estado]), 'dwh hecho_diagnostico'[Estado Paciente]),
+			    TREATAS(VALUES('dwh hecho_epidemiologia'[enfermedad]), 'dwh hecho_diagnostico'[enfermedad])
+			)
+		formatString: 0
+		lineageTag: e26f2b00-d750-4699-bb03-9939fb4d4727
+
+	measure 'Pct Captacion' = DIVIDE([Pacientes Atendidos Epi], [Casos Epidemiologicos], 0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 7abff281-e518-418c-997c-1d37a23097d2
+
+	measure 'Dias Hospitalizacion' =
+			
+			CALCULATE(SUM('dwh hecho_hospitalizacion'[dias_estadia]),
+			    'dwh puente_polizas'[indicador_principal] = 1,
+			    'dwh dim_poliza'[indicador_hospitalizacion] = 1)
+		formatString: 0
+		lineageTag: bc036f8f-468c-47b6-b26f-d02e2eeb8d4b
+
+	measure 'Dias Cubiertos Seguro' =
+			
+			CALCULATE(SUM('dwh hecho_hospitalizacion'[dias_cubiertos_seguro]),
+			    'dwh puente_polizas'[indicador_principal] = 1,
+			    'dwh dim_poliza'[indicador_hospitalizacion] = 1)
+		formatString: 0
+		lineageTag: d7c829b2-d3ae-4208-abda-396b31165d77
+
+	measure 'Dias No Cubiertos' = [Dias Hospitalizacion] - [Dias Cubiertos Seguro]
+		formatString: 0
+		lineageTag: ccacbced-b112-4442-8d12-fe7392a7ff52
+
+	measure 'Pct Dias Cubiertos' = DIVIDE([Dias Cubiertos Seguro], [Dias Hospitalizacion], 0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: acb11224-cc1a-48fd-a136-f2955d63d955
+
+	measure 'Costo No Cubierto' =
+			
+			CALCULATE(
+			    SUMX('dwh hecho_hospitalizacion',
+			        ('dwh hecho_hospitalizacion'[dias_estadia] - 'dwh hecho_hospitalizacion'[dias_cubiertos_seguro])
+			        * 'dwh hecho_hospitalizacion'[costo_diario]),
+			    'dwh puente_polizas'[indicador_principal] = 1,
+			    'dwh dim_poliza'[indicador_hospitalizacion] = 1)
+		lineageTag: 09a751c4-087f-42ee-bdb2-3dd8e689f670
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Hospitalizaciones Aseguradas' =
+			
+			CALCULATE(DISTINCTCOUNT('dwh hecho_hospitalizacion'[numero_ingreso]),
+			    'dwh puente_polizas'[indicador_principal] = 1,
+			    'dwh dim_poliza'[indicador_hospitalizacion] = 1)
+		formatString: 0
+		lineageTag: f14f1129-f271-434d-91d2-3b97eb7c75e8
+
 	column Value
 		isHidden
 		formatString: 0
