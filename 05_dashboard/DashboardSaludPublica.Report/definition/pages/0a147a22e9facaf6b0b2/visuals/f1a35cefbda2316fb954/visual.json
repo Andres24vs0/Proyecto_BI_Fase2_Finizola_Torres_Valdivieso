@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f1a35cefbda2316fb954",
   "position": {
-    "x": 1188,
-    "y": 142,
+    "x": 1307.0369687934472,
+    "y": 142.02448952243756,
     "z": 11000,
-    "height": 468,
-    "width": 718,
+    "height": 467.23998726946849,
+    "width": 598.97284711636712,
     "tabOrder": 11000
   },
   "visual": {
@@ -158,5 +158,79 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c8ea76e10367b6b94383",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dwh dim_aseguradora"
+              }
+            },
+            "Property": "nombre"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4430fbec61fc298649d0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Costo No Cubierto"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b408ffb6e3b87e07d34b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Dias Hospitalizacion"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2928650d56e988316646",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Hospitalizaciones Aseguradas"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c6d76095d55825981f9d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Pct Dias Cubiertos"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

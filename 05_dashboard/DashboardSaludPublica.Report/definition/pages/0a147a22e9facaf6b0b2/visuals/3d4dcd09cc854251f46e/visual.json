@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3d4dcd09cc854251f46e",
   "position": {
-    "x": 50.943396226415089,
-    "y": 754.71698113207549,
+    "x": 51.458148377694769,
+    "y": 755.40561818455922,
     "z": 3000,
-    "height": 305.66037735849056,
-    "width": 515.09433962264143,
+    "height": 304.63223839595304,
+    "width": 566.0396321546425,
     "tabOrder": 3000
   },
   "visual": {
@@ -128,5 +128,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2423297b4466d3b6cc86",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dwh dim_medicina"
+              }
+            },
+            "Property": "nombre"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "fc0580b21f8cd57dd485",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Tasa Efectos Graves"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

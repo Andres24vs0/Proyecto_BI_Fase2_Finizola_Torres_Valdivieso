@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "da6dbd1680356d1081b9",
   "position": {
-    "x": 1680,
-    "y": 20,
+    "x": 1714.5855039447897,
+    "y": 20.583259351077906,
     "z": 10000,
-    "height": 122,
-    "width": 226,
+    "height": 121.44123017135965,
+    "width": 191.42431196502454,
     "tabOrder": 10000
   },
   "visual": {
@@ -84,5 +84,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5a7a4325fc4ccc83713c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dwh dim_estado_hospitalizacion"
+              }
+            },
+            "Property": "descripcion"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

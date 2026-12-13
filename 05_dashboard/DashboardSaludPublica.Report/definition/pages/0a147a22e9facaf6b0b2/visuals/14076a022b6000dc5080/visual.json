@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "14076a022b6000dc5080",
   "position": {
-    "x": 50.943396226415089,
-    "y": 20.754716981132074,
+    "x": 51.458148377694769,
+    "y": 20.583259351077906,
     "z": 0,
-    "height": 118.86792452830188,
-    "width": 515.09433962264143,
+    "height": 119.38290423625186,
+    "width": 566.0396321546425,
     "tabOrder": 0
   },
   "visual": {
@@ -98,5 +98,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b47185c039b31cffc513",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dwh dim_medico"
+              }
+            },
+            "Property": "descripcion_especialidad_principal"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

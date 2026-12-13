@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2de227b9b5b03ba33f3a",
   "position": {
-    "x": 580,
-    "y": 756,
+    "x": 617.49778053233717,
+    "y": 718.355751352619,
     "z": 7000,
-    "height": 300,
-    "width": 606,
+    "height": 337.56545335767765,
+    "width": 689.53918826110987,
     "tabOrder": 7000
   },
   "visual": {
@@ -200,5 +200,93 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a07b199bf33e581ac8a4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dwh dim_situacion_epidemiologica"
+              }
+            },
+            "Property": "nombre_estado"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2fc6ba2558caa4631ae6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dwh dim_enfermedad"
+              }
+            },
+            "Property": "nombre"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "24a1ec2b7676c79e12d9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Casos Epidemiologicos"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1942b86c0b145c38bdb3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Tasa por 100k Hab"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cc2b69e5e3399ebfcdb9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Pacientes Atendidos Epi"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4694b847c246c5642f22",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Pct Captacion"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e779bcb31893d63b592f",
   "position": {
-    "x": 50.943396226415089,
-    "y": 139.62264150943395,
+    "x": 51.458148377694769,
+    "y": 139.96616358732976,
     "z": 2000,
-    "height": 615.09433962264143,
-    "width": 515.09433962264143,
+    "height": 615.43945459722943,
+    "width": 566.0396321546425,
     "tabOrder": 2000
   },
   "visual": {
@@ -265,5 +265,65 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9ded0ee7d11fc00453ca",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dwh dim_efecto_secundario"
+              }
+            },
+            "Property": "severidad"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "fb97cba0c9d3da1ad1cb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dwh dim_medicina"
+              }
+            },
+            "Property": "nombre_proveedor"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ef206fededc36977a50d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dwh dim_medicina"
+              }
+            },
+            "Property": "nombre"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2bd6812f1f34caea2339",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Tasa Efectos"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

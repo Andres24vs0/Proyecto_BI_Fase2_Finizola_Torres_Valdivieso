@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f94cb86e7b0c13db8f67",
   "position": {
-    "x": 1188,
-    "y": 610,
+    "x": 1307.0369687934472,
+    "y": 609.26447679190608,
     "z": 12000,
-    "height": 446,
-    "width": 718,
+    "height": 446.65672791839057,
+    "width": 598.97284711636712,
     "tabOrder": 12000
   },
   "visual": {
@@ -123,5 +123,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "acc88cf0504bb4c34101",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Dias Cubiertos Seguro"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "eb4aff3c6304ff10cf05",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Dias No Cubiertos"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

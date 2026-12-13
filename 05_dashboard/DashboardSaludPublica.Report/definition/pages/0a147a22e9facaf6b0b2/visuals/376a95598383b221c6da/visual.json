@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "376a95598383b221c6da",
   "position": {
-    "x": 1442,
-    "y": 24,
+    "x": 1508.7529104340106,
+    "y": 24.69991122129349,
     "z": 9000,
-    "height": 116,
-    "width": 224,
+    "height": 115.26625236603628,
+    "width": 189.36598602991674,
     "tabOrder": 9000
   },
   "visual": {
@@ -333,5 +333,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "771cff41ac4d8f975b4b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dwh dim_cama"
+              }
+            },
+            "Property": "descripcion_especialidad_area"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }
