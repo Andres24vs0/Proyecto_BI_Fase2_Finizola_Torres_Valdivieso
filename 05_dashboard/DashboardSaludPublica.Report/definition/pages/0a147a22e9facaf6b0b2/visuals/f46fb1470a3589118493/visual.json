@@ -102,6 +102,7 @@
     "filters": [
       {
         "name": "6ff573136ce8ca3549c5",
+        "displayName": "nombre",
         "field": {
           "Column": {
             "Expression": {

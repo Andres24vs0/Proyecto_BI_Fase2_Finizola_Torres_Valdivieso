@@ -123,37 +123,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "acc88cf0504bb4c34101",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Dias Cubiertos Seguro"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "eb4aff3c6304ff10cf05",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Dias No Cubiertos"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

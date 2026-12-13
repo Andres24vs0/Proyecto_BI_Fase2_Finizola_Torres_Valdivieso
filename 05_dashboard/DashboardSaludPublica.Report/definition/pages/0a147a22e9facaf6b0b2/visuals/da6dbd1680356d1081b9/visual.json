@@ -84,23 +84,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "5a7a4325fc4ccc83713c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dwh dim_estado_hospitalizacion"
-              }
-            },
-            "Property": "descripcion"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

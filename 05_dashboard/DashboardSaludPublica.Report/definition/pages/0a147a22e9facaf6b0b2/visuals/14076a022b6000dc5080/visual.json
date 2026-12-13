@@ -98,23 +98,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "b47185c039b31cffc513",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dwh dim_medico"
-              }
-            },
-            "Property": "descripcion_especialidad_principal"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

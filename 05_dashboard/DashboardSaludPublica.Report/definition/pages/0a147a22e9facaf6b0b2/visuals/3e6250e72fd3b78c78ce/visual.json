@@ -128,6 +128,13 @@
                   }
                 }
               }
+            },
+            "showAllDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         },
@@ -193,6 +200,228 @@
               }
             ]
           }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 5,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dwh dim_situacion_epidemiologica"
+                          }
+                        },
+                        "Property": "Ubicacion"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Apure, Venezuela'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 6,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dwh dim_situacion_epidemiologica"
+                          }
+                        },
+                        "Property": "Ubicacion"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Sucre, Venezuela'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 9,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dwh dim_situacion_epidemiologica"
+                          }
+                        },
+                        "Property": "Ubicacion"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Vargas, Venezuela'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dwh dim_situacion_epidemiologica"
+                          }
+                        },
+                        "Property": "Ubicacion"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Yaracuy, Venezuela'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00A31B'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dwh dim_situacion_epidemiologica"
+                          }
+                        },
+                        "Property": "Ubicacion"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Zulia, Venezuela'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "mapStyles": [
+        {
+          "properties": {
+            "mapTheme": {
+              "expr": {
+                "Literal": {
+                  "Value": "'canvasLight'"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -242,76 +471,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "812845d907749c76a25a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dwh dim_situacion_epidemiologica"
-              }
-            },
-            "Property": "Ubicacion"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "cf7bfe25d099492f31e0",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Tasa por 100k Hab"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "4961a9c30a3094c550d3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Casos Epidemiologicos"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "48c1e6c9070dfe672bfd",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Pacientes Atendidos Epi"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b3554965c64e0a466c09",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Pct Captacion"
-          }
-        },
-        "type": "Advanced"
-      },
       {
         "name": "94ad6218bda3f3b68551",
         "field": {
