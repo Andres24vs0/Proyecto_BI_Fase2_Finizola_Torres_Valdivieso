@@ -230,23 +230,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "a324efad350b9fbd1b35",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dwh dim_situacion_epidemiologica"
-              }
-            },
-            "Property": "descripcion"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

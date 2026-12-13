@@ -12606,6 +12606,16 @@ cultureInfo es-ES
 			          "pct alto riesgo": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Intervenciones de alto riesgo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -12792,6 +12802,16 @@ cultureInfo es-ES
 			          "tasa efectos": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Tasa de efectos secundarios": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -12918,6 +12938,16 @@ cultureInfo es-ES
 			          }
 			        },
 			        {
+			          "Casos por 100.000 hab": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
 			          "Tasa x 100k": {
 			            "State": "Suggested",
 			            "Source": {
@@ -13041,6 +13071,16 @@ cultureInfo es-ES
 			        {
 			          "pct dias cubiertos": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Días de hospitalización cubiertos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]

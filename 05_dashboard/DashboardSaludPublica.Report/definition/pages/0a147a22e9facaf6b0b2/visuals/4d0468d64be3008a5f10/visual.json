@@ -333,23 +333,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "695f744038a247214cc0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dwh dim_tiempo"
-              }
-            },
-            "Property": "año"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

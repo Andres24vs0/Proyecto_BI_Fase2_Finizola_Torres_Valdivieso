@@ -333,23 +333,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "07c96150bb834e8957fc",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dwh dim_cama"
-              }
-            },
-            "Property": "descripcion_especialidad_area"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
