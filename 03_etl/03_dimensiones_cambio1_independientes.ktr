@@ -430,7 +430,7 @@
     <created_date>2026/12/08 19:00:40.455</created_date>
     <modified_user>-</modified_user>
     <modified_date>2026/12/08 19:00:40.455</modified_date>
-    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
+    <key_for_session_key>H4sIAAAAAAAA/wMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
@@ -441,9 +441,9 @@
     <type>POSTGRESQL</type>
     <access>Native</access>
     <database>SaludPublica</database>
-    <port>5432</port>
+    <port>5433</port>
     <username>postgres</username>
-    <password>Encrypted 2be98afc86aa7f2e4f849fe258ac0f982</password>
+    <password>Encrypted 2be98afc86aa7f2e4cb79fc248ec3ff8f</password>
     <servername/>
     <data_tablespace/>
     <index_tablespace/>
@@ -462,7 +462,7 @@
       </attribute>
       <attribute>
         <code>PORT_NUMBER</code>
-        <attribute>5432</attribute>
+        <attribute>5433</attribute>
       </attribute>
       <attribute>
         <code>PRESERVE_RESERVED_WORD_CASE</code>
@@ -1371,8 +1371,9 @@ ORDER BY id_enfermedad ASC;</sql>
       <schema_name/>
     </partitioning>
     <connection>Proyecto_BI</connection>
-    <sql>SELECT id_intervencion, tipo::varchar(150), descripcion::varchar(500), nivel_riesgo::varchar(20) 
-FROM dwh.dim_intervencion ORDER BY id_intervencion ASC;</sql>
+    <sql>SELECT id_intervencion, tipo, descripcion, nivel_riesgo
+FROM dwh.dim_intervencion
+ORDER BY id_intervencion ASC;</sql>
     <limit>0</limit>
     <lookup/>
     <execute_each_row>N</execute_each_row>
@@ -1386,7 +1387,7 @@ FROM dwh.dim_intervencion ORDER BY id_intervencion ASC;</sql>
         <name>id_intervencion</name>
         <length>-1</length>
         <precision>-1</precision>
-        <origin>Datos DWH enfermedad 3 2</origin>
+        <origin>Datos DWH intervencion</origin>
         <comments>id_intervencion</comments>
         <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
         <decimal_symbol>.</decimal_symbol>
@@ -1409,7 +1410,7 @@ FROM dwh.dim_intervencion ORDER BY id_intervencion ASC;</sql>
         <name>tipo</name>
         <length>150</length>
         <precision>-1</precision>
-        <origin>Datos DWH enfermedad 3 2</origin>
+        <origin>Datos DWH intervencion</origin>
         <comments>tipo</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
@@ -1432,7 +1433,7 @@ FROM dwh.dim_intervencion ORDER BY id_intervencion ASC;</sql>
         <name>descripcion</name>
         <length>500</length>
         <precision>-1</precision>
-        <origin>Datos DWH enfermedad 3 2</origin>
+        <origin>Datos DWH intervencion</origin>
         <comments>descripcion</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
@@ -1455,7 +1456,7 @@ FROM dwh.dim_intervencion ORDER BY id_intervencion ASC;</sql>
         <name>nivel_riesgo</name>
         <length>20</length>
         <precision>-1</precision>
-        <origin>Datos DWH enfermedad 3 2</origin>
+        <origin>Datos DWH intervencion</origin>
         <comments>nivel_riesgo</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
@@ -2009,9 +2010,14 @@ ORDER BY id_enfermedad ASC;</sql>
       <schema_name/>
     </partitioning>
     <connection>Proyecto_BI</connection>
-    <sql>SELECT i.id_intervencion, TRIM(i.tipo)::varchar(150) AS tipo, TRIM(i.descripcion)::varchar(500) AS descripcion, COALESCE(MAX(p.riesgo), 'No especificado')::varchar(20) AS nivel_riesgo 
-FROM staging.stg_oltp_intervencion i LEFT JOIN staging.stg_oltp_practica p ON p.id_intervencion = i.id_intervencion 
-GROUP BY i.id_intervencion, i.tipo, i.descripcion 
+    <sql>SELECT i.id_intervencion,
+       TRIM(i.tipo)::varchar(150) AS tipo,
+       TRIM(i.descripcion)::varchar(500) AS descripcion,
+       COALESCE(MAX(p.riesgo), d.nivel_riesgo, 'No especificado')::varchar(20) AS nivel_riesgo
+FROM staging.stg_oltp_intervencion i
+LEFT JOIN staging.stg_oltp_practica p ON p.id_intervencion = i.id_intervencion
+LEFT JOIN dwh.dim_intervencion d ON d.id_intervencion = i.id_intervencion
+GROUP BY i.id_intervencion, i.tipo, i.descripcion, d.nivel_riesgo
 ORDER BY i.id_intervencion ASC;</sql>
     <limit>0</limit>
     <lookup/>
@@ -2026,7 +2032,7 @@ ORDER BY i.id_intervencion ASC;</sql>
         <name>id_intervencion</name>
         <length>-1</length>
         <precision>-1</precision>
-        <origin>Datos Staging enfermedad 3 2</origin>
+        <origin>Datos Staging intervencion</origin>
         <comments>id_intervencion</comments>
         <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
         <decimal_symbol>.</decimal_symbol>
@@ -2049,7 +2055,7 @@ ORDER BY i.id_intervencion ASC;</sql>
         <name>tipo</name>
         <length>150</length>
         <precision>-1</precision>
-        <origin>Datos Staging enfermedad 3 2</origin>
+        <origin>Datos Staging intervencion</origin>
         <comments>tipo</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
@@ -2072,7 +2078,7 @@ ORDER BY i.id_intervencion ASC;</sql>
         <name>descripcion</name>
         <length>500</length>
         <precision>-1</precision>
-        <origin>Datos Staging enfermedad 3 2</origin>
+        <origin>Datos Staging intervencion</origin>
         <comments>descripcion</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
@@ -2095,7 +2101,7 @@ ORDER BY i.id_intervencion ASC;</sql>
         <name>nivel_riesgo</name>
         <length>20</length>
         <precision>-1</precision>
-        <origin>Datos Staging enfermedad 3 2</origin>
+        <origin>Datos Staging intervencion</origin>
         <comments>nivel_riesgo</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>

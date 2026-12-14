@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "0a147a22e9facaf6b0b2",
-  "displayName": "Tratamientos, Epidemiología y Hospitalización (Ind 5, 6 y 7)",
+  "displayName": "Tratamientos, Epidemiología y Hospitalización",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
@@ -13,7 +13,20 @@
   "objects": {
     "background": [
       {
-        "properties": {}
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 2,
+                    "Percent": 0.6
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     ]
   },

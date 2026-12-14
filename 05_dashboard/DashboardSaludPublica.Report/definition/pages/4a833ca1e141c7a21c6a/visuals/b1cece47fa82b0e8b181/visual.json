@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "dwh dim_aseguradora.nombre",
-              "nativeQueryRef": "nombre",
-              "active": true
+              "nativeQueryRef": "Nombre",
+              "active": true,
+              "displayName": "Nombre"
             }
           ]
         },
@@ -125,16 +126,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Medidas"
+                    "Entity": "dwh dim_aseguradora"
                   }
                 },
-                "Property": "Saldo Pendiente Total"
+                "Property": "nombre"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }

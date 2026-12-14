@@ -4,10 +4,10 @@
   "position": {
     "x": 472.321508050792,
     "y": 305.83270061526378,
-    "z": 8002,
+    "z": 10000,
     "height": 157.44050268359734,
     "width": 448.79591569577173,
-    "tabOrder": 8002
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -57,7 +57,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 1,
+                      "ColorId": 3,
                       "Percent": 0
                     }
                   }

@@ -156,6 +156,18 @@
                   "Value": "'Ingresos Cobrados y Egresos Quirúrgicos por año'"
                 }
               }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
             }
           }
         }
